@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Karibu BeiShamba</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+            color: white;
+            background:
+                linear-gradient(rgba(5, 35, 17, .78), rgba(5, 35, 17, .88)),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85")
+                center/cover fixed;
+        }
+
+        .welcome-container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+            padding: 35px 25px;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 25px;
+            background: rgba(255,255,255,.10);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 15px 45px rgba(0,0,0,.3);
+            animation: fadeIn 1s ease;
+        }
+
+        .logo {
+            font-size: 34px;
+            font-weight: 800;
+            color: #b9f58c;
+            margin-bottom: 12px;
+        }
+
+        .welcome-container h1 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-container > p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: rgba(255,255,255,.85);
+            margin-bottom: 22px;
+        }
+
+        .crop-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0 25px;
+        }
+
+        .crop-item {
+            overflow: hidden;
+            border-radius: 12px;
+            height: 90px;
+            position: relative;
+        }
+
+        .crop-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .crop-item:hover img {
+            transform: scale(1.12);
+        }
+
+        .crop-item span {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 5px;
+            font-size: 11px;
+            background: rgba(0,0,0,.55);
+        }
+
+        .role-heading {
+            font-size: 19px;
+            margin: 15px 0;
+        }
+
+        /* ROLE OPTIONS */
+        .role-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            width: 100%;
+            max-width: 480px;
+            margin: 22px auto 0;
+        }
+
+        /* ROLE CARD */
+        .role-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            width: 100%;
+            height: 105px;
+            padding: 9px 12px;
+            overflow: hidden;
+            text-align: left;
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255,255,255,.09);
+            border: 1px solid rgba(255,255,255,.16);
+            border-radius: 15px;
+            transition: transform .35s ease,
+                        background .35s ease,
+                        border-color .35s ease,
+                        box-shadow .35s ease;
+            animation: roleCardEnter .7s ease both;
+        }
+
+        /* SMALL ROLE IMAGE */
+        .role-image {
+            flex: 0 0 88px;
+            width: 88px;
+            height: 85px;
+            overflow: hidden;
+            border-radius: 11px;
+        }
+
+        .role-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 11px;
+            transition: transform .45s ease;
+        }
+
+        .role-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .role-content strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .role-content small {
+            display: block;
+            font-size: 12px;
+            line-height: 1.45;
+            color: rgba(255,255,255,.78);
+        }
+
+        .role-arrow {
+            flex: 0 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 25px;
+            height: 25px;
+            color: #b7f7a5;
+            font-size: 23px;
+            transition: transform .3s ease;
+        }
+
+        .role-card:hover {
+            transform: translateY(-4px) scale(1.015);
+            background: rgba(69,160,80,.20);
+            border-color: rgba(143,230,130,.65);
+            box-shadow: 0 10px 25px rgba(0,0,0,.22);
+        }
+
+        .role-card:hover .role-image img {
+            transform: scale(1.08);
+        }
+
+        .role-card:hover .role-arrow {
+            transform: translateX(5px);
+        }
+
+        .role-card:nth-child(1) {
+            animation-delay: .1s;
+        }
+
+        .role-card:nth-child(2) {
+            animation-delay: .25s;
+        }
+
+        .role-card:nth-child(3) {
+            animation-delay: .4s;
+        }
+
+        .login-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #c4f5a5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 11px;
+            color: rgba(255,255,255,.6);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes roleCardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-container {
+                padding: 25px 14px;
+            }
+
+            .welcome-container h1 {
+                font-size: 23px;
+            }
+
+            .logo {
+                font-size: 29px;
+            }
+
+            .crop-item {
+                height: 72px;
+            }
+
+            .role-options {
+                gap: 10px;
+                margin-top: 18px;
+            }
+
+            .role-card {
+                height: 94px;
+                gap: 10px;
+                padding: 8px;
+            }
+
+            .role-image {
+                flex-basis: 76px;
+                width: 76px;
+                height: 76px;
+            }
+
+            .role-content strong {
+                font-size: 14px;
+            }
+
+            .role-content small {
+                font-size: 11px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="welcome-container">
+
+    <div class="logo">🌱 BeiShamba</div>
+
+    <h1>Karibu BeiShamba!</h1>
+
+    <p>
+        Soko la kisasa linalowaunganisha wakulima,
+        wanunuzi na wasafirishaji kwa urahisi.
+        Nunua na uza mazao moja kwa moja.
+    </p>
+
+    <!-- CROP GALLERY -->
+    <div class="crop-gallery">
+<div class="crop-item">
+    <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=400&q=85"
+         alt="Mahindi">
+    <span>Mahindi</span>
+</div>
+
+        <div class="crop-item">
+            <img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=400&q=80"
+                 alt="Parachichi">
+            <span>Parachichi</span>
+        </div>
+
+        <div class="crop-item">
+            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80"
+                 alt="Mchele">
+            <span>Mchele</span>
+        </div>
+
+        <div class="crop-item">
+            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=400&q=80"
+                 alt="Vitunguu">
+            <span>Vitunguu</span>
+        </div>
+
+    </div>
+
+    <h2 class="role-heading">Chagua aina ya akaunti yako</h2>
+
+    <!-- ROLE OPTIONS -->
+    <div class="role-options">
+
+        <!-- MKULIMA -->
+        <a href="{% url 'register' %}?role=farmer"
+           class="role-card"
+           aria-label="Jisajili kama mkulima">
+
+            <div class="role-image">
+                <img
+                    src="https://junction.tao.com.ng/_next/image?q=75&url=https%3A%2F%2Fd17lyj1oprv19l.cloudfront.net%2Fjunction%2Fwp-content%2Fuploads%2F2024%2F05%2FTanzania-maize-farmers-1-1.jpg&w=1920"
+                    alt="Mkulima akivuna mahindi shambani"
+                    loading="lazy">
+            </div>
+
+            <div class="role-content">
+                <strong>Mkulima</strong>
+                <small>Sajili na uuze mazao yako sokoni.</small>
+            </div>
+
+            <span class="role-arrow">→</span>
+        </a>
+
+        <!-- MNUNUZI -->
+        <a href="{% url 'register' %}?role=buyer"
+           class="role-card"
+           aria-label="Jisajili kama mnunuzi">
+
+            <div class="role-image">
+                <img
+                    src="https://assets.weforum.org/article/image/responsive_large_Dnrb3EHzsJSeioR_mM7HpNdweV7uu10NMsTLx5Vsqvs.jpg"
+                    alt="Mnunuzi akichagua mazao sokoni"
+                    loading="lazy">
+            </div>
+
+            <div class="role-content">
+                <strong>Mnunuzi</strong>
+                <small>Tafuta na nunua mazao bora kutoka kwa wakulima.</small>
+            </div>
+
+            <span class="role-arrow">→</span>
+        </a>
+
+        <!-- MSafirishaji -->
+        <a href="{% url 'transporter_register' %}"
+           class="role-card"
+           aria-label="Jisajili kama msafirishaji">
+
+            <div class="role-image">
+                <img
+                    src="https://cdn.prod.website-files.com/5e85c2a6fa63bc5e9e8389cb/65c35c7aa65c04919f62bc48_Kamerun-Land-%289%29.jpeg"
+                    alt="Lori linalosafirisha mazao"
+                    loading="lazy">
+            </div>
+
+            <div class="role-content">
+                <strong>Msafirishaji</strong>
+                <small>Sajili gari lako na pata wateja wa usafirishaji.</small>
+            </div>
+
+            <span class="role-arrow">→</span>
+        </a>
+
+    </div>
+
+    <a href="{% url 'login' %}" class="login-link">
+        Tayari una akaunti? Ingia hapa
+    </a>
+
+    <div class="footer">
+        © 2026 BeiShamba. Haki zote zimehifadhiwa.
+    </div>
+
+</div>
+
+</body>
+</html>

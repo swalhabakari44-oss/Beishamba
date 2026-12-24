@@ -11,176 +11,665 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            --green: #176b39;
+            --dark-green: #103d28;
+            --gold: #d9ad50;
+            --light: #f5f8f2;
         }
 
         body {
-            background: #f4f7f2;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 25px;
+            overflow-x: hidden;
+            background:
+                linear-gradient(115deg, rgba(8,45,27,.94), rgba(15,76,43,.85)),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85")
+                center/cover fixed;
+        }
+
+        /* ANIMATED BACKGROUND */
+
+        .ambient {
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(217,173,80,.10);
+            filter: blur(65px);
+            pointer-events: none;
+            animation: ambientMove 9s ease-in-out infinite alternate;
+        }
+
+        .ambient.one {
+            top: -80px;
+            left: -70px;
+        }
+
+        .ambient.two {
+            bottom: -100px;
+            right: -60px;
+            animation-delay: 3s;
+        }
+
+        @keyframes ambientMove {
+            from { transform: translate(0,0) scale(1); }
+            to { transform: translate(70px,40px) scale(1.3); }
         }
 
         .container {
             width: 100%;
-            max-width: 430px;
+            max-width: 1100px;
+            min-height: 680px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
             background: white;
-            padding: 38px;
-            border-radius: 18px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,.3);
+            animation: appear .8s ease;
+            position: relative;
+            z-index: 2;
         }
 
-        .logo {
-            text-align: center;
-            font-size: 30px;
-            font-weight: bold;
-            color: #176b39;
-            margin-bottom: 10px;
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .subtitle {
-            text-align: center;
-            color: #777;
+        /* WELCOME PANEL */
+
+        .welcome-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 48px 43px;
+            color: white;
+            overflow: hidden;
+            background:
+                linear-gradient(160deg, rgba(9,58,34,.88), rgba(10,76,42,.78)),
+                url("https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=1300&q=85")
+                center/cover;
+        }
+
+        .brand {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand span {
+            color: var(--gold);
+        }
+
+        .brand-line {
+            width: 42px;
+            height: 4px;
+            border-radius: 5px;
+            background: var(--gold);
+            margin-top: 10px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+            margin-top: 35px;
+        }
+
+        .welcome-content .tag {
+            display: inline-block;
+            padding: 8px 14px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 30px;
+            color: #f6d991;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,.06);
+        }
+
+        .welcome-content h1 {
+            font-size: clamp(32px, 3.5vw, 44px);
+            line-height: 1.2;
+            margin-bottom: 17px;
+        }
+
+        .welcome-content h1 span {
+            color: #e6bd68;
+        }
+
+        .welcome-content p {
+            color: rgba(255,255,255,.87);
             font-size: 14px;
+            line-height: 1.8;
+            max-width: 400px;
+        }
+
+        /* REAL CROP PHOTOS */
+
+        .crop-section {
+            position: relative;
+            z-index: 2;
+            margin-top: 28px;
+        }
+
+        .crop-heading {
+            font-size: 11px;
+            color: #e6d7b4;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .crop-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .crop-card {
+            position: relative;
+            height: 115px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.3);
+            animation: cropFloat 4s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(0,0,0,.15);
+        }
+
+        .crop-card:nth-child(2) {
+            animation-delay: .5s;
+        }
+
+        .crop-card:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .crop-card:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes cropFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .crop-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+
+        .crop-card:hover img {
+            transform: scale(1.16);
+        }
+
+        .crop-card::after {
+            content: "";
+            position: absolute;
+            inset: 35% 0 0;
+            background: linear-gradient(transparent,rgba(0,0,0,.8));
+        }
+
+        .crop-card span {
+            position: absolute;
+            z-index: 1;
+            bottom: 9px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .welcome-bottom {
+            color: rgba(255,255,255,.7);
+            font-size: 11px;
+            margin-top: 22px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* LOGIN FORM */
+
+        .form-panel {
+            padding: 55px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .mobile-brand {
+            display: none;
+            color: var(--green);
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 32px;
+        }
+
+        .mobile-brand span {
+            color: var(--gold);
+        }
+
+        .form-heading {
             margin-bottom: 30px;
         }
 
-        h2 {
-            text-align: center;
+        .form-heading .small-title {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .form-heading h2 {
             color: #183d29;
-            margin-bottom: 25px;
+            font-size: 29px;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: #87918a;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .error {
+            background: #fff0ef;
+            color: #b42318;
+            border-left: 4px solid #d92d20;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 21px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            font-size: 14px;
-            color: #333;
+            margin-bottom: 9px;
+            font-weight: 650;
+            font-size: 13px;
+            color: #34443a;
+        }
+
+        .input-wrap {
+            position: relative;
         }
 
         input {
             width: 100%;
-            padding: 14px;
-            border: 1px solid #d7ded7;
-            border-radius: 9px;
-            font-size: 15px;
+            padding: 15px 16px;
+            border: 1px solid #e0e7e0;
+            border-radius: 11px;
+            background: #fbfcfa;
+            font-size: 14px;
+            color: #26382c;
             outline: none;
+            transition: .25s;
         }
 
         input:focus {
-            border-color: #198754;
-            box-shadow: 0 0 0 3px rgba(25,135,84,0.1);
+            border-color: var(--green);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(23,107,57,.09);
+        }
+
+        input::placeholder {
+            color: #a7b0a8;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--green);
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 800;
         }
 
         .submit-btn {
             width: 100%;
-            padding: 14px;
-            background: #176b39;
-            color: white;
+            padding: 16px;
+            margin-top: 7px;
             border: none;
-            border-radius: 9px;
-            font-size: 16px;
-            font-weight: bold;
+            border-radius: 11px;
+            background: linear-gradient(120deg,#176b39,#104b2b);
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .7px;
             cursor: pointer;
-            margin-top: 8px;
+            box-shadow: 0 8px 20px rgba(23,107,57,.2);
+            transition: .3s;
         }
 
         .submit-btn:hover {
-            background: #10552c;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(23,107,57,.3);
         }
 
-        .error {
-            background: #ffe8e8;
-            color: #b42318;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-size: 14px;
+        .submit-btn:active {
+            transform: scale(.98);
         }
 
         .footer {
             text-align: center;
-            margin-top: 25px;
-            color: #666;
-            font-size: 14px;
+            margin-top: 27px;
+            color: #818b83;
+            font-size: 12px;
         }
 
         .footer a {
-            color: #176b39;
-            font-weight: bold;
+            color: var(--green);
+            font-weight: 800;
             text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
         }
 
         .back {
             display: block;
             text-align: center;
-            margin-top: 20px;
+            margin-top: 27px;
+            color: #929b94;
             text-decoration: none;
-            color: #777;
-            font-size: 13px;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .back:hover {
+            color: var(--green);
+        }
+
+        .secure-note {
+            margin-top: 24px;
+            text-align: center;
+            color: #a0aaa2;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+            .container {
+                max-width: 510px;
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .welcome-panel {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 45px 35px;
+            }
+
+            .mobile-brand {
+                display: block;
+            }
+        }
+
+        @media(max-width: 480px) {
+            body {
+                padding: 14px;
+                background: linear-gradient(135deg,#0c492b,#176b39);
+            }
+
+            .container {
+                border-radius: 19px;
+            }
+
+            .form-panel {
+                padding: 35px 24px;
+            }
+
+            .form-heading h2 {
+                font-size: 25px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+    <div class="ambient one"></div>
+    <div class="ambient two"></div>
 
-    <div class="logo">🌱 BeiShamba</div>
+    <main class="container">
 
-    <p class="subtitle">
-        Karibu tena kwenye soko la mazao Tanzania.
-    </p>
+        <!-- WELCOME PANEL -->
 
-    <h2>Ingia kwenye Akaunti</h2>
+        <section class="welcome-panel">
 
-    {% if error_message %}
-        <div class="error">
-            {{ error_message }}
-        </div>
-    {% endif %}
+            <div>
+                <div class="brand">
+                    Bei<span>Shamba</span>
+                </div>
+                <div class="brand-line"></div>
+            </div>
 
-    <form method="POST">
-        {% csrf_token %}
+            <div class="welcome-content">
 
-        <div class="form-group">
-            <label>Namba ya Simu</label>
-            <input type="tel"
-                   name="phone"
-                   placeholder="Mfano: 07XXXXXXXX"
-                   required>
-        </div>
+                <div class="tag">SOKO LA KILIMO TANZANIA</div>
 
-        <div class="form-group">
-            <label>Password</label>
-            <input type="password"
-                   name="password"
-                   placeholder="Ingiza password yako"
-                   required>
-        </div>
+                <h1>
+                    Mazao yako.<br>
+                    Soko lako.<br>
+                    <span>Fursa yako.</span>
+                </h1>
 
-        <button type="submit" class="submit-btn">
-            INGIA
-        </button>
-    </form>
+                <p>
+                    Tunaunganisha wakulima, wanunuzi na wasafirishaji
+                    katika soko moja la kidijitali. Karibu BeiShamba,
+                    ambapo kilimo kinakutana na fursa.
+                </p>
 
-    <div class="footer">
-        Huna akaunti bado?
-        <a href="{% url 'register' %}">Jisajili hapa</a>
-    </div>
+                <div class="crop-section">
 
-    <a href="{% url 'home' %}" class="back">
-        ← Rudi kwenye ukurasa wa mwanzo
-    </a>
+                    <div class="crop-heading">
+                        BIDHAA ZINAZOPATIKANA
+                    </div>
 
-</div>
+                    <div class="crop-gallery">
+
+                        <div class="crop-card">
+                            <img
+                                src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=400&q=85"
+                                alt="Mahindi"
+                                loading="lazy">
+                            <span>Mahindi</span>
+                        </div>
+
+                        <div class="crop-card">
+                            <img
+                                src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=400&q=85"
+                                alt="Parachichi"
+                                loading="lazy">
+                            <span>Parachichi</span>
+                        </div>
+
+                        <div class="crop-card">
+                            <img
+                                src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=85"
+                                alt="Mchele"
+                                loading="lazy">
+                            <span>Mchele</span>
+                        </div>
+
+                        <div class="crop-card">
+                            <img
+                                src="https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=400&q=85"
+                                alt="Vitunguu"
+                                loading="lazy">
+                            <span>Vitunguu</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="welcome-bottom">
+                © 2026 BeiShamba. Tunalikuza soko la kilimo.
+            </div>
+
+        </section>
+
+        <!-- LOGIN PANEL -->
+
+        <section class="form-panel">
+
+            <div class="mobile-brand">
+                Bei<span>Shamba</span>
+            </div>
+
+            <div class="form-heading">
+
+                <div class="small-title">Karibu tena</div>
+
+                <h2>Ingia kwenye akaunti</h2>
+
+                <p>
+                    Weka taarifa zako ili kuendelea na BeiShamba.
+                </p>
+
+            </div>
+
+            {% if error_message %}
+                <div class="error">
+                    {{ error_message }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Namba ya Simu
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Mfano: 07XXXXXXXX"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Ingiza password yako"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword">
+                            ONESHA
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    INGIA KWENYE AKAUNTI →
+                </button>
+
+            </form>
+
+            <div class="footer">
+                Huna akaunti bado?
+                <a href="{% url 'register' %}">
+                    Jisajili hapa
+                </a>
+            </div>
+
+            <a href="{% url 'home' %}" class="back">
+                ← Rudi kwenye ukurasa wa mwanzo
+            </a>
+
+            <div class="secure-note">
+                Taarifa zako zinalindwa na BeiShamba.
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const passwordInput = document.getElementById("password");
+        const toggleButton = document.getElementById("togglePassword");
+
+        toggleButton.addEventListener("click", function () {
+
+            const isHidden = passwordInput.type === "password";
+
+            passwordInput.type = isHidden ? "text" : "password";
+
+            toggleButton.textContent = isHidden ? "FICHA" : "ONESHA";
+
+        });
+    </script>
 
 </body>
 </html>

@@ -134,7 +134,13 @@ class CropListing(models.Model):
 
 
 class Transporter(models.Model):
-
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="transporter_profile",
+        null=True,
+        blank=True
+    )
     VEHICLE_CHOICES = [
         ("Pickup", "Pickup"),
         ("Canter", "Canter"),

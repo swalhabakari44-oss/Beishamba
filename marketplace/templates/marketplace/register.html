@@ -4,127 +4,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jisajili | BeiShamba</title>
+    <meta name="theme-color" content="#075c32">
+
+    <title>{% if role == "buyer" %}Usajili wa Mnunuzi{% else %}Usajili wa Mkulima{% endif %} | BeiShamba</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         body {
-            background: #f4f7f2;
             min-height: 100vh;
+            background:
+                linear-gradient(rgba(0,45,23,.78),rgba(0,45,23,.85)),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=85")
+                center/cover fixed;
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             padding: 25px 15px;
         }
 
         .container {
             width: 100%;
-            max-width: 480px;
-            background: white;
+            max-width: 510px;
             padding: 35px;
-            border-radius: 18px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            background: rgba(255,255,255,.97);
+            border-radius: 23px;
+            box-shadow: 0 25px 65px rgba(0,0,0,.28);
+            animation: appear .7s ease;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .logo {
             text-align: center;
-            font-size: 29px;
-            font-weight: bold;
-            color: #176b39;
-            margin-bottom: 8px;
+            font-size: 30px;
+            font-weight: 800;
+            color: #075c32;
         }
+
+        .logo span { color: #d4a928; }
 
         .subtitle {
             text-align: center;
-            color: #777;
-            margin-bottom: 28px;
-            font-size: 14px;
+            color: #758078;
+            font-size: 12px;
+            margin: 5px 0 25px;
         }
 
-        h2 {
-            color: #183d29;
-            margin-bottom: 22px;
+        .role-banner {
+            padding: 19px;
+            border-radius: 15px;
+            background: linear-gradient(120deg,#075c32,#159447);
+            color: white;
             text-align: center;
+            margin-bottom: 24px;
         }
 
-        .form-group {
-            margin-bottom: 16px;
+        .role-banner h2 {
+            font-size: 23px;
+            margin-bottom: 5px;
         }
+
+        .role-banner p {
+            font-size: 12px;
+            color: #e3f5e8;
+        }
+
+        .form-group { margin-bottom: 16px; }
 
         label {
             display: block;
             margin-bottom: 7px;
-            color: #333;
+            color: #304b39;
+            font-size: 13px;
             font-weight: 600;
-            font-size: 14px;
         }
 
         input {
             width: 100%;
-            padding: 13px;
-            border: 1px solid #d7ded7;
-            border-radius: 9px;
+            padding: 13px 14px;
+            border: 1px solid #dce5dc;
+            border-radius: 10px;
             outline: none;
-            font-size: 15px;
+            font-size: 14px;
+            background: #fbfdfb;
+            transition: .25s;
         }
 
         input:focus {
-            border-color: #198754;
-            box-shadow: 0 0 0 3px rgba(25,135,84,0.1);
+            border-color: #159447;
+            box-shadow: 0 0 0 3px rgba(21,148,71,.1);
         }
 
         .submit-btn {
             width: 100%;
-            padding: 14px;
-            background: #176b39;
-            color: white;
+            padding: 15px;
             border: none;
-            border-radius: 9px;
-            font-size: 16px;
-            font-weight: bold;
+            border-radius: 11px;
+            background: linear-gradient(110deg,#075c32,#159447);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
-            margin-top: 10px;
+            margin-top: 8px;
+            transition: .3s;
         }
 
         .submit-btn:hover {
-            background: #10552c;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 20px rgba(7,92,50,.2);
         }
 
         .error {
+            padding: 13px;
+            margin-bottom: 18px;
+            border-radius: 9px;
             background: #ffe8e8;
             color: #b42318;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 18px;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .footer {
             text-align: center;
             margin-top: 22px;
-            color: #666;
-            font-size: 14px;
+            font-size: 13px;
+            color: #68746b;
         }
 
-        .footer a {
-            color: #176b39;
-            font-weight: bold;
+        .footer a, .back {
+            color: #08743d;
+            font-weight: 700;
             text-decoration: none;
         }
 
         .back {
             display: block;
             text-align: center;
-            margin-top: 18px;
-            color: #777;
-            text-decoration: none;
-            font-size: 13px;
+            margin-top: 17px;
+            font-size: 12px;
+        }
+
+        @media(max-width:480px) {
+            .container { padding: 27px 20px; }
         }
     </style>
 </head>
@@ -133,75 +165,79 @@
 
 <div class="container">
 
-    <div class="logo">🌱 BeiShamba</div>
+    <div class="logo">Bei<span>Shamba</span></div>
 
-    <p class="subtitle">
-        Jiunge na wakulima na wanunuzi kote Tanzania.
-    </p>
+    <p class="subtitle">SOKO LA KILIMO LA KISASA</p>
 
-    <h2>Fungua Akaunti ya Mkulima</h2>
+    <div class="role-banner">
+        {% if role == "buyer" %}
+            <h2>Usajili wa Mnunuzi</h2>
+            <p>Fungua akaunti na anza kutafuta mazao bora kutoka kwa wakulima.</p>
+        {% else %}
+            <h2>Usajili wa Mkulima</h2>
+            <p>Fungua akaunti na anza kuuza mazao yako kupitia BeiShamba.</p>
+        {% endif %}
+    </div>
 
     {% if error_message %}
-        <div class="error">
-            {{ error_message }}
-        </div>
+        <div class="error">{{ error_message }}</div>
     {% endif %}
 
     <form method="POST">
         {% csrf_token %}
 
+        <input type="hidden" name="role" value="{{ role }}">
+
         <div class="form-group">
-            <label>Jina Kamili</label>
-            <input type="text" name="full_name"
-                   placeholder="Mfano: Dauphin John"
-                   required>
+            <label for="full_name">Jina Kamili</label>
+            <input type="text" id="full_name" name="full_name"
+                   placeholder="Mfano: Juma John"
+                   autocomplete="name" required>
         </div>
 
         <div class="form-group">
-            <label>Namba ya Simu</label>
-            <input type="tel" name="phone"
+            <label for="phone">Namba ya Simu</label>
+            <input type="tel" id="phone" name="phone"
                    placeholder="Mfano: 07XXXXXXXX"
-                   required>
+                   autocomplete="tel" required>
         </div>
 
         <div class="form-group">
-            <label>Mkoa</label>
-            <input type="text" name="region"
-                   placeholder="Mfano: Tabora"
-                   required>
+            <label for="region">Mkoa</label>
+            <input type="text" id="region" name="region"
+                   placeholder="Mfano: Tabora" required>
         </div>
 
         <div class="form-group">
-            <label>Wilaya</label>
-            <input type="text" name="district"
-                   placeholder="Mfano: Kaliua"
-                   required>
+            <label for="district">Wilaya</label>
+            <input type="text" id="district" name="district"
+                   placeholder="Mfano: Kaliua" required>
         </div>
 
+        {% if role == "farmer" %}
         <div class="form-group">
-            <label>Kijiji (Si lazima)</label>
-            <input type="text" name="village"
-                   placeholder="Jina la kijiji">
+            <label for="village">Kijiji / Eneo (Si lazima)</label>
+            <input type="text" id="village" name="village"
+                   placeholder="Jina la kijiji au eneo">
         </div>
+        {% endif %}
 
         <div class="form-group">
-            <label>Password</label>
-            <input type="password" name="password1"
+            <label for="password1">Password</label>
+            <input type="password" id="password1" name="password1"
                    placeholder="Tengeneza password"
-                   minlength="8"
-                   required>
+                   minlength="8" autocomplete="new-password" required>
         </div>
 
         <div class="form-group">
-            <label>Rudia Password</label>
-            <input type="password" name="password2"
+            <label for="password2">Rudia Password</label>
+            <input type="password" id="password2" name="password2"
                    placeholder="Rudia password yako"
-                   minlength="8"
-                   required>
+                   minlength="8" autocomplete="new-password" required>
         </div>
 
         <button type="submit" class="submit-btn">
-            Jisajili Sasa
+            Fungua Akaunti →
         </button>
 
     </form>

@@ -77,6 +77,18 @@
         .container {
             width: min(900px, 92%);
             margin: 35px auto;
+            animation: appear .7s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .form-card {
@@ -89,12 +101,12 @@
         .section-title {
             color: var(--green);
             font-size: 20px;
-            margin: 25px 0 15px;
+            margin: 27px 0 16px;
             padding-bottom: 9px;
             border-bottom: 1px solid #e5e7eb;
         }
 
-        .section-title:first-child {
+        .section-title:first-of-type {
             margin-top: 0;
         }
 
@@ -127,6 +139,7 @@
             font-size: 15px;
             font-family: inherit;
             background: white;
+            transition: .2s;
         }
 
         input:focus, select:focus, textarea:focus {
@@ -160,6 +173,26 @@
             color: #166534;
         }
 
+        .account-box {
+            background: #f0f7f1;
+            border: 1px solid #d5e9d8;
+            border-radius: 13px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .account-box h3 {
+            color: var(--green);
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .account-box p {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
         .submit-btn {
             width: 100%;
             padding: 16px;
@@ -171,10 +204,13 @@
             font-weight: bold;
             cursor: pointer;
             margin-top: 25px;
+            transition: .25s;
         }
 
         .submit-btn:hover {
             background: var(--green-light);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(23,107,57,.2);
         }
 
         .notice {
@@ -184,6 +220,19 @@
             border-left: 4px solid var(--gold);
             border-radius: 7px;
             font-size: 13px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .login-link a {
+            color: var(--green);
+            font-weight: bold;
+            text-decoration: none;
         }
 
         footer {
@@ -207,6 +256,10 @@
             .full {
                 grid-column: auto;
             }
+
+            header {
+                padding: 16px 4%;
+            }
         }
     </style>
 </head>
@@ -219,14 +272,15 @@
 </header>
 
 <section class="hero">
-    <h1>Jisajili kama Msafirishaji</h1>
+    <h1>Jiunge na BeiShamba</h1>
     <p>
-        Tangaza huduma zako za usafirishaji na wafikie
-        wakulima na wanunuzi kutoka maeneo mbalimbali Tanzania.
+        Fungua akaunti yako kama msafirishaji, tangaza huduma zako
+        na wafikie wakulima na wanunuzi kote Tanzania.
     </p>
 </section>
 
 <main class="container">
+
     <div class="form-card">
 
         {% if error_message %}
@@ -244,31 +298,94 @@
         <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
 
-            <h2 class="section-title">1. Taarifa za Msafirishaji</h2>
+            <!-- AKAUNTI -->
+
+            <div class="account-box">
+
+                <h3>1. Tengeneza Akaunti Yako</h3>
+
+                <p>
+                    Akaunti hii itakuruhusu kuingia kwenye
+                    dashboard yako ya msafirishaji.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="password1">Password *</label>
+
+                        <input
+                            type="password"
+                            id="password1"
+                            name="password1"
+                            placeholder="Tengeneza password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="password2">Rudia Password *</label>
+
+                        <input
+                            type="password"
+                            id="password2"
+                            name="password2"
+                            placeholder="Rudia password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAARIFA ZA MSafirishaji -->
+
+            <h2 class="section-title">2. Taarifa za Msafirishaji</h2>
 
             <div class="form-grid">
 
                 <div class="field">
-                    <label>Jina kamili *</label>
-                    <input type="text" name="full_name"
-                           placeholder="Mfano: Juma Ally" required>
+                    <label for="full_name">Jina kamili *</label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Mfano: Juma Ally"
+                        autocomplete="name"
+                        required
+                    >
                 </div>
 
                 <div class="field">
-                    <label>Namba ya simu / WhatsApp *</label>
-                    <input type="tel" name="phone"
-                           placeholder="07XXXXXXXX" required>
+                    <label for="phone">Namba ya simu / WhatsApp *</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="07XXXXXXXX"
+                        autocomplete="tel"
+                        required
+                    >
                 </div>
 
             </div>
 
-            <h2 class="section-title">2. Taarifa za Gari</h2>
+            <!-- GARI -->
+
+            <h2 class="section-title">3. Taarifa za Gari</h2>
 
             <div class="form-grid">
 
                 <div class="field">
-                    <label>Aina ya gari *</label>
-                    <select name="vehicle_type" required>
+                    <label for="vehicle_type">Aina ya gari *</label>
+
+                    <select name="vehicle_type" id="vehicle_type" required>
                         <option value="">Chagua aina ya gari</option>
                         <option value="Pickup">Pickup</option>
                         <option value="Canter">Canter</option>
@@ -280,15 +397,27 @@
                 </div>
 
                 <div class="field">
-                    <label>Uwezo wa kubeba *</label>
-                    <input type="text" name="capacity"
-                           placeholder="Mfano: Tani 5" required>
+                    <label for="capacity">Uwezo wa kubeba *</label>
+
+                    <input
+                        type="text"
+                        id="capacity"
+                        name="capacity"
+                        placeholder="Mfano: Tani 5"
+                        required
+                    >
                 </div>
 
                 <div class="field full">
-                    <label>Picha ya gari</label>
-                    <input type="file" name="vehicle_image"
-                           accept="image/*">
+                    <label for="vehicle_image">Picha ya gari</label>
+
+                    <input
+                        type="file"
+                        id="vehicle_image"
+                        name="vehicle_image"
+                        accept="image/*"
+                    >
+
                     <span class="help">
                         Weka picha halisi ya gari lako.
                     </span>
@@ -296,37 +425,60 @@
 
             </div>
 
-            <h2 class="section-title">3. Maeneo ya Huduma</h2>
+            <!-- MAENEO -->
+
+            <h2 class="section-title">4. Maeneo ya Huduma</h2>
 
             <div class="form-grid">
 
                 <div class="field">
-                    <label>Mkoa unaoanzia *</label>
-                    <input type="text" name="origin_region"
-                           placeholder="Mfano: Tabora" required>
+                    <label for="origin_region">Mkoa unaoanzia *</label>
+
+                    <input
+                        type="text"
+                        id="origin_region"
+                        name="origin_region"
+                        placeholder="Mfano: Tabora"
+                        required
+                    >
                 </div>
 
                 <div class="field">
-                    <label>Wilaya unayoanzia *</label>
-                    <input type="text" name="origin_district"
-                           placeholder="Mfano: Kaliua" required>
+                    <label for="origin_district">Wilaya unayoanzia *</label>
+
+                    <input
+                        type="text"
+                        id="origin_district"
+                        name="origin_district"
+                        placeholder="Mfano: Kaliua"
+                        required
+                    >
                 </div>
 
                 <div class="field full">
-                    <label>Mikoa unayoweza kufikisha mizigo *</label>
-                    <textarea name="destination_regions"
-                              placeholder="Mfano: Tabora, Dodoma, Dar es Salaam, Mwanza"
-                              required></textarea>
+                    <label for="destination_regions">
+                        Mikoa unayoweza kufikisha mizigo *
+                    </label>
+
+                    <textarea
+                        id="destination_regions"
+                        name="destination_regions"
+                        placeholder="Mfano: Tabora, Dodoma, Dar es Salaam, Mwanza"
+                        required
+                    ></textarea>
                 </div>
 
             </div>
 
-            <h2 class="section-title">4. Gharama za Usafirishaji</h2>
+            <!-- GHARAMA -->
+
+            <h2 class="section-title">5. Gharama za Usafirishaji</h2>
 
             <div class="form-grid">
 
                 <div class="field">
-                    <label>Aina ya gharama *</label>
+                    <label for="cost_type">Aina ya gharama *</label>
+
                     <select name="cost_type" id="cost_type" required>
                         <option value="Negotiable">Kwa maelewano</option>
                         <option value="Fixed">Bei maalumu</option>
@@ -334,36 +486,56 @@
                 </div>
 
                 <div class="field">
-                    <label>Bei ya usafirishaji (TZS)</label>
-                    <input type="number" name="cost_amount"
-                           id="cost_amount" min="1" step="0.01"
-                           placeholder="Mfano: 150000">
+                    <label for="cost_amount">
+                        Bei ya usafirishaji (TZS)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="cost_amount"
+                        id="cost_amount"
+                        min="1"
+                        step="0.01"
+                        placeholder="Mfano: 150000"
+                    >
+
                     <span class="help">
                         Inahitajika ukiweka bei maalumu.
                     </span>
                 </div>
 
                 <div class="field full">
-                    <label>Maelezo ya ziada</label>
-                    <textarea name="description"
-                              placeholder="Eleza huduma zako, aina ya mizigo unayobeba na maelezo mengine..."></textarea>
+                    <label for="description">Maelezo ya ziada</label>
+
+                    <textarea
+                        name="description"
+                        id="description"
+                        placeholder="Eleza huduma zako na aina ya mizigo unayobeba..."
+                    ></textarea>
                 </div>
 
             </div>
 
             <div class="notice">
                 <strong>Muhimu:</strong>
-                Baada ya kutuma taarifa zako, BeiShamba itazihakiki.
-                Tangazo lako litaonekana baada ya kuidhinishwa na
-                msimamizi.
+                Baada ya kujisajili, akaunti yako itafunguliwa.
+                Tangazo la gari lako litasubiri uhakiki wa msimamizi
+                kabla ya kuonekana kwenye BeiShamba.
             </div>
 
             <button type="submit" class="submit-btn">
-                Tuma Taarifa za Usajili
+                Fungua Akaunti na Jisajili →
             </button>
 
         </form>
+
+        <div class="login-link">
+            Tayari una akaunti?
+            <a href="{% url 'login' %}">Ingia hapa</a>
+        </div>
+
     </div>
+
 </main>
 
 <footer>
