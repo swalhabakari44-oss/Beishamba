@@ -1,0 +1,441 @@
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14532d">
+
+    <title>Usafirishaji | BeiShamba</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #14532d;
+            --green-light: #166534;
+            --gold: #eab308;
+            --background: #f7f9f6;
+            --text: #1f2937;
+            --muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: white;
+            padding: 17px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0,0,0,.05);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a.active {
+            color: var(--green);
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #14532d, #166534);
+            color: white;
+            padding: 75px 7%;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,.13);
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.2;
+            margin-bottom: 17px;
+        }
+
+        .hero p {
+            color: #dcfce7;
+            line-height: 1.8;
+            font-size: 15px;
+            max-width: 600px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 25px;
+            background: var(--gold);
+            color: #1f2937;
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1250px;
+            margin: 55px auto;
+        }
+
+        .section-heading {
+            margin-bottom: 28px;
+        }
+
+        .section-heading h2 {
+            font-size: 27px;
+            color: var(--green);
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .transport-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+        }
+
+        .transport-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            transition: .25s;
+        }
+
+        .transport-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,.08);
+        }
+
+        .vehicle-image {
+            width: 100%;
+            height: 205px;
+            object-fit: cover;
+            background: #e5e7eb;
+        }
+
+        .card-body {
+            padding: 21px;
+        }
+
+        .vehicle-type {
+            display: inline-block;
+            padding: 6px 11px;
+            background: #dcfce7;
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            border-radius: 20px;
+            margin-bottom: 13px;
+        }
+
+        .card-body h3 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .phone {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .details {
+            border-top: 1px solid #edf0ed;
+            padding-top: 15px;
+            display: grid;
+            gap: 13px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .detail span:first-child {
+            color: var(--muted);
+        }
+
+        .detail strong {
+            text-align: right;
+            max-width: 60%;
+        }
+
+        .price {
+            margin-top: 18px;
+            background: #fffbeb;
+            padding: 13px;
+            border-radius: 9px;
+            color: #92400e;
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        .whatsapp-button {
+            display: block;
+            margin-top: 17px;
+            padding: 13px;
+            text-align: center;
+            background: #16a34a;
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            border-radius: 9px;
+        }
+
+        .whatsapp-button:hover {
+            background: #15803d;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 15px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .empty-state h3 {
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            background: #102f20;
+            color: #d1fae5;
+            text-align: center;
+            padding: 28px 15px;
+            font-size: 13px;
+            margin-top: 70px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+            .container {
+                width: 90%;
+                margin: 40px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="{% url 'home' %}" class="logo">
+        Bei<span>Shamba</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="{% url 'home' %}">Soko</a>
+        <a href="{% url 'transport' %}" class="active">Usafirishaji</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-tag">HUDUMA ZA USAFIRISHAJI TANZANIA</span>
+
+        <h1>Usafirishaji wa Mazao, Rahisi na Salama</h1>
+
+        <p>
+            Tafuta wasafirishaji wa mazao katika maeneo mbalimbali ya Tanzania.
+            Linganisha magari, uwezo wa kubeba na maeneo wanayohudumia,
+            kisha wasiliana nao moja kwa moja kupitia WhatsApp.
+        </p>
+
+        <a href="#wasafirishaji" class="hero-button">
+            Tafuta Usafiri ↓
+        </a>
+    </div>
+</section>
+
+<main class="container" id="wasafirishaji">
+
+    <div class="section-heading">
+        <h2>Wasafirishaji Waliopo</h2>
+        <p>
+            Chagua msafirishaji anayekufaa na wasiliana naye moja kwa moja.
+        </p>
+    </div>
+
+    {% if transporters %}
+
+        <div class="transport-grid">
+
+            {% for item in transporters %}
+
+                <article class="transport-card">
+
+                    {% if item.vehicle_image %}
+                        <img
+                            src="{{ item.vehicle_image.url }}"
+                            alt="{{ item.vehicle_type }}"
+                            class="vehicle-image"
+                        >
+                    {% else %}
+                        <img
+                            src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800"
+                            alt="Gari la usafirishaji"
+                            class="vehicle-image"
+                        >
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <span class="vehicle-type">
+                            {{ item.vehicle_type }}
+                        </span>
+
+                        <h3>{{ item.full_name }}</h3>
+
+                        <p class="phone">
+                            Simu: {{ item.phone }}
+                        </p>
+
+                        <div class="details">
+
+                            <div class="detail">
+                                <span>Uwezo wa kubeba</span>
+                                <strong>{{ item.capacity }}</strong>
+                            </div>
+
+                            <div class="detail">
+                                <span>Anapoanzia</span>
+                                <strong>
+                                    {{ item.origin_district }},
+                                    {{ item.origin_region }}
+                                </strong>
+                            </div>
+
+                            <div class="detail">
+                                <span>Anahudumia</span>
+                                <strong>{{ item.destination_regions }}</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="price">
+                            {% if item.cost_type == "Fixed" and item.cost_amount %}
+                                Bei: TSh {{ item.cost_amount|floatformat:0 }}
+                            {% else %}
+                                Bei: Kwa maelewano
+                            {% endif %}
+                        </div>
+
+                        {% if item.whatsapp_url %}
+                            <a
+                                href="{{ item.whatsapp_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="whatsapp-button"
+                            >
+                                Wasiliana WhatsApp
+                            </a>
+                        {% else %}
+                            <p class="phone">
+                                Namba ya WhatsApp haijathibitishwa.
+                            </p>
+                        {% endif %}
+
+                    </div>
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>Hakuna matangazo kwa sasa</h3>
+            <p>
+                Kwa sasa hakuna wasafirishaji walioidhinishwa.
+                Tafadhali tembelea tena baadaye.
+            </p>
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer class="footer">
+    © 2026 BeiShamba — Kuunganisha Wakulima, Wanunuzi na Wasafirishaji Tanzania.
+</footer>
+
+</body>
+</html>

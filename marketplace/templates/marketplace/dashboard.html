@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer Dashboard | BeiShamba</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f2;
+            color: #24352a;
+        }
+
+        .navbar {
+            background: #176b39;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .logout {
+            background: #d5a52a;
+            color: #183d29 !important;
+            padding: 9px 15px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 {
+            color: #176b39;
+            margin-bottom: 8px;
+            font-size: 27px;
+        }
+
+        .welcome p {
+            color: #777;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+            border-left: 5px solid #176b39;
+        }
+
+        .stat-card h3 {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #176b39;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .section-header h2 {
+            color: #176b39;
+            font-size: 21px;
+        }
+
+        .add-btn {
+            background: #176b39;
+            color: white;
+            padding: 11px 17px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf0ed;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f2f7f2;
+            color: #176b39;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .approved {
+            background: #d8f5df;
+            color: #176b39;
+        }
+
+        .pending {
+            background: #fff0c9;
+            color: #946200;
+        }
+
+        .unavailable {
+            background: #ffe0e0;
+            color: #a12626;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 10px;
+            color: #777;
+        }
+
+        .empty a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #176b39;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media (max-width: 750px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .section {
+                padding: 17px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">🌱 BeiShamba</div>
+
+    <nav class="nav-links">
+        <a href="{% url 'home' %}">Soko la Mazao</a>
+        <a href="{% url 'logout' %}" class="logout">Toka</a>
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <section class="welcome">
+
+        <h1>
+            Karibu, {{ farmer.full_name }} 👋
+        </h1>
+
+        <p>
+            Hii ni dashboard yako ya mkulima.
+            Simamia mazao yako na fuatilia hali ya matangazo yako.
+        </p>
+
+        <p>
+            📍 {{ farmer.region }}, {{ farmer.district }}
+        </p>
+
+    </section>
+
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>Jumla ya Mazao Yangu</h3>
+            <div class="number">{{ total_listings }}</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Yaliyoidhinishwa na Yanayopatikana</h3>
+            <div class="number">{{ approved_listings }}</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Yanayosubiri Uhakiki</h3>
+            <div class="number">{{ pending_listings }}</div>
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <h2>📦 Mazao Yangu</h2>
+
+            <a href="{% url 'home' %}" class="add-btn">
+                + Sajili Zao Jipya
+            </a>
+
+        </div>
+
+
+        {% if listings %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Zao</th>
+                        <th>Kiasi</th>
+                        <th>Bei</th>
+                        <th>Hali ya Uhakiki</th>
+                        <th>Upatikanaji</th>
+                        <th>Tarehe</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for listing in listings %}
+
+                    <tr>
+
+                        <td>{{ listing.crop_name }}</td>
+
+                        <td>
+                            {{ listing.quantity_amount }}
+                            {{ listing.quantity_unit }}
+                        </td>
+
+                        <td>
+                            TSh {{ listing.price_amount }}
+                            / {{ listing.price_unit }}
+                        </td>
+
+                        <td>
+                            {% if listing.is_approved %}
+                                <span class="status approved">
+                                    Imeidhinishwa
+                                </span>
+                            {% else %}
+                                <span class="status pending">
+                                    Inasubiri
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if listing.is_available %}
+                                <span class="status approved">
+                                    Inapatikana
+                                </span>
+                            {% else %}
+                                <span class="status unavailable">
+                                    Haipatikani
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ listing.created_at|date:"d/m/Y" }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            <h3>Bado hujasajili zao lolote.</h3>
+
+            <p>
+                Anza kwa kusajili zao lako la kwanza kwenye BeiShamba.
+            </p>
+
+            <a href="{% url 'home' %}">
+                Sajili Zao Lako
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+
+<footer>
+    © 2026 BeiShamba. Soko la Mazao Tanzania.
+</footer>
+
+</body>
+</html>

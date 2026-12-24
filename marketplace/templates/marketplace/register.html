@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jisajili | BeiShamba</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f2;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 29px;
+            font-weight: bold;
+            color: #176b39;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        h2 {
+            color: #183d29;
+            margin-bottom: 22px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d7ded7;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 3px rgba(25,135,84,0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #176b39;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #10552c;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #b42318;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #176b39;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #777;
+            text-decoration: none;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">🌱 BeiShamba</div>
+
+    <p class="subtitle">
+        Jiunge na wakulima na wanunuzi kote Tanzania.
+    </p>
+
+    <h2>Fungua Akaunti ya Mkulima</h2>
+
+    {% if error_message %}
+        <div class="error">
+            {{ error_message }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Jina Kamili</label>
+            <input type="text" name="full_name"
+                   placeholder="Mfano: Dauphin John"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Namba ya Simu</label>
+            <input type="tel" name="phone"
+                   placeholder="Mfano: 07XXXXXXXX"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Mkoa</label>
+            <input type="text" name="region"
+                   placeholder="Mfano: Tabora"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Wilaya</label>
+            <input type="text" name="district"
+                   placeholder="Mfano: Kaliua"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Kijiji (Si lazima)</label>
+            <input type="text" name="village"
+                   placeholder="Jina la kijiji">
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password1"
+                   placeholder="Tengeneza password"
+                   minlength="8"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Rudia Password</label>
+            <input type="password" name="password2"
+                   placeholder="Rudia password yako"
+                   minlength="8"
+                   required>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Jisajili Sasa
+        </button>
+
+    </form>
+
+    <div class="footer">
+        Tayari una akaunti?
+        <a href="{% url 'login' %}">Ingia hapa</a>
+    </div>
+
+    <a href="{% url 'home' %}" class="back">
+        ← Rudi kwenye ukurasa wa mwanzo
+    </a>
+
+</div>
+
+</body>
+</html>

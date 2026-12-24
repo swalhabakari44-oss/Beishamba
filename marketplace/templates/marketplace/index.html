@@ -1,0 +1,1569 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14532d">
+
+    <title>BeiShamba | Soko la Mazao Tanzania</title>
+
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #14532d;
+            --primary-light: #218044;
+            --accent: #F5B82E;
+            --bg: #F5F7F4;
+            --card: #FFFFFF;
+            --text: #1F2937;
+            --muted: #6B7280;
+            --border: #E5E7EB;
+            --wa: #16A34A;
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "DM Sans", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        img { display: block; max-width: 100%; }
+
+        .container {
+            width: min(1160px, calc(100% - 36px));
+            margin: auto;
+        }
+
+        header {
+            background: rgba(255,255,255,.97);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .logo-mark {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            background: var(--primary);
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a,
+        .nav-logout button {
+            color: #374151;
+            text-decoration: none;
+            font-size: .91rem;
+            font-weight: 700;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover,
+        .nav-logout button:hover { color: var(--primary-light); }
+
+        .nav-logout { display: inline-flex; }
+
+        .nav-logout button {
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 0;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: .94rem;
+            font-weight: 800;
+            transition: .2s ease;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+        .btn-green { background: var(--primary); color: white; }
+        .btn-green:hover { background: #0f4223; }
+        .btn-primary { background: var(--accent); color: #17200f; }
+
+        .btn-outline {
+            color: white;
+            border: 1px solid rgba(255,255,255,.8);
+            background: rgba(255,255,255,.08);
+        }
+
+        .btn-wa { background: var(--wa); color: white; width: 100%; }
+
+        section { padding: 68px 0; }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            margin-top: 6px;
+            font-size: .95rem;
+        }
+
+        .section-label {
+            color: #B7791F;
+            text-transform: uppercase;
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            margin-bottom: 7px;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            min-height: 510px;
+            display: flex;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(8,43,23,.91) 0%, rgba(11,57,29,.78) 48%, rgba(8,43,23,.30) 100%),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90")
+                center 52% / cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 760px;
+            padding: 76px 0 84px;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.25);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: .82rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 5vw, 4.1rem);
+            line-height: 1.12;
+            letter-spacing: -1.8px;
+            font-weight: 800;
+            max-width: 750px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span { color: #F8C64B; }
+
+        .hero p {
+            max-width: 620px;
+            color: rgba(255,255,255,.91);
+            font-size: 1.08rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+
+        .hero-trust {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 34px;
+            color: rgba(255,255,255,.92);
+            font-size: .87rem;
+            font-weight: 600;
+        }
+
+        .hero-trust span::before {
+            content: "✓";
+            color: #F8C64B;
+            margin-right: 7px;
+            font-weight: 900;
+        }
+
+        /* MARKET PRICES */
+
+        #bei-soko { background: #FFFFFF; }
+
+        .price-search {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .price-search input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font: inherit;
+            outline: none;
+            background: #F9FAFB;
+        }
+
+        .price-search input:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(33,128,68,.10);
+        }
+
+        .price-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #166534;
+            background: #EDF7EF;
+            border: 1px solid #D5EBDD;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: .85rem;
+            margin-bottom: 22px;
+        }
+
+        .price-table-wrap {
+            overflow-x: auto;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0,0,0,.035);
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        .price-table th {
+            background: #14532d;
+            color: white;
+            text-align: left;
+            padding: 16px 15px;
+            font-size: .83rem;
+            white-space: nowrap;
+        }
+
+        .price-table td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #EDF0ED;
+            font-size: .88rem;
+        }
+
+        .price-table tr:last-child td { border-bottom: 0; }
+        .price-table tbody tr:hover { background: #F7FAF7; }
+
+        .price-crop {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .price-value {
+            font-weight: 800;
+            color: #14532d;
+            white-space: nowrap;
+        }
+
+        .price-date {
+            color: var(--muted);
+            font-size: .82rem;
+            white-space: nowrap;
+        }
+
+        .price-source {
+            display: inline-block;
+            padding: 5px 9px;
+            background: #F1F5F1;
+            color: #46634C;
+            border-radius: 20px;
+            font-size: .73rem;
+            font-weight: 700;
+        }
+
+        .price-empty {
+            text-align: center;
+            padding: 38px 20px;
+            color: var(--muted);
+            background: white;
+            border: 1px dashed #C9D5CA;
+            border-radius: 14px;
+        }
+
+        .price-empty strong {
+            display: block;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .price-footnote {
+            color: var(--muted);
+            font-size: .8rem;
+            margin-top: 14px;
+        }
+
+        /* TRANSPORT */
+
+        #usafirishaji { background: #F5F7F4; }
+
+        .transport-banner {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 35px;
+            align-items: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 35px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,.045);
+        }
+
+        .transport-content h2 {
+            color: var(--primary);
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .transport-content p {
+            color: var(--muted);
+            margin-bottom: 20px;
+            font-size: .97rem;
+        }
+
+        .transport-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .transport-features span {
+            background: #EDF5EE;
+            color: var(--primary);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: .83rem;
+            font-weight: 700;
+        }
+
+        .transport-image {
+            height: 320px;
+            overflow: hidden;
+            border-radius: 14px;
+        }
+
+        .transport-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s;
+        }
+
+        .transport-image:hover img { transform: scale(1.05); }
+
+        /* LISTINGS */
+
+        #mazao { background: #EDF2EC; }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 25px;
+        }
+
+        .pill {
+            border: 1px solid #D5DDD4;
+            background: white;
+            color: #374151;
+            border-radius: 999px;
+            padding: 9px 18px;
+            cursor: pointer;
+            font: inherit;
+            font-size: .88rem;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .pill:hover { border-color: var(--primary); }
+
+        .pill.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 23px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #E4E9E3;
+            border-radius: 17px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            box-shadow: 0 5px 18px rgba(0,0,0,.045);
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(0,0,0,.09);
+        }
+
+        .card-banner {
+            height: 205px;
+            position: relative;
+            overflow: hidden;
+            background: #E5E7EB;
+        }
+
+        .card-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s;
+        }
+
+        .card:hover .card-banner img { transform: scale(1.06); }
+
+        .badge-verified {
+            position: absolute;
+            top: 13px;
+            right: 13px;
+            background: rgba(220,252,231,.96);
+            color: #166534;
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: .74rem;
+            font-weight: 800;
+            box-shadow: 0 2px 8px rgba(0,0,0,.1);
+        }
+
+        .card-body {
+            padding: 19px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1F2937;
+            margin-bottom: 7px;
+        }
+
+        .card-meta {
+            color: var(--muted);
+            font-size: .85rem;
+            margin-bottom: 13px;
+        }
+
+        .card-price {
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .card-description {
+            color: var(--muted);
+            font-size: .88rem;
+            margin-bottom: 15px;
+        }
+
+        .card-footer { margin-top: auto; }
+
+        /* SELLER FORM */
+
+        .form-layout {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .seller-intro {
+            background: linear-gradient(145deg, #14532d, #247B43);
+            color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .seller-intro h3 {
+            font-size: 1.55rem;
+            line-height: 1.25;
+            margin-bottom: 13px;
+        }
+
+        .seller-intro p {
+            color: rgba(255,255,255,.85);
+            font-size: .93rem;
+        }
+
+        .seller-intro img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 22px;
+        }
+
+        .form-box, .auth-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 15px;
+        }
+
+        .field label { font-size: .87rem; font-weight: 700; }
+
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font: inherit;
+            font-size: .92rem;
+            outline: none;
+        }
+
+        .field input:focus, .field select:focus, .field textarea:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(33,128,68,.10);
+        }
+
+        .field input[readonly] {
+            background: #F3F4F6;
+            color: #6B7280;
+        }
+
+        .field input[type="file"] {
+            background: #F9FAFB;
+            cursor: pointer;
+        }
+
+        .image-preview {
+            display: none;
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .form-success, .form-error {
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 9px;
+            font-weight: 700;
+        }
+
+        .form-success { background: #DCFCE7; color: #166534; }
+        .form-error { background: #FEE2E2; color: #991B1B; }
+
+        .auth-box p { color: var(--muted); margin: 12px 0 20px; }
+        .auth-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        /* SAFETY */
+
+        .safety {
+            background: #FFF7E2;
+            border: 1px solid #F3D995;
+            border-left: 5px solid var(--accent);
+            padding: 19px 21px;
+            border-radius: 12px;
+            color: #704B0B;
+            font-size: .92rem;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102D1C;
+            color: #DCE9DF;
+            padding: 36px 0;
+            margin-top: 10px;
+            font-size: .9rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-brand {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        footer a { color: #F8C64B; text-decoration: none; }
+
+        /* WHATSAPP */
+
+        .wa-dock {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 90;
+            width: 235px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px;
+            box-shadow: 0 10px 35px rgba(0,0,0,.15);
+        }
+
+        .wa-dock-title {
+            color: var(--primary);
+            font-size: .82rem;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .wa-options {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 8px;
+        }
+
+        .wa-pick {
+            text-align: left;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #F9FAFB;
+            font: inherit;
+            font-size: .79rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .wa-pick.active {
+            background: #DCFCE7;
+            border-color: var(--wa);
+            color: #166534;
+        }
+
+        .wa-active-label {
+            color: var(--muted);
+            font-size: .74rem;
+        }
+
+        @media(max-width: 850px) {
+            .nav { flex-wrap: wrap; padding: 12px 0; }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            .form-layout { grid-template-columns: 1fr; }
+
+            .transport-banner {
+                grid-template-columns: 1fr;
+                padding: 25px;
+            }
+
+            .transport-image { height: 260px; }
+        }
+
+        @media(max-width: 600px) {
+            .container { width: min(100% - 26px, 1160px); }
+            .nav { justify-content: space-between; }
+            .logo { font-size: 1.35rem; }
+            .nav > .btn { padding: 9px 12px; font-size: .8rem; }
+            .nav-links { gap: 12px; }
+            .nav-links a, .nav-logout button { font-size: .79rem; }
+
+            .hero { min-height: 520px; background-position: 58% center; }
+            .hero-content { padding: 65px 0; }
+            .hero h1 { font-size: 2.45rem; letter-spacing: -1.2px; }
+            .hero p { font-size: .96rem; }
+            .hero-actions .btn { width: 100%; }
+            .hero-trust { gap: 10px 18px; font-size: .78rem; }
+
+            section { padding: 48px 0; }
+            .section-heading { align-items: start; flex-direction: column; }
+            .grid { grid-template-columns: 1fr; }
+            .card-banner { height: 220px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-box { padding: 18px; }
+
+            .transport-banner { padding: 20px; }
+            .transport-image { height: 220px; }
+            .transport-content h2 { font-size: 1.9rem; }
+
+            .price-search { grid-template-columns: 1fr; }
+            .wa-dock {
+                width: auto;
+                left: 12px;
+                right: 12px;
+                bottom: 12px;
+            }
+
+            footer { padding-bottom: 180px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+
+        <a href="{% url 'home' %}" class="logo">
+            <span class="logo-mark">B</span>
+            BeiShamba
+        </a>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Nyumbani</a>
+            <a href="#bei-soko">Bei za Soko</a>
+            <a href="#usafirishaji">Usafirishaji</a>
+            <a href="#mazao">Mazao Yanayouzwa</a>
+            <a href="#uza-zao">Uza Zao</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}">Akaunti Yangu</a>
+
+                <form method="POST" action="{% url 'logout' %}" class="nav-logout">
+                    {% csrf_token %}
+                    <button type="submit">Toka</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Ingia</a>
+                <a href="{% url 'register' %}">Jisajili</a>
+            {% endif %}
+        </nav>
+
+        <a class="btn btn-green" id="headerWaBtn" target="_blank" rel="noopener">
+            Wasiliana Nasi
+        </a>
+
+    </div>
+</header>
+
+<!-- WHATSAPP SWITCHER -->
+
+<aside class="wa-dock" aria-label="Chagua namba ya WhatsApp">
+    <div class="wa-dock-title">Wasiliana na BeiShamba</div>
+
+    <div class="wa-options">
+        <button type="button" class="wa-pick active"
+                data-phone="255699886678"
+                data-label="Mkuu (+255 699 886 678)">
+            Mkuu · +255 699 886 678
+        </button>
+
+        <button type="button" class="wa-pick"
+                data-phone="255699886678"
+                data-label="Mauzo (+255 699 886 678)">
+            Mauzo · +255 699 886 678
+        </button>
+    </div>
+
+    <div class="wa-active-label" id="activeWaLabel">
+        Inatumika: Mkuu (+255 699 886 678)
+    </div>
+</aside>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                BEISHAMBA · SOKO LA KILIMO TANZANIA
+            </div>
+
+            <h1>
+                Soko la Mazao na
+                <span>Biashara ya Uhakika</span> Tanzania
+            </h1>
+
+            <p>
+                Ungana moja kwa moja na wakulima na wauzaji wa mazao.
+                Tafuta bidhaa, pata mazao yanayopatikana na fanya
+                biashara ya kilimo nchini Tanzania.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#mazao" class="btn btn-primary">
+                    Angalia Mazao Yanayouzwa
+                </a>
+
+                <a href="#bei-soko" class="btn btn-outline">
+                    Angalia Bei za Soko
+                </a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline">
+                        Akaunti Yangu
+                    </a>
+                {% else %}
+                    <a href="{% url 'register' %}" class="btn btn-outline">
+                        Jisajili Uza Mazao
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="hero-trust">
+                <span>Wakulima na wanunuzi</span>
+                <span>Matangazo ya mazao</span>
+                <span>Biashara ya moja kwa moja</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- MARKET PRICES: DATA FROM DJANGO DATABASE -->
+
+<section id="bei-soko">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-label">TAARIFA ZA MASOKO TANZANIA</div>
+                <h2 class="section-title">Bei za Mazao Sokoni</h2>
+                <p class="section-sub">
+                    Linganisha bei za mazao kutoka masoko na maeneo mbalimbali nchini.
+                </p>
+            </div>
+        </div>
+
+        <div class="price-info">
+            <span>✓</span>
+            <span>
+                Bei hizi hutolewa kupitia taarifa zilizowekwa na kuthibitishwa
+                kuchapishwa na usimamizi wa BeiShamba.
+            </span>
+        </div>
+
+        <div class="price-search">
+            <input
+                type="search"
+                id="priceSearch"
+                placeholder="Tafuta zao, mkoa, wilaya au soko..."
+                aria-label="Tafuta bei za soko">
+
+            <button type="button" class="btn btn-green" id="clearPriceSearch">
+                Ondoa utafutaji
+            </button>
+        </div>
+
+        {% if market_prices %}
+
+            <div class="price-table-wrap">
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>Zao</th>
+                            <th>Mkoa</th>
+                            <th>Wilaya</th>
+                            <th>Soko</th>
+                            <th>Bei ya Chini</th>
+                            <th>Bei ya Juu</th>
+                            <th>Kitengo</th>
+                            <th>Tarehe</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="marketPriceRows">
+
+                        {% for price in market_prices %}
+                        <tr class="market-price-row">
+
+                            <td class="price-crop">
+                                {{ price.crop_name }}
+                            </td>
+
+                            <td>{{ price.region }}</td>
+
+                            <td>
+                                {% if price.district %}
+                                    {{ price.district }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td>{{ price.market_name }}</td>
+
+                            <td class="price-value">
+                                TZS {{ price.price_min|floatformat:0 }}
+                            </td>
+
+                            <td class="price-value">
+                                TZS {{ price.price_max|floatformat:0 }}
+                            </td>
+
+                            <td>{{ price.price_unit }}</td>
+
+                            <td class="price-date">
+                                {{ price.recorded_on|date:"d/m/Y" }}
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="price-empty" id="noPriceSearchResults" style="display:none; margin-top:15px;">
+                <strong>Hakuna matokeo yaliyopatikana</strong>
+                Jaribu kutafuta kwa jina lingine la zao au eneo.
+            </div>
+
+            <p class="price-footnote">
+                * Bei zinaweza kutofautiana kulingana na ubora wa zao,
+                kiasi, msimu na hali ya soko. Hakikisha unathibitisha bei
+                kabla ya kufanya biashara.
+            </p>
+
+        {% else %}
+
+            <div class="price-empty">
+                <strong>Bado hakuna bei zilizochapishwa</strong>
+                Taarifa za bei zitaonekana hapa baada ya kuwekwa na
+                kuchapishwa kupitia mfumo wa usimamizi wa BeiShamba.
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+<!-- TRANSPORT SECTION -->
+
+<section id="usafirishaji">
+    <div class="container">
+
+        <div class="transport-banner">
+
+            <div class="transport-content">
+
+                <div class="section-label">
+                    HUDUMA ZA USAFIRISHAJI
+                </div>
+
+                <h2>
+                    Usafirishe Mazao Yako
+                    Kwa Urahisi Tanzania
+                </h2>
+
+                <p>
+                    Unahitaji gari kusafirisha mazao yako?
+                    BeiShamba inakuunganisha na wasafirishaji
+                    wenye magari mbalimbali kutoka maeneo tofauti
+                    nchini Tanzania.
+                </p>
+
+                <div class="transport-features">
+                    <span>✓ Pickup</span>
+                    <span>✓ Canter</span>
+                    <span>✓ Lori na Fuso</span>
+                    <span>✓ Trekta</span>
+                    <span>✓ Usafirishaji wa mazao</span>
+                </div>
+
+                <a href="{% url 'transport' %}" class="btn btn-green">
+                    Angalia Magari Yanayopatikana →
+                </a>
+
+            </div>
+
+            <div class="transport-image">
+                <img
+                    src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Gari la usafirishaji wa mizigo"
+                    loading="lazy">
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- MARKETPLACE LISTINGS -->
+
+<section id="mazao">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-label">SOKO LA BEISHAMBA</div>
+                <h2 class="section-title">Mazao Yanayouzwa Sasa</h2>
+                <p class="section-sub">
+                    Pata mazao kutoka kwa wakulima na wauzaji mbalimbali.
+                </p>
+            </div>
+        </div>
+
+        <div class="pills" id="categoryPills">
+            <button class="pill active" data-cat="Yote">Mazao Yote</button>
+            <button class="pill" data-cat="Nafaka">Nafaka</button>
+            <button class="pill" data-cat="Mbogamboga">Mbogamboga</button>
+            <button class="pill" data-cat="Matunda">Matunda</button>
+        </div>
+
+        <div class="grid" id="listingsGrid">
+
+            {% for item in listings %}
+            <div class="card"
+                 data-cat="{% if item.crop_name == 'Mahindi' or item.crop_name == 'Mchele' or item.crop_name == 'Maharage' %}Nafaka{% elif item.crop_name == 'Vitunguu' or item.crop_name == 'Viazi Mviringo' %}Mbogamboga{% elif item.crop_name == 'Parachichi' %}Matunda{% endif %}">
+
+                <div class="card-banner">
+
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}"
+                             alt="Picha halisi ya {{ item.crop_name }}"
+                             loading="lazy">
+
+                    {% elif item.crop_name == 'Mahindi' %}
+                        <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=900&q=85"
+                             alt="Mahindi shambani" loading="lazy">
+
+                    {% elif item.crop_name == 'Mchele' %}
+                        <img src="https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=900&q=85"
+                             alt="Mchele" loading="lazy">
+
+                    {% elif item.crop_name == 'Maharage' %}
+                        <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=900&q=85"
+                             alt="Maharage" loading="lazy">
+
+                    {% elif item.crop_name == 'Vitunguu' %}
+                        <img src="https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=900&q=85"
+                             alt="Mazao ya vitunguu" loading="lazy">
+
+                    {% elif item.crop_name == 'Viazi Mviringo' %}
+                        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=85"
+                             alt="Viazi" loading="lazy">
+
+                    {% elif item.crop_name == 'Parachichi' %}
+                        <img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=900&q=85"
+                             alt="Parachichi" loading="lazy">
+                    {% endif %}
+
+                    <span class="badge-verified">✓ Tangazo Sokoni</span>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="card-title">{{ item.crop_name }}</div>
+
+                    <div class="card-meta">
+                        {{ item.farmer.region }} ·
+                        {{ item.quantity_amount }} {{ item.quantity_unit }}
+                        <br>
+                        Muuzaji: {{ item.farmer.full_name }}
+                    </div>
+
+                    <div class="card-price">
+                        TZS {{ item.price_amount|floatformat:2 }}
+                        <span style="font-size:.85rem;font-weight:600;">
+                            / {{ item.price_unit }}
+                        </span>
+                    </div>
+
+                    {% if item.description %}
+                        <p class="card-description">{{ item.description }}</p>
+                    {% endif %}
+
+                    <div class="card-footer">
+                        <a class="btn btn-wa listing-wa-link"
+                           href="#"
+                           data-name="{{ item.crop_name }}"
+                           data-region="{{ item.farmer.region }}"
+                           data-price="{{ item.price_amount }}"
+                           data-unit="{{ item.price_unit }}">
+                            Uliza / Agiza Kupitia WhatsApp
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            {% empty %}
+                <div class="auth-box">
+                    <h3 style="color:var(--primary);">Bado hakuna matangazo mapya</h3>
+                    <p>
+                        Weka zao lako sokoni na uwe miongoni mwa
+                        wauzaji wa kwanza wa BeiShamba.
+                    </p>
+                    <a href="#uza-zao" class="btn btn-green">Weka Tangazo</a>
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+<!-- SELLER FORM -->
+
+<section id="uza-zao">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <div class="section-label">JIUNGE NA SOKO</div>
+                <h2 class="section-title">Uza Zao Lako</h2>
+                <p class="section-sub">
+                    Wafikie wanunuzi kwa kuweka tangazo la zao lako.
+                </p>
+            </div>
+        </div>
+
+        {% if user.is_authenticated %}
+
+            <div class="form-layout">
+
+                <div class="seller-intro">
+                    <h3>Fungua soko la mazao yako.</h3>
+                    <p>
+                        Weka taarifa sahihi za zao lako, kiasi na bei.
+                        Tangazo lako litapitiwa kabla ya kuonekana sokoni.
+                    </p>
+
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85"
+                         alt="Shamba la kilimo Tanzania" loading="lazy">
+                </div>
+
+                <div class="form-box">
+
+                    <form id="sellerForm"
+                          method="POST"
+                          action="{% url 'home' %}"
+                          enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label for="sellerName">Jina Kamili</label>
+                                <input id="sellerName" type="text"
+                                       value="{{ user.farmer_profile.full_name }}" readonly>
+                            </div>
+
+                            <div class="field">
+                                <label for="sellerPhone">Namba ya Simu</label>
+                                <input id="sellerPhone" type="text"
+                                       value="{{ user.username }}" readonly>
+                            </div>
+
+                            <div class="field">
+                                <label for="sellerCrop">Aina ya Zao</label>
+                                <select id="sellerCrop" name="sellerCrop" required>
+                                    <option value="">Chagua zao</option>
+                                    <option value="Mahindi">Mahindi</option>
+                                    <option value="Mchele">Mchele</option>
+                                    <option value="Maharage">Maharage</option>
+                                    <option value="Vitunguu">Vitunguu</option>
+                                    <option value="Viazi Mviringo">Viazi Mviringo</option>
+                                    <option value="Parachichi">Parachichi</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="sellerRegion">Mkoa / Wilaya</label>
+                                <input id="sellerRegion" name="sellerRegion" type="text"
+                                       value="{{ user.farmer_profile.region }} / {{ user.farmer_profile.district }}"
+                                       required placeholder="Mf. Mbeya / Kyela">
+                            </div>
+
+                            <div class="field">
+                                <label for="sellerQty">Kiasi Kilichopo</label>
+                                <input id="sellerQty" name="sellerQty" type="text"
+                                       required placeholder="Mf. Magunia 50, Kreti 20 au Kg 100">
+                            </div>
+
+                            <div class="field">
+                                <label for="sellerPrice">Bei Unayotaka (TZS)</label>
+                                <input id="sellerPrice" name="sellerPrice" type="number"
+                                       min="1" step="0.01" required placeholder="Mf. 230000">
+                            </div>
+
+                        </div>
+
+                        <div class="field">
+                            <label for="sellerNotes">Maelezo Mafupi</label>
+                            <textarea id="sellerNotes" name="sellerNotes" rows="3"
+                                      placeholder="Mf. Zao jipya, limekaushwa vizuri, usafiri unapatikana..."></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="sellerImage">Picha Halisi ya Zao Lako</label>
+
+                            <input
+                                type="file"
+                                id="sellerImage"
+                                name="sellerImage"
+                                accept="image/jpeg,image/png,image/webp"
+                                required
+                            >
+
+                            <small style="color:#6B7280;">
+                                Chagua picha halisi ya zao lako kutoka kwenye simu au computer.
+                                Inaruhusiwa JPG, PNG au WEBP.
+                            </small>
+
+                            <img
+                                id="imagePreview"
+                                class="image-preview"
+                                src=""
+                                alt="Preview ya picha ya zao"
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-green">
+                            Tuma Tangazo Langu
+                        </button>
+                    </form>
+
+                    {% if success_message %}
+                        <div class="form-success">{{ success_message }}</div>
+                    {% endif %}
+
+                    {% if error_message %}
+                        <div class="form-error">{{ error_message }}</div>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        {% else %}
+
+            <div class="auth-box">
+                <h3 style="color:var(--primary);">Unataka kuuza mazao yako?</h3>
+
+                <p>
+                    Ili kuweka tangazo lako sokoni, unatakiwa kuwa na
+                    akaunti ya BeiShamba. Jisajili au ingia kwenye akaunti yako
+                    ili uanze kuuza mazao.
+                </p>
+
+                <div class="auth-actions">
+                    <a href="{% url 'register' %}" class="btn btn-green">
+                        Jisajili Sasa
+                    </a>
+
+                    <a href="{% url 'login' %}" class="btn"
+                       style="background:#E5E7EB;color:#111827;">
+                        Tayari Nina Akaunti
+                    </a>
+                </div>
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+<!-- SAFETY NOTICE -->
+
+<section style="padding-top:0;">
+    <div class="container">
+        <div class="safety">
+            <strong>Tahadhari ya Usalama:</strong>
+            Hakikisha unakagua mzigo na kumthibitisha muuzaji kabla
+            ya kufanya malipo ya mwisho. Usitume pesa bila uthibitisho
+            wa mzigo wako.
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container footer-inner">
+
+        <div>
+            <div class="footer-brand">BeiShamba</div>
+            <div>Soko la Mazao na Usafirishaji Tanzania</div>
+        </div>
+
+        <div>
+            Wasiliana:
+            <a id="footerWaLink" target="_blank" rel="noopener">
+                +255 699 886 678
+            </a>
+            <br>
+            © 2026 BeiShamba. Haki zote zimehifadhiwa.
+        </div>
+
+    </div>
+</footer>
+
+<script>
+    let WHATSAPP_NUMBER = "255699886678";
+
+    function formatPhone(phone) {
+        return "+" + phone.replace(
+            /^(\d{3})(\d{3})(\d{3})(\d{3})$/,
+            "$1 $2 $3 $4"
+        );
+    }
+
+    function buildWaLink(message) {
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    function updateListingWhatsAppLinks() {
+        document.querySelectorAll(".listing-wa-link").forEach(link => {
+            const message =
+                `Habari BeiShamba, naomba kuagiza/kuulizia ${link.dataset.name} kutoka ${link.dataset.region}. Bei: ${link.dataset.price} TZS kwa ${link.dataset.unit}.`;
+
+            link.href = buildWaLink(message);
+            link.target = "_blank";
+            link.rel = "noopener";
+        });
+    }
+
+    function syncWhatsAppLinks() {
+        document.getElementById("headerWaBtn").href =
+            buildWaLink("Habari BeiShamba, ningependa kupata maelezo kuhusu mazao na huduma zenu.");
+
+        const footerLink = document.getElementById("footerWaLink");
+
+        footerLink.href = buildWaLink("Habari BeiShamba!");
+        footerLink.textContent = formatPhone(WHATSAPP_NUMBER);
+
+        updateListingWhatsAppLinks();
+    }
+
+    /* FILTER YA MATANGAZO YA MAZAO */
+
+    function renderListings(category = "Yote") {
+        document.querySelectorAll("#listingsGrid .card").forEach(card => {
+            card.style.display =
+                category === "Yote" || card.dataset.cat === category
+                    ? "flex"
+                    : "none";
+        });
+    }
+
+    document.querySelectorAll("#categoryPills .pill").forEach(button => {
+        button.addEventListener("click", () => {
+            document.querySelectorAll("#categoryPills .pill").forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            button.classList.add("active");
+            renderListings(button.dataset.cat);
+        });
+    });
+
+    /* UTAFUTAJI WA BEI ZA SOKO */
+
+    const priceSearch = document.getElementById("priceSearch");
+    const clearPriceSearch = document.getElementById("clearPriceSearch");
+    const priceRows = document.querySelectorAll(".market-price-row");
+    const noPriceResults = document.getElementById("noPriceSearchResults");
+
+    function filterMarketPrices() {
+        if (!priceSearch) return;
+
+        const searchText = priceSearch.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        priceRows.forEach(row => {
+            const rowText = row.textContent.toLowerCase();
+            const matches = rowText.includes(searchText);
+
+            row.style.display = matches ? "" : "none";
+
+            if (matches) visibleCount++;
+        });
+
+        if (noPriceResults) {
+            noPriceResults.style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+    }
+
+    if (priceSearch) {
+        priceSearch.addEventListener("input", filterMarketPrices);
+    }
+
+    if (clearPriceSearch) {
+        clearPriceSearch.addEventListener("click", () => {
+            if (priceSearch) {
+                priceSearch.value = "";
+                filterMarketPrices();
+                priceSearch.focus();
+            }
+        });
+    }
+
+    /* PREVIEW YA PICHA KABLA YA KUTUMA TANGAZO */
+
+    const sellerImageInput = document.getElementById("sellerImage");
+    const imagePreview = document.getElementById("imagePreview");
+
+    if (sellerImageInput && imagePreview) {
+        sellerImageInput.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (!file) {
+                imagePreview.src = "";
+                imagePreview.style.display = "none";
+                return;
+            }
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                alert("Tafadhali chagua picha ya JPG, PNG au WEBP.");
+                this.value = "";
+                imagePreview.src = "";
+                imagePreview.style.display = "none";
+                return;
+            }
+
+            const maxSize = 5 * 1024 * 1024;
+
+            if (file.size > maxSize) {
+                alert("Picha ni kubwa sana. Tafadhali chagua picha isiyozidi 5MB.");
+                this.value = "";
+                imagePreview.src = "";
+                imagePreview.style.display = "none";
+                return;
+            }
+
+            if (imagePreview.dataset.objectUrl) {
+                URL.revokeObjectURL(imagePreview.dataset.objectUrl);
+            }
+
+            const imageURL = URL.createObjectURL(file);
+
+            imagePreview.src = imageURL;
+            imagePreview.dataset.objectUrl = imageURL;
+            imagePreview.style.display = "block";
+        });
+    }
+
+    /* WHATSAPP SWITCHER */
+
+    document.querySelectorAll(".wa-pick").forEach(button => {
+        button.addEventListener("click", () => {
+            document.querySelectorAll(".wa-pick").forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            button.classList.add("active");
+
+            WHATSAPP_NUMBER = button.dataset.phone;
+
+            document.getElementById("activeWaLabel").textContent =
+                `Inatumika: ${button.dataset.label}`;
+
+            syncWhatsAppLinks();
+        });
+    });
+
+    renderListings();
+    syncWhatsAppLinks();
+</script>
+
+</body>
+</html>

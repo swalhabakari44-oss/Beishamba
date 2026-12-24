@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14532d">
+
+    <title>Jisajili kama Msafirishaji | BeiShamba</title>
+
+    <style>
+        :root {
+            --green: #14532d;
+            --green-light: #166534;
+            --gold: #f5b942;
+            --bg: #f5f7f3;
+            --text: #1f2937;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--green);
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #14532d, #166534);
+            color: white;
+            text-align: center;
+            padding: 48px 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(25px, 5vw, 38px);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #e2e8f0;
+        }
+
+        .container {
+            width: min(900px, 92%);
+            margin: 35px auto;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.06);
+        }
+
+        .section-title {
+            color: var(--green);
+            font-size: 20px;
+            margin: 25px 0 15px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            font-size: 15px;
+            font-family: inherit;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #86efac;
+            border-color: var(--green);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .help {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .message {
+            padding: 14px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: var(--green);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .submit-btn:hover {
+            background: var(--green-light);
+        }
+
+        .notice {
+            margin-top: 18px;
+            padding: 15px;
+            background: #fffbeb;
+            border-left: 4px solid var(--gold);
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        footer {
+            background: #102d1b;
+            color: #d1d5db;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Bei<span>Shamba</span></div>
+    <a href="{% url 'transport' %}">← Rudi Usafirishaji</a>
+</header>
+
+<section class="hero">
+    <h1>Jisajili kama Msafirishaji</h1>
+    <p>
+        Tangaza huduma zako za usafirishaji na wafikie
+        wakulima na wanunuzi kutoka maeneo mbalimbali Tanzania.
+    </p>
+</section>
+
+<main class="container">
+    <div class="form-card">
+
+        {% if error_message %}
+            <div class="message error">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        {% if success_message %}
+            <div class="message success">
+                {{ success_message }}
+            </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <h2 class="section-title">1. Taarifa za Msafirishaji</h2>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Jina kamili *</label>
+                    <input type="text" name="full_name"
+                           placeholder="Mfano: Juma Ally" required>
+                </div>
+
+                <div class="field">
+                    <label>Namba ya simu / WhatsApp *</label>
+                    <input type="tel" name="phone"
+                           placeholder="07XXXXXXXX" required>
+                </div>
+
+            </div>
+
+            <h2 class="section-title">2. Taarifa za Gari</h2>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Aina ya gari *</label>
+                    <select name="vehicle_type" required>
+                        <option value="">Chagua aina ya gari</option>
+                        <option value="Pickup">Pickup</option>
+                        <option value="Canter">Canter</option>
+                        <option value="Lori">Lori</option>
+                        <option value="Fuso">Fuso</option>
+                        <option value="Trekta">Trekta</option>
+                        <option value="Gari Nyingine">Gari Nyingine</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Uwezo wa kubeba *</label>
+                    <input type="text" name="capacity"
+                           placeholder="Mfano: Tani 5" required>
+                </div>
+
+                <div class="field full">
+                    <label>Picha ya gari</label>
+                    <input type="file" name="vehicle_image"
+                           accept="image/*">
+                    <span class="help">
+                        Weka picha halisi ya gari lako.
+                    </span>
+                </div>
+
+            </div>
+
+            <h2 class="section-title">3. Maeneo ya Huduma</h2>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Mkoa unaoanzia *</label>
+                    <input type="text" name="origin_region"
+                           placeholder="Mfano: Tabora" required>
+                </div>
+
+                <div class="field">
+                    <label>Wilaya unayoanzia *</label>
+                    <input type="text" name="origin_district"
+                           placeholder="Mfano: Kaliua" required>
+                </div>
+
+                <div class="field full">
+                    <label>Mikoa unayoweza kufikisha mizigo *</label>
+                    <textarea name="destination_regions"
+                              placeholder="Mfano: Tabora, Dodoma, Dar es Salaam, Mwanza"
+                              required></textarea>
+                </div>
+
+            </div>
+
+            <h2 class="section-title">4. Gharama za Usafirishaji</h2>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Aina ya gharama *</label>
+                    <select name="cost_type" id="cost_type" required>
+                        <option value="Negotiable">Kwa maelewano</option>
+                        <option value="Fixed">Bei maalumu</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Bei ya usafirishaji (TZS)</label>
+                    <input type="number" name="cost_amount"
+                           id="cost_amount" min="1" step="0.01"
+                           placeholder="Mfano: 150000">
+                    <span class="help">
+                        Inahitajika ukiweka bei maalumu.
+                    </span>
+                </div>
+
+                <div class="field full">
+                    <label>Maelezo ya ziada</label>
+                    <textarea name="description"
+                              placeholder="Eleza huduma zako, aina ya mizigo unayobeba na maelezo mengine..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="notice">
+                <strong>Muhimu:</strong>
+                Baada ya kutuma taarifa zako, BeiShamba itazihakiki.
+                Tangazo lako litaonekana baada ya kuidhinishwa na
+                msimamizi.
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Tuma Taarifa za Usajili
+            </button>
+
+        </form>
+    </div>
+</main>
+
+<footer>
+    © 2026 BeiShamba | Soko la Mazao na Usafirishaji Tanzania
+</footer>
+
+<script>
+    const costType = document.getElementById("cost_type");
+    const costAmount = document.getElementById("cost_amount");
+
+    function updateCostField() {
+        costAmount.required = costType.value === "Fixed";
+    }
+
+    costType.addEventListener("change", updateCostField);
+    updateCostField();
+</script>
+
+</body>
+</html>
