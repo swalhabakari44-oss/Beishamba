@@ -3,16 +3,27 @@ import re
 from decimal import Decimal, InvalidOperation
 from urllib.parse import quote_plus
 
+from django.contrib import messages
 from django.contrib.auth import (
     authenticate,
     login,
     logout,
     get_user_model,
 )
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import (
+    login_required,
+    user_passes_test,
+)
 from django.db import transaction, IntegrityError
-from django.shortcuts import render, redirect
-from django.views.decorators.http import require_http_methods
+from django.shortcuts import (
+    render,
+    redirect,
+    get_object_or_404,
+)
+from django.views.decorators.http import (
+    require_http_methods,
+    require_POST,
+)
 
 from .models import (
     Farmer,
@@ -46,7 +57,11 @@ def clean_phone(phone):
     if phone.startswith("0"):
         phone = "255" + phone[1:]
 
-    if not phone.isdigit() or len(phone) != 12 or not phone.startswith("255"):
+    if (
+        not phone.isdigit()
+        or len(phone) != 12
+        or not phone.startswith("255")
+    ):
         raise ValueError(
             "Namba ya simu si sahihi. Tumia mfano 0712345678."
         )
@@ -181,7 +196,11 @@ def home(request):
                 "Akaunti yako haina taarifa za mkulima."
             )
 
-        except (ValueError, InvalidOperation, IntegrityError) as error:
+        except (
+            ValueError,
+            InvalidOperation,
+            IntegrityError,
+        ) as error:
             error_message = (
                 "Taarifa hazijahifadhiwa. " + str(error)
             )
@@ -264,7 +283,6 @@ def register(request):
 
     error_message = ""
 
-    # Pokea aina ya akaunti kutoka kwenye URL
     role = request.GET.get("role", "farmer").strip().lower()
 
     if role not in ["farmer", "buyer"]:
@@ -272,7 +290,6 @@ def register(request):
 
     if request.method == "POST":
 
-        # Role inatoka kwenye hidden input ya form
         role = request.POST.get("role", "").strip().lower()
 
         full_name = request.POST.get("full_name", "").strip()
@@ -447,37 +464,79 @@ def dashboard(request):
 
     user = request.user
 
-    # ADMIN
-    if user.is_staff or user.is_superuser:
+    # =================================================
+    # ADMIN DASHBOARD
+    # SUPERUSER PEKEE
+    # =================================================
+
+    if user.is_superuser:
+
+        context = {
+            "role": "admin",
+            "profile": user,
+            "user": user,
+
+            # TAKWIMU ZA WATUMIAJI
+            "total_users": User.objects.count(),
+            "total_farmers": Farmer.objects.count(),
+            "total_buyers": Buyer.objects.count(),
+            "total_transporters": Transporter.objects.count(),
+
+            # MATANGAZO YA MAZAO
+            "total_listings": CropListing.objects.count(),
+
+            "approved_listings": CropListing.objects.filter(
+                is_approved=True
+            ).count(),
+
+            "pending_listings": CropListing.objects.filter(
+                is_approved=False,
+                is_available=True
+            ).count(),
+
+            # WASAFIRISHAJI
+            "pending_transporters": Transporter.objects.filter(
+                is_approved=False,
+                is_available=True
+            ).count(),
+
+            # BEI ZA SOKO
+            "total_market_prices": MarketPrice.objects.filter(
+                is_published=True
+            ).count(),
+
+            # MATANGAZO YA HIVI KARIBUNI
+            "latest_listings": CropListing.objects.select_related(
+                "farmer"
+            ).order_by("-created_at")[:5],
+        }
 
         return render(
             request,
             "marketplace/dashboard.html",
-            {
-                "role": "admin",
-                "profile": user,
-                "user": user,
-            }
+            context
         )
 
-    # FARMER
+    # =================================================
+    # FARMER DASHBOARD
+    # =================================================
+
     farmer = Farmer.objects.filter(user=user).first()
 
     if farmer:
 
-        my_listings = (
-            CropListing.objects
-            .filter(farmer=farmer)
-            .order_by("-created_at")
-        )
+        my_listings = CropListing.objects.filter(
+            farmer=farmer
+        ).order_by("-created_at")
 
-        marketplace_listings = (
-            CropListing.objects
-            .filter(is_available=True, is_approved=True)
-            .exclude(farmer=farmer)
-            .select_related("farmer")
-            .order_by("-created_at")
-        )
+        marketplace_listings = CropListing.objects.filter(
+            is_available=True,
+            is_approved=True
+        ).exclude(
+            farmer=farmer
+        ).select_related(
+            "farmer"
+        ).order_by("-created_at")
 
         return render(
             request,
@@ -488,28 +547,35 @@ def dashboard(request):
                 "farmer": farmer,
                 "listings": my_listings,
                 "marketplace_listings": marketplace_listings,
+
                 "total_listings": my_listings.count(),
+
                 "approved_listings": my_listings.filter(
                     is_approved=True,
-                    is_available=True,
+                    is_available=True
                 ).count(),
+
                 "pending_listings": my_listings.filter(
-                    is_approved=False
+                    is_approved=False,
+                    is_available=True
                 ).count(),
             }
         )
 
-    # BUYER
+    # =================================================
+    # BUYER DASHBOARD
+    # =================================================
+
     buyer = Buyer.objects.filter(user=user).first()
 
     if buyer:
 
-        available_listings = (
-            CropListing.objects
-            .filter(is_available=True, is_approved=True)
-            .select_related("farmer")
-            .order_by("-created_at")
-        )
+        available_listings = CropListing.objects.filter(
+            is_available=True,
+            is_approved=True
+        ).select_related(
+            "farmer"
+        ).order_by("-created_at")
 
         return render(
             request,
@@ -523,7 +589,10 @@ def dashboard(request):
             }
         )
 
-    # TRANSPORTER
+    # =================================================
+    # TRANSPORTER DASHBOARD
+    # =================================================
+
     transporter = Transporter.objects.filter(user=user).first()
 
     if transporter:
@@ -545,7 +614,7 @@ def dashboard(request):
 # KUTOKA KWENYE AKAUNTI
 # =====================================================
 
-@require_http_methods(["POST"])
+@require_POST
 def logout_view(request):
 
     logout(request)
@@ -714,3 +783,185 @@ def transporter_register(request):
             "error_message": error_message,
         }
     )
+
+
+# =====================================================
+# ADMIN SECURITY
+# SUPERUSER PEKEE
+# =====================================================
+
+def is_admin(user):
+    return user.is_authenticated and user.is_superuser
+
+
+# =====================================================
+# ADMIN APPROVALS DASHBOARD
+# =====================================================
+
+@user_passes_test(is_admin, login_url="login")
+def admin_approvals(request):
+
+    pending_listings = (
+        CropListing.objects
+        .filter(
+            is_approved=False,
+            is_available=True
+        )
+        .select_related("farmer")
+        .order_by("-created_at")
+    )
+
+    pending_transporters = (
+        Transporter.objects
+        .filter(
+            is_approved=False,
+            is_available=True
+        )
+        .order_by("-created_at")
+    )
+
+    rejected_listings = (
+        CropListing.objects
+        .filter(
+            is_approved=False,
+            is_available=False
+        )
+        .select_related("farmer")
+        .order_by("-created_at")
+    )
+
+    rejected_transporters = (
+        Transporter.objects
+        .filter(
+            is_approved=False,
+            is_available=False
+        )
+        .order_by("-created_at")
+    )
+
+    return render(
+        request,
+        "marketplace/admin_approvals.html",
+        {
+            "pending_listings": pending_listings,
+            "pending_transporters": pending_transporters,
+            "rejected_listings": rejected_listings,
+            "rejected_transporters": rejected_transporters,
+        }
+    )
+
+
+# =====================================================
+# APPROVE / REJECT CROP LISTING
+# =====================================================
+
+@user_passes_test(is_admin, login_url="login")
+@require_POST
+def approve_listing(request, listing_id):
+
+    listing = get_object_or_404(
+        CropListing,
+        id=listing_id
+    )
+
+    action = request.POST.get("action", "").strip()
+
+    if action == "approve":
+
+        listing.is_approved = True
+        listing.is_available = True
+
+        listing.save(
+            update_fields=[
+                "is_approved",
+                "is_available"
+            ]
+        )
+
+        messages.success(
+            request,
+            f"Tangazo la {listing.crop_name} limeidhinishwa."
+        )
+
+    elif action == "reject":
+
+        listing.is_approved = False
+        listing.is_available = False
+
+        listing.save(
+            update_fields=[
+                "is_approved",
+                "is_available"
+            ]
+        )
+
+        messages.success(
+            request,
+            f"Tangazo la {listing.crop_name} limekataliwa."
+        )
+
+    else:
+        messages.error(
+            request,
+            "Kitendo ulichochagua si sahihi."
+        )
+
+    return redirect("admin_approvals")
+
+
+# =====================================================
+# APPROVE / REJECT TRANSPORTER
+# =====================================================
+
+@user_passes_test(is_admin, login_url="login")
+@require_POST
+def approve_transporter(request, transporter_id):
+
+    transporter = get_object_or_404(
+        Transporter,
+        id=transporter_id
+    )
+
+    action = request.POST.get("action", "").strip()
+
+    if action == "approve":
+
+        transporter.is_approved = True
+        transporter.is_available = True
+
+        transporter.save(
+            update_fields=[
+                "is_approved",
+                "is_available"
+            ]
+        )
+
+        messages.success(
+            request,
+            f"Msafirishaji {transporter.full_name} ameidhinishwa."
+        )
+
+    elif action == "reject":
+
+        transporter.is_approved = False
+        transporter.is_available = False
+
+        transporter.save(
+            update_fields=[
+                "is_approved",
+                "is_available"
+            ]
+        )
+
+        messages.success(
+            request,
+            f"Msafirishaji {transporter.full_name} amekataliwa."
+        )
+
+    else:
+        messages.error(
+            request,
+            "Kitendo ulichochagua si sahihi."
+        )
+
+    return redirect("admin_approvals")

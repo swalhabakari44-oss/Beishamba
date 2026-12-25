@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Dashboard | BeiShamba</title>
 
     <style>
@@ -61,7 +60,7 @@
 
         .container {
             width: 90%;
-            max-width: 1150px;
+            max-width: 1250px;
             margin: 35px auto;
         }
 
@@ -226,6 +225,120 @@
             color: #176b39;
         }
 
+        /* ADMIN DASHBOARD */
+
+        .admin-hero {
+            background: linear-gradient(120deg, #145b32, #23834a);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .admin-hero h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .admin-hero p {
+            color: #e1f2e6;
+            line-height: 1.7;
+        }
+
+        .admin-label {
+            display: inline-block;
+            margin-top: 17px;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .admin-stat {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+            border: 1px solid #edf1ed;
+        }
+
+        .admin-stat small {
+            display: block;
+            color: #777;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .admin-stat strong {
+            display: block;
+            color: #176b39;
+            font-size: 30px;
+        }
+
+        .admin-stat span {
+            display: block;
+            color: #999;
+            margin-top: 7px;
+            font-size: 12px;
+        }
+
+        .admin-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .admin-action {
+            padding: 20px;
+            border: 1px solid #e8eee8;
+            border-radius: 12px;
+            background: #fbfdfb;
+        }
+
+        .admin-action h3 {
+            color: #176b39;
+            margin-bottom: 9px;
+            font-size: 16px;
+        }
+
+        .admin-action p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .admin-action a {
+            display: inline-block;
+            color: #176b39;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .admin-action a:hover {
+            text-decoration: underline;
+        }
+
+        .admin-note {
+            background: #fff8e8;
+            border: 1px solid #f3e2b8;
+            color: #795d1c;
+            padding: 17px;
+            border-radius: 10px;
+            line-height: 1.7;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
         footer {
             text-align: center;
             padding: 25px;
@@ -234,11 +347,11 @@
         }
 
         @media (max-width: 750px) {
-            .stats {
+            .stats, .admin-stats {
                 grid-template-columns: 1fr;
             }
 
-            .info-grid {
+            .admin-actions, .info-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -255,7 +368,7 @@
                 padding: 17px;
             }
 
-            .welcome h1 {
+            .welcome h1, .admin-hero h1 {
                 font-size: 23px;
             }
         }
@@ -265,7 +378,6 @@
 <body>
 
 <header class="navbar">
-
     <div class="logo">🌱 BeiShamba</div>
 
     <nav class="nav-links">
@@ -277,7 +389,6 @@
             <button type="submit" class="logout">Toka</button>
         </form>
     </nav>
-
 </header>
 
 <main class="container">
@@ -287,17 +398,11 @@
 
     <section class="welcome">
         <h1>Karibu, {{ farmer.full_name }} 👋</h1>
-
-        <p>
-            Hii ni dashboard yako ya mkulima.
-            Simamia mazao yako na fuatilia matangazo yako.
-        </p>
-
+        <p>Hii ni dashboard yako ya mkulima. Simamia mazao yako na fuatilia matangazo yako.</p>
         <p>📍 {{ farmer.region }}, {{ farmer.district }}</p>
     </section>
 
     <section class="stats">
-
         <div class="stat-card">
             <h3>Jumla ya Mazao Yangu</h3>
             <div class="number">{{ total_listings }}</div>
@@ -312,21 +417,15 @@
             <h3>Yanayosubiri Uhakiki</h3>
             <div class="number">{{ pending_listings }}</div>
         </div>
-
     </section>
 
     <section class="section">
-
         <div class="section-header">
             <h2>📦 Mazao Yangu</h2>
-
-            <a href="{% url 'home' %}" class="add-btn">
-                + Sajili Zao Jipya
-            </a>
+            <a href="{% url 'home' %}" class="add-btn">+ Sajili Zao Jipya</a>
         </div>
 
         {% if listings %}
-
         <div class="table-wrapper">
             <table>
                 <thead>
@@ -339,22 +438,12 @@
                         <th>Tarehe</th>
                     </tr>
                 </thead>
-
                 <tbody>
                     {% for listing in listings %}
                     <tr>
                         <td>{{ listing.crop_name }}</td>
-
-                        <td>
-                            {{ listing.quantity_amount }}
-                            {{ listing.quantity_unit }}
-                        </td>
-
-                        <td>
-                            TSh {{ listing.price_amount }}
-                            / {{ listing.price_unit }}
-                        </td>
-
+                        <td>{{ listing.quantity_amount }} {{ listing.quantity_unit }}</td>
+                        <td>TSh {{ listing.price_amount }} / {{ listing.price_unit }}</td>
                         <td>
                             {% if listing.is_approved %}
                                 <span class="status approved">Imeidhinishwa</span>
@@ -362,7 +451,6 @@
                                 <span class="status pending">Inasubiri</span>
                             {% endif %}
                         </td>
-
                         <td>
                             {% if listing.is_available %}
                                 <span class="status approved">Inapatikana</span>
@@ -370,24 +458,19 @@
                                 <span class="status unavailable">Haipatikani</span>
                             {% endif %}
                         </td>
-
                         <td>{{ listing.created_at|date:"d/m/Y" }}</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
-
         {% else %}
-
         <div class="empty">
             <h3>Bado hujasajili zao lolote.</h3>
             <p>Anza kwa kusajili zao lako la kwanza.</p>
             <a href="{% url 'home' %}">Sajili Zao Lako</a>
         </div>
-
         {% endif %}
-
     </section>
 
     <section class="section">
@@ -406,7 +489,6 @@
                         <th>Bei</th>
                     </tr>
                 </thead>
-
                 <tbody>
                     {% for listing in marketplace_listings %}
                     <tr>
@@ -430,12 +512,7 @@
 
     <section class="welcome">
         <h1>Karibu, {{ buyer.full_name }} 👋</h1>
-
-        <p>
-            Hii ni dashboard yako ya mnunuzi.
-            Tafuta mazao kutoka kwa wakulima mbalimbali Tanzania.
-        </p>
-
+        <p>Hii ni dashboard yako ya mnunuzi. Tafuta mazao kutoka kwa wakulima mbalimbali Tanzania.</p>
         <p>📍 {{ buyer.region }}, {{ buyer.district }}</p>
     </section>
 
@@ -474,7 +551,6 @@
                         <th>Bei</th>
                     </tr>
                 </thead>
-
                 <tbody>
                     {% for listing in marketplace_listings %}
                     <tr>
@@ -502,11 +578,7 @@
 
     <section class="welcome">
         <h1>Karibu, {{ transporter.full_name }} 👋</h1>
-
-        <p>
-            Hii ni dashboard yako ya msafirishaji.
-            Simamia taarifa za usafiri na matangazo yako.
-        </p>
+        <p>Hii ni dashboard yako ya msafirishaji. Simamia taarifa za usafiri na matangazo yako.</p>
     </section>
 
     <section class="section">
@@ -515,7 +587,6 @@
         </div>
 
         <div class="info-grid">
-
             <div class="info-item">
                 <small>Aina ya Gari</small>
                 <strong>{{ transporter.vehicle_type }}</strong>
@@ -551,7 +622,6 @@
                     {% endif %}
                 </strong>
             </div>
-
         </div>
     </section>
 
@@ -591,29 +661,161 @@
     <!-- ADMIN DASHBOARD -->
     {% elif role == "admin" %}
 
-    <section class="welcome">
-        <h1>Karibu kwenye Usimamizi wa BeiShamba 👋</h1>
-
+    <section class="admin-hero">
+        <h1>Karibu, {{ user.first_name|default:user.username }} 👋</h1>
         <p>
-            Hii ni dashboard ya msimamizi wa mfumo.
-            Unaweza kusimamia watumiaji, wakulima, wanunuzi,
-            wasafirishaji na matangazo ya mazao.
+            Hii ni kituo cha usimamizi wa BeiShamba.
+            Fuatilia shughuli za soko, watumiaji na matangazo yote.
         </p>
+        <span class="admin-label">🔐 ADMIN CONTROL CENTER</span>
+    </section>
+
+    <section class="admin-stats">
+
+        <div class="admin-stat">
+            <small>👥 Watumiaji Wote</small>
+            <strong>{{ total_users }}</strong>
+            <span>Jumla ya akaunti zilizosajiliwa</span>
+        </div>
+
+        <div class="admin-stat">
+            <small>🌾 Wakulima</small>
+            <strong>{{ total_farmers }}</strong>
+            <span>Akaunti za wakulima</span>
+        </div>
+
+        <div class="admin-stat">
+            <small>🛒 Wanunuzi</small>
+            <strong>{{ total_buyers }}</strong>
+            <span>Akaunti za wanunuzi</span>
+        </div>
+
+        <div class="admin-stat">
+            <small>🚚 Wasafirishaji</small>
+            <strong>{{ total_transporters }}</strong>
+            <span>Watoa huduma za usafiri</span>
+        </div>
+
+        <div class="admin-stat">
+            <small>📦 Matangazo Yote</small>
+            <strong>{{ total_listings }}</strong>
+            <span>Matangazo ya mazao yaliyowekwa</span>
+        </div>
+
+        <div class="admin-stat">
+            <small>✅ Yaliyoidhinishwa</small>
+            <strong>{{ approved_listings }}</strong>
+            <span>Matangazo yaliyokubaliwa</span>
+        </div>
+
+        <div class="admin-stat">
+            <small>⏳ Yanasubiri Uhakiki</small>
+            <strong>{{ pending_listings }}</strong>
+            <span>Matangazo yanayosubiri</span>
+        </div>
+
+        <div class="admin-stat">
+            <small>🚛 Wasafirishaji Pending</small>
+            <strong>{{ pending_transporters }}</strong>
+            <span>Wasafirishaji wanaosubiri uhakiki</span>
+        </div>
+
+        <div class="admin-stat">
+            <small>📊 Bei za Soko</small>
+            <strong>{{ total_market_prices }}</strong>
+            <span>Bei zilizochapishwa</span>
+        </div>
+
     </section>
 
     <section class="section">
         <div class="section-header">
-            <h2>⚙️ Usimamizi wa Mfumo</h2>
+            <h2>⚙️ Usimamizi wa BeiShamba</h2>
         </div>
 
-        <p style="color:#777; line-height:1.7; margin-bottom:22px;">
-            Fungua eneo la usimamizi ili kuhakiki matangazo,
-            kusimamia akaunti na kudhibiti taarifa za BeiShamba.
-        </p>
+        <div class="admin-actions">
 
-        <a href="{% url 'admin:index' %}" class="admin-btn">
-            Fungua Admin Panel
-        </a>
+            <div class="admin-action">
+                <h3>👥 Watumiaji</h3>
+                <p>Simamia akaunti za wakulima, wanunuzi na wasafirishaji.</p>
+                <a href="{% url 'admin:auth_user_changelist' %}">Simamia Watumiaji →</a>
+            </div>
+
+            <div class="admin-action">
+                <h3>🌾 Matangazo ya Mazao</h3>
+                <p>Kagua matangazo ya mazao na dhibiti taarifa zake.</p>
+                <a href="{% url 'admin:index' %}">Fungua Usimamizi →</a>
+            </div>
+
+            <div class="admin-action">
+                <h3>🚚 Wasafirishaji</h3>
+                <p>Fuatilia usajili na uhakiki wa watoa huduma za usafiri.</p>
+                <a href="{% url 'admin:index' %}">Simamia Usafirishaji →</a>
+            </div>
+
+            <div class="admin-action">
+                <h3>📊 Bei za Soko</h3>
+                <p>Simamia taarifa za bei za mazao katika maeneo mbalimbali.</p>
+                <a href="{% url 'admin:index' %}">Simamia Bei za Soko →</a>
+            </div>
+
+            <div class="admin-action">
+                <h3>🔐 Django Admin</h3>
+                <p>Fungua eneo la usimamizi wa ndani lenye udhibiti wa mfumo.</p>
+                <a href="{% url 'admin:index' %}">Fungua Admin Panel →</a>
+            </div>
+
+        </div>
+
+        <div class="admin-note">
+            <strong>Usalama wa mfumo:</strong>
+            Dashboard hii inaonekana kwa akaunti zenye ruhusa ya superuser.
+            Watumiaji wa kawaida hawawezi kuingia kwenye sehemu hii kwa kubadilisha URL pekee.
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>🆕 Matangazo 5 ya Hivi Karibuni</h2>
+        </div>
+
+        {% if latest_listings %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Zao</th>
+                        <th>Mkulima</th>
+                        <th>Kiasi</th>
+                        <th>Bei</th>
+                        <th>Hali</th>
+                        <th>Tarehe</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for listing in latest_listings %}
+                    <tr>
+                        <td>{{ listing.crop_name }}</td>
+                        <td>{{ listing.farmer.full_name }}</td>
+                        <td>{{ listing.quantity_amount }} {{ listing.quantity_unit }}</td>
+                        <td>TSh {{ listing.price_amount }} / {{ listing.price_unit }}</td>
+                        <td>
+                            {% if listing.is_approved %}
+                                <span class="status approved">Imeidhinishwa</span>
+                            {% else %}
+                                <span class="status pending">Inasubiri</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ listing.created_at|date:"d/m/Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty">Bado hakuna matangazo yaliyowekwa.</div>
+        {% endif %}
     </section>
 
     {% endif %}
