@@ -328,6 +328,11 @@
             text-decoration: underline;
         }
 
+        .admin-action.primary {
+            background: #f0f8f1;
+            border: 1px solid #b9dfc2;
+        }
+
         .admin-note {
             background: #fff8e8;
             border: 1px solid #f3e2b8;
@@ -728,52 +733,88 @@
 
     </section>
 
+    <!-- ADMIN CONTROL CENTER -->
     <section class="section">
         <div class="section-header">
-            <h2>⚙️ Usimamizi wa BeiShamba</h2>
+            <h2>⚙️ BeiShamba Admin Control Center</h2>
         </div>
 
         <div class="admin-actions">
 
+            <div class="admin-action primary">
+                <h3>🔐 Admin Approvals</h3>
+                <p>
+                    Kagua maombi mapya ya wakulima na wasafirishaji.
+                    Kubali au kataa matangazo kabla hayajaonekana sokoni.
+                </p>
+                <a href="{% url 'admin_approvals' %}">
+                    Fungua Admin Approvals →
+                </a>
+            </div>
+
             <div class="admin-action">
                 <h3>👥 Watumiaji</h3>
-                <p>Simamia akaunti za wakulima, wanunuzi na wasafirishaji.</p>
-                <a href="{% url 'admin:auth_user_changelist' %}">Simamia Watumiaji →</a>
+                <p>
+                    Simamia akaunti za wakulima, wanunuzi,
+                    wasafirishaji na ruhusa zao.
+                </p>
+                <a href="{% url 'admin:auth_user_changelist' %}">
+                    Simamia Watumiaji →
+                </a>
             </div>
 
             <div class="admin-action">
                 <h3>🌾 Matangazo ya Mazao</h3>
-                <p>Kagua matangazo ya mazao na dhibiti taarifa zake.</p>
-                <a href="{% url 'admin:index' %}">Fungua Usimamizi →</a>
+                <p>
+                    Angalia na simamia rekodi za matangazo ya mazao.
+                </p>
+                <a href="{% url 'admin:index' %}">
+                    Simamia Matangazo →
+                </a>
             </div>
 
             <div class="admin-action">
                 <h3>🚚 Wasafirishaji</h3>
-                <p>Fuatilia usajili na uhakiki wa watoa huduma za usafiri.</p>
-                <a href="{% url 'admin:index' %}">Simamia Usafirishaji →</a>
+                <p>
+                    Simamia taarifa na akaunti za watoa huduma za usafiri.
+                </p>
+                <a href="{% url 'admin:index' %}">
+                    Simamia Usafirishaji →
+                </a>
             </div>
 
             <div class="admin-action">
                 <h3>📊 Bei za Soko</h3>
-                <p>Simamia taarifa za bei za mazao katika maeneo mbalimbali.</p>
-                <a href="{% url 'admin:index' %}">Simamia Bei za Soko →</a>
+                <p>
+                    Simamia taarifa za bei za mazao katika maeneo mbalimbali.
+                </p>
+                <a href="{% url 'admin:index' %}">
+                    Simamia Bei za Soko →
+                </a>
             </div>
 
             <div class="admin-action">
-                <h3>🔐 Django Admin</h3>
-                <p>Fungua eneo la usimamizi wa ndani lenye udhibiti wa mfumo.</p>
-                <a href="{% url 'admin:index' %}">Fungua Admin Panel →</a>
+                <h3>🗄️ Django Admin</h3>
+                <p>
+                    Fungua kituo cha ndani cha usimamizi wa database
+                    na mipangilio ya mfumo.
+                </p>
+                <a href="{% url 'admin:index' %}">
+                    Fungua Django Admin →
+                </a>
             </div>
 
         </div>
 
         <div class="admin-note">
             <strong>Usalama wa mfumo:</strong>
-            Dashboard hii inaonekana kwa akaunti zenye ruhusa ya superuser.
-            Watumiaji wa kawaida hawawezi kuingia kwenye sehemu hii kwa kubadilisha URL pekee.
+            Admin Control Center inapatikana kwa akaunti zenye ruhusa
+            ya superuser pekee. Watumiaji wa kawaida hawawezi kufungua
+            dashboard hii kwa kubadilisha URL pekee.
         </div>
     </section>
 
+    <!-- RECENT LISTINGS -->
     <section class="section">
         <div class="section-header">
             <h2>🆕 Matangazo 5 ya Hivi Karibuni</h2>

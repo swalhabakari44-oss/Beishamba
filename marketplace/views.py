@@ -395,6 +395,7 @@ def register(request):
 
 # =====================================================
 # KUINGIA KWENYE AKAUNTI
+# ADMIN USERNAME + NAMBA ZA SIMU
 # =====================================================
 
 @require_http_methods(["GET", "POST"])
@@ -407,18 +408,34 @@ def login_view(request):
 
     if request.method == "POST":
 
-        phone_input = request.POST.get("phone", "").strip()
+        login_input = request.POST.get("phone", "").strip()
         password = request.POST.get("password", "")
 
         try:
 
-            phone = clean_phone(phone_input)
+            if not login_input or not password:
+                raise ValueError(
+                    "Tafadhali jaza username/namba ya simu na password."
+                )
 
+            # Jaribu username ya kawaida kwanza.
+            # Hii inaruhusu admin kuingia kwa username yake.
             user = authenticate(
                 request,
-                username=phone,
+                username=login_input,
                 password=password,
             )
+
+            # Ikiwa username haijakubaliwa, jaribu namba ya simu.
+            if user is None:
+
+                phone = clean_phone(login_input)
+
+                user = authenticate(
+                    request,
+                    username=phone,
+                    password=password,
+                )
 
             if user is not None:
 
@@ -440,7 +457,7 @@ def login_view(request):
 
             else:
                 error_message = (
-                    "Namba ya simu au password si sahihi."
+                    "Username/namba ya simu au password si sahihi."
                 )
 
         except ValueError as error:
