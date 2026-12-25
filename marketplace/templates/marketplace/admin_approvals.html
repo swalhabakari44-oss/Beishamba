@@ -1,237 +1,450 @@
 
-{% extends "marketplace/base.html" %}
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Approvals | BeiShamba</title>
 
-{% block content %}
-<style>
-    .approval-container {
-        max-width: 1200px;
-        margin: 35px auto;
-        padding: 20px;
-    }
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    .approval-header {
-        margin-bottom: 30px;
-    }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f4;
+            color: #26352b;
+        }
 
-    .approval-header h1 {
-        font-size: 30px;
-        font-weight: 800;
-        color: #174d32;
-    }
-
-    .approval-section {
-        background: white;
-        border-radius: 16px;
-        padding: 24px;
-        margin-bottom: 30px;
-        box-shadow: 0 5px 22px rgba(0,0,0,.06);
-    }
-
-    .approval-section h2 {
-        color: #174d32;
-        font-size: 22px;
-        margin-bottom: 20px;
-    }
-
-    .approval-card {
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        padding: 18px;
-        margin-bottom: 16px;
-    }
-
-    .approval-card h3 {
-        color: #174d32;
-        margin-bottom: 10px;
-    }
-
-    .approval-card p {
-        margin: 6px 0;
-        color: #555;
-    }
-
-    .approval-image {
-        width: 150px;
-        height: 110px;
-        object-fit: cover;
-        border-radius: 10px;
-        margin: 12px 0;
-    }
-
-    .approval-actions {
-        display: flex;
-        gap: 10px;
-        margin-top: 16px;
-        flex-wrap: wrap;
-    }
-
-    .approval-actions button {
-        border: none;
-        padding: 10px 20px;
-        border-radius: 8px;
-        color: white;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    .approve-btn {
-        background: #198754;
-    }
-
-    .reject-btn {
-        background: #dc3545;
-    }
-
-    .empty-message {
-        color: #888;
-        padding: 15px 0;
-    }
-
-    .alert-message {
-        padding: 12px 16px;
-        border-radius: 8px;
-        margin-bottom: 15px;
-        background: #e8f5e9;
-        color: #176b35;
-    }
-
-    @media(max-width:600px) {
         .approval-container {
-            padding: 12px;
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .approval-header {
+            background: linear-gradient(135deg, #123d29, #247447);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+        }
+
+        .approval-header h1 {
+            font-size: 30px;
+            margin: 0 0 10px;
+        }
+
+        .approval-header p {
+            margin: 0;
+            opacity: .9;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: bold;
         }
 
         .approval-section {
-            padding: 16px;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 22px rgba(0,0,0,.05);
         }
-    }
-</style>
+
+        .approval-section h2 {
+            color: #174d32;
+            font-size: 22px;
+            margin: 0 0 20px;
+        }
+
+        .approval-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 13px;
+            padding: 20px;
+            margin-bottom: 16px;
+            background: #fff;
+        }
+
+        .approval-card h3 {
+            color: #174d32;
+            margin: 0 0 14px;
+            font-size: 20px;
+        }
+
+        .approval-card p {
+            margin: 8px 0;
+            color: #555;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .approval-image {
+            display: block;
+            width: 180px;
+            max-width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .approval-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .approval-actions button {
+            border: none;
+            padding: 12px 23px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .approve-btn {
+            background: #198754;
+        }
+
+        .approve-btn:hover {
+            background: #146c43;
+        }
+
+        .reject-btn {
+            background: #dc3545;
+        }
+
+        .reject-btn:hover {
+            background: #b02a37;
+        }
+
+        .empty-message {
+            color: #888;
+            padding: 15px 0;
+        }
+
+        .alert-message {
+            padding: 14px 18px;
+            border-radius: 9px;
+            margin-bottom: 15px;
+            background: #e8f5e9;
+            color: #176b35;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #fff3cd;
+            color: #856404;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .rejected-label {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .approval-container {
+                padding: 12px;
+                margin: 15px auto;
+            }
+
+            .approval-header {
+                padding: 25px 18px;
+            }
+
+            .approval-header h1 {
+                font-size: 24px;
+            }
+
+            .approval-section {
+                padding: 16px;
+            }
+
+            .approval-actions button {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
 
 <div class="approval-container">
 
-    <div class="approval-header">
-        <h1>Admin Approvals</h1>
-        <p>Manage farmer crop listings and transporter applications.</p>
-    </div>
+    <header class="approval-header">
+        <h1>🔐 Admin Approvals</h1>
+        <p>Karibu kwenye kituo cha uhakiki wa BeiShamba.</p>
+        <p>Simamia matangazo ya mazao na maombi ya wasafirishaji.</p>
+
+        <a href="{% url 'dashboard' %}" class="back-link">
+            ← Rudi Admin Dashboard
+        </a>
+    </header>
 
     {% if messages %}
         {% for message in messages %}
-            <div class="alert-message">{{ message }}</div>
+            <div class="alert-message">
+                {{ message }}
+            </div>
         {% endfor %}
     {% endif %}
 
+
     <!-- PENDING CROP LISTINGS -->
+
     <section class="approval-section">
+
         <h2>🌾 Pending Crop Listings ({{ pending_listings|length }})</h2>
 
         {% for listing in pending_listings %}
+
             <div class="approval-card">
+
+                <span class="section-label">INASUBIRI UHAKIKI</span>
+
                 <h3>{{ listing.crop_name }}</h3>
 
-                <p><strong>Farmer:</strong> {{ listing.farmer.full_name }}</p>
-                <p><strong>Phone:</strong> {{ listing.farmer.phone }}</p>
-                <p><strong>Location:</strong>
-                    {{ listing.farmer.region }}, {{ listing.farmer.district }}
-                </p>
-                <p><strong>Quantity:</strong>
+                <p><strong>Mkulima:</strong> {{ listing.farmer.full_name }}</p>
+
+                <p><strong>Simu:</strong> {{ listing.farmer.phone }}</p>
+
+                <p><strong>Mkoa:</strong> {{ listing.farmer.region }}</p>
+
+                <p><strong>Wilaya:</strong> {{ listing.farmer.district }}</p>
+
+                <p>
+                    <strong>Kiasi:</strong>
                     {{ listing.quantity_amount }} {{ listing.quantity_unit }}
                 </p>
-                <p><strong>Price:</strong>
-                    {{ listing.price_amount }} {{ listing.price_unit }}
+
+                <p>
+                    <strong>Bei:</strong>
+                    TSh {{ listing.price_amount }} / {{ listing.price_unit }}
                 </p>
-                <p><strong>Description:</strong> {{ listing.description }}</p>
+
+                <p><strong>Maelezo:</strong> {{ listing.description }}</p>
 
                 {% if listing.image %}
-                    <img src="{{ listing.image.url }}" class="approval-image" alt="Crop image">
+                    <img
+                        src="{{ listing.image.url }}"
+                        class="approval-image"
+                        alt="Picha ya zao"
+                    >
                 {% endif %}
 
                 <form method="POST" action="{% url 'approve_listing' listing.id %}">
                     {% csrf_token %}
+
                     <div class="approval-actions">
-                        <button class="approve-btn" name="action" value="approve">
+
+                        <button
+                            type="submit"
+                            class="approve-btn"
+                            name="action"
+                            value="approve"
+                        >
                             ✓ Approve
                         </button>
 
-                        <button class="reject-btn" name="action" value="reject">
+                        <button
+                            type="submit"
+                            class="reject-btn"
+                            name="action"
+                            value="reject"
+                            onclick="return confirm('Una uhakika unataka kukataa tangazo hili?');"
+                        >
                             ✕ Reject
                         </button>
+
                     </div>
                 </form>
+
             </div>
+
         {% empty %}
-            <p class="empty-message">No pending crop listings.</p>
+
+            <p class="empty-message">
+                Hakuna matangazo ya mazao yanayosubiri uhakiki kwa sasa.
+            </p>
+
         {% endfor %}
+
     </section>
 
+
     <!-- PENDING TRANSPORTERS -->
+
     <section class="approval-section">
+
         <h2>🚚 Pending Transporters ({{ pending_transporters|length }})</h2>
 
         {% for transporter in pending_transporters %}
+
             <div class="approval-card">
+
+                <span class="section-label">INASUBIRI UHAKIKI</span>
+
                 <h3>{{ transporter.full_name }}</h3>
 
-                <p><strong>Phone:</strong> {{ transporter.phone }}</p>
-                <p><strong>Vehicle:</strong> {{ transporter.vehicle_type }}</p>
-                <p><strong>Capacity:</strong> {{ transporter.capacity }}</p>
-                <p><strong>Origin:</strong>
-                    {{ transporter.origin_region }}, {{ transporter.origin_district }}
-                </p>
-                <p><strong>Destinations:</strong> {{ transporter.destination_regions }}</p>
-                <p><strong>Cost type:</strong> {{ transporter.cost_type }}</p>
-                <p><strong>Cost:</strong> {{ transporter.cost_amount }}</p>
-                <p><strong>Description:</strong> {{ transporter.description }}</p>
+                <p><strong>Simu:</strong> {{ transporter.phone }}</p>
+
+                <p><strong>Aina ya Gari:</strong> {{ transporter.vehicle_type }}</p>
+
+                <p><strong>Uwezo:</strong> {{ transporter.capacity }}</p>
+
+                <p><strong>Mkoa:</strong> {{ transporter.origin_region }}</p>
+
+                <p><strong>Wilaya:</strong> {{ transporter.origin_district }}</p>
+
+                <p><strong>Maeneo ya Huduma:</strong> {{ transporter.destination_regions }}</p>
+
+                <p><strong>Aina ya Gharama:</strong> {{ transporter.cost_type }}</p>
+
+                <p><strong>Gharama:</strong> {{ transporter.cost_amount }}</p>
+
+                <p><strong>Maelezo:</strong> {{ transporter.description }}</p>
 
                 {% if transporter.vehicle_image %}
-                    <img src="{{ transporter.vehicle_image.url }}" class="approval-image" alt="Vehicle image">
+                    <img
+                        src="{{ transporter.vehicle_image.url }}"
+                        class="approval-image"
+                        alt="Picha ya gari"
+                    >
                 {% endif %}
 
                 <form method="POST" action="{% url 'approve_transporter' transporter.id %}">
                     {% csrf_token %}
+
                     <div class="approval-actions">
-                        <button class="approve-btn" name="action" value="approve">
+
+                        <button
+                            type="submit"
+                            class="approve-btn"
+                            name="action"
+                            value="approve"
+                        >
                             ✓ Approve
                         </button>
 
-                        <button class="reject-btn" name="action" value="reject">
+                        <button
+                            type="submit"
+                            class="reject-btn"
+                            name="action"
+                            value="reject"
+                            onclick="return confirm('Una uhakika unataka kukataa ombi hili?');"
+                        >
                             ✕ Reject
                         </button>
+
                     </div>
                 </form>
+
             </div>
+
         {% empty %}
-            <p class="empty-message">No pending transporter applications.</p>
+
+            <p class="empty-message">
+                Hakuna wasafirishaji wanaosubiri uhakiki kwa sasa.
+            </p>
+
         {% endfor %}
+
     </section>
 
-    <!-- REJECTED LISTINGS -->
+
+    <!-- REJECTED CROP LISTINGS -->
+
     <section class="approval-section">
+
         <h2>❌ Rejected Crop Listings ({{ rejected_listings|length }})</h2>
 
         {% for listing in rejected_listings %}
+
             <div class="approval-card">
+
+                <span class="section-label rejected-label">IMEKATALIWA</span>
+
                 <h3>{{ listing.crop_name }}</h3>
-                <p><strong>Farmer:</strong> {{ listing.farmer.full_name }}</p>
-                <p><strong>Phone:</strong> {{ listing.farmer.phone }}</p>
+
+                <p><strong>Mkulima:</strong> {{ listing.farmer.full_name }}</p>
+
+                <p><strong>Simu:</strong> {{ listing.farmer.phone }}</p>
+
+                <p>
+                    <strong>Kiasi:</strong>
+                    {{ listing.quantity_amount }} {{ listing.quantity_unit }}
+                </p>
+
             </div>
+
         {% empty %}
-            <p class="empty-message">No rejected crop listings.</p>
+
+            <p class="empty-message">
+                Hakuna matangazo yaliyokataliwa.
+            </p>
+
         {% endfor %}
+
     </section>
 
+
     <!-- REJECTED TRANSPORTERS -->
+
     <section class="approval-section">
+
         <h2>❌ Rejected Transporters ({{ rejected_transporters|length }})</h2>
 
         {% for transporter in rejected_transporters %}
+
             <div class="approval-card">
+
+                <span class="section-label rejected-label">IMEKATALIWA</span>
+
                 <h3>{{ transporter.full_name }}</h3>
-                <p><strong>Phone:</strong> {{ transporter.phone }}</p>
-                <p><strong>Vehicle:</strong> {{ transporter.vehicle_type }}</p>
+
+                <p><strong>Simu:</strong> {{ transporter.phone }}</p>
+
+                <p><strong>Gari:</strong> {{ transporter.vehicle_type }}</p>
+
             </div>
+
         {% empty %}
-            <p class="empty-message">No rejected transporter applications.</p>
+
+            <p class="empty-message">
+                Hakuna wasafirishaji waliokataliwa.
+            </p>
+
         {% endfor %}
+
     </section>
 
 </div>
-{% endblock %}
+
+<footer>
+    © 2026 BeiShamba. Admin Control Center.
+</footer>
+
+</body>
+</html>
