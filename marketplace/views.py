@@ -14,6 +14,8 @@ from django.contrib.auth.decorators import (
     login_required,
     user_passes_test,
 )
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 from django.db import transaction, IntegrityError
 from django.shortcuts import (
     render,
@@ -79,6 +81,50 @@ def phone_already_used(phone):
         or Farmer.objects.filter(phone=phone).exists()
         or Buyer.objects.filter(phone=phone).exists()
         or Transporter.objects.filter(phone=phone).exists()
+    )
+
+
+# =====================================================
+# KUSAIDIA LOGIN KWA EMAIL AU NAMBA YA SIMU
+# =====================================================
+
+def authenticate_login_identifier(request, identifier, password):
+
+    user = authenticate(
+        request,
+        username=identifier,
+        password=password,
+    )
+
+    if user is not None:
+        return user
+
+    if "@" in identifier:
+
+        matching_users = User.objects.filter(
+            email__iexact=identifier
+        )
+
+        if matching_users.count() != 1:
+            return None
+
+        email_user = matching_users.first()
+
+        return authenticate(
+            request,
+            username=email_user.get_username(),
+            password=password,
+        )
+
+    try:
+        phone = clean_phone(identifier)
+    except ValueError:
+        return None
+
+    return authenticate(
+        request,
+        username=phone,
+        password=password,
     )
 
 
@@ -273,6 +319,7 @@ def transport_list(request):
 
 # =====================================================
 # USAJILI WA MKULIMA NA MNUNUZI
+# EMAIL + NAMBA YA SIMU
 # =====================================================
 
 @require_http_methods(["GET", "POST"])
@@ -293,6 +340,7 @@ def register(request):
         role = request.POST.get("role", "").strip().lower()
 
         full_name = request.POST.get("full_name", "").strip()
+        email_input = request.POST.get("email", "").strip().lower()
         phone_input = request.POST.get("phone", "").strip()
         region = request.POST.get("region", "").strip()
         district = request.POST.get("district", "").strip()
@@ -308,6 +356,7 @@ def register(request):
 
             if not all([
                 full_name,
+                email_input,
                 phone_input,
                 region,
                 district,
@@ -316,6 +365,21 @@ def register(request):
             ]):
                 raise ValueError(
                     "Tafadhali jaza sehemu zote zinazohitajika."
+                )
+
+            try:
+                validate_email(email_input)
+            except ValidationError:
+                raise ValueError(
+                    "Tafadhali ingiza barua pepe sahihi."
+                )
+
+            if User.objects.filter(
+                email__iexact=email_input
+            ).exists():
+                raise ValueError(
+                    "Barua pepe hii tayari imesajiliwa. "
+                    "Tumia email nyingine au ingia kwenye akaunti yako."
                 )
 
             phone = clean_phone(phone_input)
@@ -340,6 +404,7 @@ def register(request):
 
                 user = User.objects.create_user(
                     username=phone,
+                    email=email_input,
                     password=password1,
                     first_name=full_name,
                 )
@@ -394,8 +459,8 @@ def register(request):
 
 
 # =====================================================
-# KUINGIA KWENYE AKAUNTI
-# ADMIN USERNAME + NAMBA ZA SIMU
+# LOGIN: EMAIL + SIMU + ADMIN USERNAME
+# KISWAHILI + ENGLISH
 # =====================================================
 
 @require_http_methods(["GET", "POST"])
@@ -403,39 +468,36 @@ def login_view(request):
 
     error_message = ""
 
+    is_english = request.LANGUAGE_CODE == "en"
+
     if request.user.is_authenticated:
         return redirect("dashboard")
 
     if request.method == "POST":
 
-        login_input = request.POST.get("phone", "").strip()
+        login_input = (
+            request.POST.get("phone")
+            or request.POST.get("login_input")
+            or ""
+        ).strip()
+
         password = request.POST.get("password", "")
 
-        try:
+        if not login_input or not password:
 
-            if not login_input or not password:
-                raise ValueError(
-                    "Tafadhali jaza username/namba ya simu na password."
-                )
-
-            # Jaribu username ya kawaida kwanza.
-            # Hii inaruhusu admin kuingia kwa username yake.
-            user = authenticate(
-                request,
-                username=login_input,
-                password=password,
+            error_message = (
+                "Please enter your email/phone number and password."
+                if is_english else
+                "Tafadhali jaza email/namba ya simu na password."
             )
 
-            # Ikiwa username haijakubaliwa, jaribu namba ya simu.
-            if user is None:
+        else:
 
-                phone = clean_phone(login_input)
-
-                user = authenticate(
-                    request,
-                    username=phone,
-                    password=password,
-                )
+            user = authenticate_login_identifier(
+                request,
+                login_input,
+                password,
+            )
 
             if user is not None:
 
@@ -452,16 +514,18 @@ def login_view(request):
                     return redirect("dashboard")
 
                 error_message = (
+                    "This account does not have a user profile."
+                    if is_english else
                     "Akaunti hii haina taarifa za mtumiaji."
                 )
 
             else:
-                error_message = (
-                    "Username/namba ya simu au password si sahihi."
-                )
 
-        except ValueError as error:
-            error_message = str(error)
+                error_message = (
+                    "Incorrect email, username/phone number or password."
+                    if is_english else
+                    "Email, username/namba ya simu au password si sahihi."
+                )
 
     return render(
         request,
@@ -481,11 +545,6 @@ def dashboard(request):
 
     user = request.user
 
-    # =================================================
-    # ADMIN DASHBOARD
-    # SUPERUSER PEKEE
-    # =================================================
-
     if user.is_superuser:
 
         context = {
@@ -493,13 +552,11 @@ def dashboard(request):
             "profile": user,
             "user": user,
 
-            # TAKWIMU ZA WATUMIAJI
             "total_users": User.objects.count(),
             "total_farmers": Farmer.objects.count(),
             "total_buyers": Buyer.objects.count(),
             "total_transporters": Transporter.objects.count(),
 
-            # MATANGAZO YA MAZAO
             "total_listings": CropListing.objects.count(),
 
             "approved_listings": CropListing.objects.filter(
@@ -511,18 +568,15 @@ def dashboard(request):
                 is_available=True
             ).count(),
 
-            # WASAFIRISHAJI
             "pending_transporters": Transporter.objects.filter(
                 is_approved=False,
                 is_available=True
             ).count(),
 
-            # BEI ZA SOKO
             "total_market_prices": MarketPrice.objects.filter(
                 is_published=True
             ).count(),
 
-            # MATANGAZO YA HIVI KARIBUNI
             "latest_listings": CropListing.objects.select_related(
                 "farmer"
             ).order_by("-created_at")[:5],
@@ -533,10 +587,6 @@ def dashboard(request):
             "marketplace/dashboard.html",
             context
         )
-
-    # =================================================
-    # FARMER DASHBOARD
-    # =================================================
 
     farmer = Farmer.objects.filter(user=user).first()
 
@@ -579,10 +629,6 @@ def dashboard(request):
             }
         )
 
-    # =================================================
-    # BUYER DASHBOARD
-    # =================================================
-
     buyer = Buyer.objects.filter(user=user).first()
 
     if buyer:
@@ -605,10 +651,6 @@ def dashboard(request):
                 "total_listings": available_listings.count(),
             }
         )
-
-    # =================================================
-    # TRANSPORTER DASHBOARD
-    # =================================================
 
     transporter = Transporter.objects.filter(user=user).first()
 
@@ -641,6 +683,7 @@ def logout_view(request):
 
 # =====================================================
 # USAJILI WA TRANSPORTER
+# EMAIL + NAMBA YA SIMU
 # =====================================================
 
 @require_http_methods(["GET", "POST"])
@@ -654,13 +697,22 @@ def transporter_register(request):
     if request.method == "POST":
 
         full_name = request.POST.get("full_name", "").strip()
-        phone_input = request.POST.get("phone", "").strip()
+
+        email_input = request.POST.get(
+            "email", ""
+        ).strip().lower()
+
+        phone_input = request.POST.get(
+            "phone", ""
+        ).strip()
 
         vehicle_type = request.POST.get(
             "vehicle_type", ""
         ).strip()
 
-        capacity = request.POST.get("capacity", "").strip()
+        capacity = request.POST.get(
+            "capacity", ""
+        ).strip()
 
         origin_region = request.POST.get(
             "origin_region", ""
@@ -695,6 +747,7 @@ def transporter_register(request):
 
             if not all([
                 full_name,
+                email_input,
                 phone_input,
                 vehicle_type,
                 capacity,
@@ -709,11 +762,27 @@ def transporter_register(request):
                     "Tafadhali jaza sehemu zote zinazohitajika."
                 )
 
+            try:
+                validate_email(email_input)
+            except ValidationError:
+                raise ValueError(
+                    "Tafadhali ingiza barua pepe sahihi."
+                )
+
+            if User.objects.filter(
+                email__iexact=email_input
+            ).exists():
+                raise ValueError(
+                    "Barua pepe hii tayari imesajiliwa. "
+                    "Tumia email nyingine au ingia kwenye akaunti yako."
+                )
+
             phone = clean_phone(phone_input)
 
             if phone_already_used(phone):
                 raise ValueError(
-                    "Namba hii tayari imesajiliwa."
+                    "Namba hii tayari imesajiliwa. "
+                    "Tafadhali tumia akaunti yako ya zamani."
                 )
 
             if password1 != password2:
@@ -726,19 +795,32 @@ def transporter_register(request):
                     "Password lazima iwe na angalau herufi 8."
                 )
 
-            if vehicle_type not in dict(Transporter.VEHICLE_CHOICES):
-                raise ValueError("Aina ya gari si sahihi.")
+            if vehicle_type not in dict(
+                Transporter.VEHICLE_CHOICES
+            ):
+                raise ValueError(
+                    "Aina ya gari si sahihi."
+                )
 
-            if cost_type not in dict(Transporter.COST_CHOICES):
-                raise ValueError("Aina ya gharama si sahihi.")
+            if cost_type not in dict(
+                Transporter.COST_CHOICES
+            ):
+                raise ValueError(
+                    "Aina ya gharama si sahihi."
+                )
 
             cost_amount = None
 
             if cost_text:
 
-                cost_amount = Decimal(
-                    cost_text.replace(",", ".")
-                )
+                try:
+                    cost_amount = Decimal(
+                        cost_text.replace(",", ".")
+                    )
+                except InvalidOperation:
+                    raise ValueError(
+                        "Bei uliyoingiza si sahihi."
+                    )
 
                 if cost_amount <= 0:
                     raise ValueError(
@@ -754,6 +836,7 @@ def transporter_register(request):
 
                 user = User.objects.create_user(
                     username=phone,
+                    email=email_input,
                     password=password1,
                     first_name=full_name,
                 )
@@ -791,6 +874,7 @@ def transporter_register(request):
             InvalidOperation,
             IntegrityError,
         ) as error:
+
             error_message = str(error)
 
     return render(

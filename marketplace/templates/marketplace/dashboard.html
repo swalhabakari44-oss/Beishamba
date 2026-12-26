@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="{{ request.LANGUAGE_CODE|default:'sw' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,14 +29,11 @@
             gap: 15px;
         }
 
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
+        .logo { font-size: 24px; font-weight: bold; }
 
         .nav-links {
             display: flex;
-            gap: 18px;
+            gap: 16px;
             align-items: center;
             flex-wrap: wrap;
         }
@@ -50,10 +46,20 @@
 
         .logout {
             background: #d5a52a;
-            color: #183d29 !important;
+            color: #183d29;
             padding: 10px 16px;
-            border: none;
+            border: 0;
             border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .language-select {
+            background: white;
+            color: #183d29;
+            border: 1px solid #dce7dd;
+            border-radius: 7px;
+            padding: 9px 11px;
             font-weight: bold;
             cursor: pointer;
         }
@@ -64,9 +70,7 @@
             margin: 35px auto;
         }
 
-        .welcome {
-            margin-bottom: 28px;
-        }
+        .welcome { margin-bottom: 28px; }
 
         .welcome h1 {
             color: #176b39;
@@ -77,6 +81,7 @@
         .welcome p {
             color: #777;
             line-height: 1.7;
+            margin-top: 4px;
         }
 
         .stats {
@@ -90,12 +95,10 @@
             background: white;
             padding: 25px;
             border-radius: 13px;
-            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
         }
 
-        .stat-card {
-            border-left: 5px solid #176b39;
-        }
+        .stat-card { border-left: 5px solid #176b39; }
 
         .stat-card h3 {
             color: #777;
@@ -109,9 +112,7 @@
             color: #176b39;
         }
 
-        .section {
-            margin-bottom: 25px;
-        }
+        .section { margin-bottom: 25px; }
 
         .section-header {
             display: flex;
@@ -138,14 +139,7 @@
             font-weight: bold;
         }
 
-        .admin-btn {
-            background: #d5a52a;
-            color: #183d29;
-        }
-
-        .table-wrapper {
-            overflow-x: auto;
-        }
+        .table-wrapper { overflow-x: auto; }
 
         table {
             width: 100%;
@@ -173,20 +167,9 @@
             font-weight: bold;
         }
 
-        .approved {
-            background: #d8f5df;
-            color: #176b39;
-        }
-
-        .pending {
-            background: #fff0c9;
-            color: #946200;
-        }
-
-        .unavailable {
-            background: #ffe0e0;
-            color: #a12626;
-        }
+        .approved { background: #d8f5df; color: #176b39; }
+        .pending { background: #fff0c9; color: #946200; }
+        .unavailable { background: #ffe0e0; color: #a12626; }
 
         .empty {
             text-align: center;
@@ -221,11 +204,7 @@
             margin-bottom: 7px;
         }
 
-        .info-item strong {
-            color: #176b39;
-        }
-
-        /* ADMIN DASHBOARD */
+        .info-item strong { color: #176b39; }
 
         .admin-hero {
             background: linear-gradient(120deg, #145b32, #23834a);
@@ -248,7 +227,7 @@
         .admin-label {
             display: inline-block;
             margin-top: 17px;
-            background: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,.15);
             padding: 8px 13px;
             border-radius: 20px;
             font-size: 12px;
@@ -266,7 +245,7 @@
             background: white;
             padding: 22px;
             border-radius: 13px;
-            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
             border: 1px solid #edf1ed;
         }
 
@@ -324,9 +303,7 @@
             font-size: 13px;
         }
 
-        .admin-action a:hover {
-            text-decoration: underline;
-        }
+        .admin-action a:hover { text-decoration: underline; }
 
         .admin-action.primary {
             background: #f0f8f1;
@@ -351,83 +328,98 @@
             font-size: 13px;
         }
 
-        @media (max-width: 750px) {
-            .stats, .admin-stats {
-                grid-template-columns: 1fr;
-            }
-
-            .admin-actions, .info-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .navbar {
-                padding: 18px 5%;
-            }
-
-            .container {
-                width: 94%;
-                margin-top: 25px;
-            }
-
-            .section {
-                padding: 17px;
-            }
-
-            .welcome h1, .admin-hero h1 {
-                font-size: 23px;
-            }
+        @media(max-width:750px) {
+            .stats, .admin-stats { grid-template-columns: 1fr; }
+            .admin-actions, .info-grid { grid-template-columns: 1fr; }
+            .navbar { padding: 18px 5%; }
+            .container { width: 94%; margin-top: 25px; }
+            .section { padding: 17px; }
+            .welcome h1, .admin-hero h1 { font-size: 23px; }
         }
     </style>
 </head>
 
 <body>
 
+
 <header class="navbar">
     <div class="logo">🌱 BeiShamba</div>
 
     <nav class="nav-links">
-        <a href="{% url 'home' %}">Soko la Mazao</a>
-        <a href="{% url 'transport' %}">Usafiri</a>
+        <a href="{% url 'home' %}" data-sw="Soko la Mazao" data-en="Marketplace">
+            Soko la Mazao
+        </a>
 
-        <form method="POST" action="{% url 'logout' %}">
+        <a href="{% url 'transport' %}" data-sw="Usafiri" data-en="Transport">
+            Usafiri
+        </a>
+
+        <form method="post" action="{% url 'set_language' %}">
             {% csrf_token %}
-            <button type="submit" class="logout">Toka</button>
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+            <select class="language-select" name="language"
+                    aria-label="Select language"
+                    onchange="this.form.submit()">
+                <option value="sw" {% if request.LANGUAGE_CODE == 'sw' %}selected{% endif %}>
+                    🇹🇿 Kiswahili
+                </option>
+                <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>
+                    🇬🇧 English
+                </option>
+            </select>
+        </form>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout"
+                    data-sw="Toka" data-en="Log out">Toka</button>
         </form>
     </nav>
 </header>
 
 <main class="container">
 
-    <!-- FARMER DASHBOARD -->
-    {% if role == "farmer" %}
+{% if role == "farmer" %}
 
     <section class="welcome">
-        <h1>Karibu, {{ farmer.full_name }} 👋</h1>
-        <p>Hii ni dashboard yako ya mkulima. Simamia mazao yako na fuatilia matangazo yako.</p>
+        <h1>
+            <span data-sw="Karibu," data-en="Welcome,">Karibu,</span>
+            {{ farmer.full_name }} 👋
+        </h1>
+
+        <p data-sw="Hii ni dashboard yako ya mkulima. Simamia mazao yako na fuatilia matangazo yako."
+           data-en="This is your farmer dashboard. Manage your crops and track your listings.">
+            Hii ni dashboard yako ya mkulima. Simamia mazao yako na fuatilia matangazo yako.
+        </p>
+
         <p>📍 {{ farmer.region }}, {{ farmer.district }}</p>
     </section>
 
     <section class="stats">
         <div class="stat-card">
-            <h3>Jumla ya Mazao Yangu</h3>
+            <h3 data-sw="Jumla ya Mazao Yangu" data-en="My Total Listings">Jumla ya Mazao Yangu</h3>
             <div class="number">{{ total_listings }}</div>
         </div>
 
         <div class="stat-card">
-            <h3>Yaliyoidhinishwa</h3>
+            <h3 data-sw="Yaliyoidhinishwa" data-en="Approved">Yaliyoidhinishwa</h3>
             <div class="number">{{ approved_listings }}</div>
         </div>
 
         <div class="stat-card">
-            <h3>Yanayosubiri Uhakiki</h3>
+            <h3 data-sw="Yanayosubiri Uhakiki" data-en="Pending Review">Yanayosubiri Uhakiki</h3>
             <div class="number">{{ pending_listings }}</div>
         </div>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <h2>📦 Mazao Yangu</h2>
-            <a href="{% url 'home' %}" class="add-btn">+ Sajili Zao Jipya</a>
+            <h2>📦 <span data-sw="Mazao Yangu" data-en="My Crops">Mazao Yangu</span></h2>
+            <a href="{% url 'home' %}" class="add-btn"
+               data-sw="+ Sajili Zao Jipya" data-en="+ Add New Crop">
+                + Sajili Zao Jipya
+            </a>
         </div>
 
         {% if listings %}
@@ -435,52 +427,59 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Zao</th>
-                        <th>Kiasi</th>
-                        <th>Bei</th>
-                        <th>Uhakiki</th>
-                        <th>Upatikanaji</th>
-                        <th>Tarehe</th>
+                        <th data-sw="Zao" data-en="Crop">Zao</th>
+                        <th data-sw="Kiasi" data-en="Quantity">Kiasi</th>
+                        <th data-sw="Bei" data-en="Price">Bei</th>
+                        <th data-sw="Uhakiki" data-en="Review">Uhakiki</th>
+                        <th data-sw="Upatikanaji" data-en="Availability">Upatikanaji</th>
+                        <th data-sw="Tarehe" data-en="Date">Tarehe</th>
                     </tr>
                 </thead>
+
                 <tbody>
-                    {% for listing in listings %}
+                {% for listing in listings %}
                     <tr>
                         <td>{{ listing.crop_name }}</td>
                         <td>{{ listing.quantity_amount }} {{ listing.quantity_unit }}</td>
                         <td>TSh {{ listing.price_amount }} / {{ listing.price_unit }}</td>
                         <td>
                             {% if listing.is_approved %}
-                                <span class="status approved">Imeidhinishwa</span>
+                                <span class="status approved" data-sw="Imeidhinishwa" data-en="Approved">Imeidhinishwa</span>
                             {% else %}
-                                <span class="status pending">Inasubiri</span>
+                                <span class="status pending" data-sw="Inasubiri" data-en="Pending">Inasubiri</span>
                             {% endif %}
                         </td>
                         <td>
                             {% if listing.is_available %}
-                                <span class="status approved">Inapatikana</span>
+                                <span class="status approved" data-sw="Inapatikana" data-en="Available">Inapatikana</span>
                             {% else %}
-                                <span class="status unavailable">Haipatikani</span>
+                                <span class="status unavailable" data-sw="Haipatikani" data-en="Unavailable">Haipatikani</span>
                             {% endif %}
                         </td>
                         <td>{{ listing.created_at|date:"d/m/Y" }}</td>
                     </tr>
-                    {% endfor %}
+                {% endfor %}
                 </tbody>
             </table>
         </div>
         {% else %}
         <div class="empty">
-            <h3>Bado hujasajili zao lolote.</h3>
-            <p>Anza kwa kusajili zao lako la kwanza.</p>
-            <a href="{% url 'home' %}">Sajili Zao Lako</a>
+            <h3 data-sw="Bado hujasajili zao lolote." data-en="You have not listed any crops yet.">
+                Bado hujasajili zao lolote.
+            </h3>
+            <p data-sw="Anza kwa kusajili zao lako la kwanza." data-en="Start by listing your first crop.">
+                Anza kwa kusajili zao lako la kwanza.
+            </p>
+            <a href="{% url 'home' %}" data-sw="Sajili Zao Lako" data-en="List Your Crop">
+                Sajili Zao Lako
+            </a>
         </div>
         {% endif %}
     </section>
 
     <section class="section">
         <div class="section-header">
-            <h2>🌾 Mazao Mengine Sokoni</h2>
+            <h2>🌾 <span data-sw="Mazao Mengine Sokoni" data-en="Other Crops in the Marketplace">Mazao Mengine Sokoni</span></h2>
         </div>
 
         {% if marketplace_listings %}
@@ -488,60 +487,74 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Zao</th>
-                        <th>Mkulima</th>
-                        <th>Kiasi</th>
-                        <th>Bei</th>
+                        <th data-sw="Zao" data-en="Crop">Zao</th>
+                        <th data-sw="Mkulima" data-en="Farmer">Mkulima</th>
+                        <th data-sw="Kiasi" data-en="Quantity">Kiasi</th>
+                        <th data-sw="Bei" data-en="Price">Bei</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {% for listing in marketplace_listings %}
+                {% for listing in marketplace_listings %}
                     <tr>
                         <td>{{ listing.crop_name }}</td>
                         <td>{{ listing.farmer.full_name }}</td>
                         <td>{{ listing.quantity_amount }} {{ listing.quantity_unit }}</td>
                         <td>TSh {{ listing.price_amount }}</td>
                     </tr>
-                    {% endfor %}
+                {% endfor %}
                 </tbody>
             </table>
         </div>
         {% else %}
-        <div class="empty">Hakuna mazao mengine yaliyowekwa sokoni kwa sasa.</div>
+        <div class="empty" data-sw="Hakuna mazao mengine yaliyowekwa sokoni kwa sasa."
+             data-en="There are no other crop listings in the marketplace right now.">
+            Hakuna mazao mengine yaliyowekwa sokoni kwa sasa.
+        </div>
         {% endif %}
     </section>
 
 
-    <!-- BUYER DASHBOARD -->
-    {% elif role == "buyer" %}
+{% elif role == "buyer" %}
 
     <section class="welcome">
-        <h1>Karibu, {{ buyer.full_name }} 👋</h1>
-        <p>Hii ni dashboard yako ya mnunuzi. Tafuta mazao kutoka kwa wakulima mbalimbali Tanzania.</p>
+        <h1>
+            <span data-sw="Karibu," data-en="Welcome,">Karibu,</span>
+            {{ buyer.full_name }} 👋
+        </h1>
+
+        <p data-sw="Hii ni dashboard yako ya mnunuzi. Tafuta mazao kutoka kwa wakulima mbalimbali Tanzania."
+           data-en="This is your buyer dashboard. Find crops from farmers across Tanzania.">
+            Hii ni dashboard yako ya mnunuzi. Tafuta mazao kutoka kwa wakulima mbalimbali Tanzania.
+        </p>
+
         <p>📍 {{ buyer.region }}, {{ buyer.district }}</p>
     </section>
 
     <section class="stats">
         <div class="stat-card">
-            <h3>Mazao Yanayopatikana Sokoni</h3>
+            <h3 data-sw="Mazao Yanayopatikana Sokoni" data-en="Crops Available in the Marketplace">
+                Mazao Yanayopatikana Sokoni
+            </h3>
             <div class="number">{{ total_listings }}</div>
         </div>
 
         <div class="stat-card">
-            <h3>Aina ya Akaunti</h3>
-            <div class="number" style="font-size:22px;">Mnunuzi</div>
+            <h3 data-sw="Aina ya Akaunti" data-en="Account Type">Aina ya Akaunti</h3>
+            <div class="number" style="font-size:22px" data-sw="Mnunuzi" data-en="Buyer">Mnunuzi</div>
         </div>
 
         <div class="stat-card">
-            <h3>Huduma ya Soko</h3>
-            <div class="number" style="font-size:22px;">Hai</div>
+            <h3 data-sw="Huduma ya Soko" data-en="Marketplace Service">Huduma ya Soko</h3>
+            <div class="number" style="font-size:22px" data-sw="Hai" data-en="Active">Hai</div>
         </div>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <h2>🌾 Mazao Yanayopatikana</h2>
-            <a href="{% url 'home' %}" class="add-btn">Tembelea Soko</a>
+            <h2>🌾 <span data-sw="Mazao Yanayopatikana" data-en="Available Crops">Mazao Yanayopatikana</span></h2>
+            <a href="{% url 'home' %}" class="add-btn" data-sw="Tembelea Soko" data-en="Visit Marketplace">
+                Tembelea Soko
+            </a>
         </div>
 
         {% if marketplace_listings %}
@@ -549,15 +562,15 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Zao</th>
-                        <th>Mkulima</th>
-                        <th>Eneo</th>
-                        <th>Kiasi</th>
-                        <th>Bei</th>
+                        <th data-sw="Zao" data-en="Crop">Zao</th>
+                        <th data-sw="Mkulima" data-en="Farmer">Mkulima</th>
+                        <th data-sw="Eneo" data-en="Location">Eneo</th>
+                        <th data-sw="Kiasi" data-en="Quantity">Kiasi</th>
+                        <th data-sw="Bei" data-en="Price">Bei</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {% for listing in marketplace_listings %}
+                {% for listing in marketplace_listings %}
                     <tr>
                         <td>{{ listing.crop_name }}</td>
                         <td>{{ listing.farmer.full_name }}</td>
@@ -565,65 +578,75 @@
                         <td>{{ listing.quantity_amount }} {{ listing.quantity_unit }}</td>
                         <td>TSh {{ listing.price_amount }} / {{ listing.price_unit }}</td>
                     </tr>
-                    {% endfor %}
+                {% endfor %}
                 </tbody>
             </table>
         </div>
         {% else %}
         <div class="empty">
-            <h3>Hakuna mazao yaliyopatikana kwa sasa.</h3>
-            <p>Rudi tena baadaye kuangalia mazao mapya.</p>
+            <h3 data-sw="Hakuna mazao yaliyopatikana kwa sasa." data-en="No crops are available at the moment.">
+                Hakuna mazao yaliyopatikana kwa sasa.
+            </h3>
+            <p data-sw="Rudi tena baadaye kuangalia mazao mapya." data-en="Come back later to check for new listings.">
+                Rudi tena baadaye kuangalia mazao mapya.
+            </p>
         </div>
         {% endif %}
     </section>
 
 
-    <!-- TRANSPORTER DASHBOARD -->
-    {% elif role == "transporter" %}
+{% elif role == "transporter" %}
 
     <section class="welcome">
-        <h1>Karibu, {{ transporter.full_name }} 👋</h1>
-        <p>Hii ni dashboard yako ya msafirishaji. Simamia taarifa za usafiri na matangazo yako.</p>
+        <h1>
+            <span data-sw="Karibu," data-en="Welcome,">Karibu,</span>
+            {{ transporter.full_name }} 👋
+        </h1>
+
+        <p data-sw="Hii ni dashboard yako ya msafirishaji. Simamia taarifa za usafiri na matangazo yako."
+           data-en="This is your transporter dashboard. Manage your transport details and listings.">
+            Hii ni dashboard yako ya msafirishaji. Simamia taarifa za usafiri na matangazo yako.
+        </p>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <h2>🚚 Taarifa za Usafiri Wako</h2>
+            <h2>🚚 <span data-sw="Taarifa za Usafiri Wako" data-en="Your Transport Details">Taarifa za Usafiri Wako</span></h2>
         </div>
 
         <div class="info-grid">
             <div class="info-item">
-                <small>Aina ya Gari</small>
+                <small data-sw="Aina ya Gari" data-en="Vehicle Type">Aina ya Gari</small>
                 <strong>{{ transporter.vehicle_type }}</strong>
             </div>
 
             <div class="info-item">
-                <small>Uwezo wa Kubeba</small>
+                <small data-sw="Uwezo wa Kubeba" data-en="Carrying Capacity">Uwezo wa Kubeba</small>
                 <strong>{{ transporter.capacity }}</strong>
             </div>
 
             <div class="info-item">
-                <small>Eneo Ulipo</small>
+                <small data-sw="Eneo Ulipo" data-en="Your Location">Eneo Ulipo</small>
                 <strong>{{ transporter.origin_region }}, {{ transporter.origin_district }}</strong>
             </div>
 
             <div class="info-item">
-                <small>Maeneo Unayosafirisha</small>
+                <small data-sw="Maeneo Unayosafirisha" data-en="Service Areas">Maeneo Unayosafirisha</small>
                 <strong>{{ transporter.destination_regions }}</strong>
             </div>
 
             <div class="info-item">
-                <small>Aina ya Gharama</small>
+                <small data-sw="Aina ya Gharama" data-en="Cost Type">Aina ya Gharama</small>
                 <strong>{{ transporter.get_cost_type_display }}</strong>
             </div>
 
             <div class="info-item">
-                <small>Gharama</small>
+                <small data-sw="Gharama" data-en="Cost">Gharama</small>
                 <strong>
                     {% if transporter.cost_amount %}
                         TSh {{ transporter.cost_amount }}
                     {% else %}
-                        Inajadiliwa
+                        <span data-sw="Inajadiliwa" data-en="Negotiable">Inajadiliwa</span>
                     {% endif %}
                 </strong>
             </div>
@@ -632,192 +655,188 @@
 
     <section class="section">
         <div class="section-header">
-            <h2>Hali ya Akaunti Yako</h2>
+            <h2 data-sw="Hali ya Akaunti Yako" data-en="Your Account Status">Hali ya Akaunti Yako</h2>
         </div>
 
-        <p style="margin-bottom:15px;">
-            Hali ya Uhakiki:
+        <p style="margin-bottom:15px">
+            <span data-sw="Hali ya Uhakiki:" data-en="Approval Status:">Hali ya Uhakiki:</span>
             {% if transporter.is_approved %}
-                <span class="status approved">Imeidhinishwa</span>
+                <span class="status approved" data-sw="Imeidhinishwa" data-en="Approved">Imeidhinishwa</span>
             {% else %}
-                <span class="status pending">Inasubiri Uhakiki</span>
+                <span class="status pending" data-sw="Inasubiri Uhakiki" data-en="Pending Approval">Inasubiri Uhakiki</span>
             {% endif %}
         </p>
 
         <p>
-            Upatikanaji:
+            <span data-sw="Upatikanaji:" data-en="Availability:">Upatikanaji:</span>
             {% if transporter.is_available %}
-                <span class="status approved">Unapatikana</span>
+                <span class="status approved" data-sw="Unapatikana" data-en="Available">Unapatikana</span>
             {% else %}
-                <span class="status unavailable">Hupatikani</span>
+                <span class="status unavailable" data-sw="Hupatikani" data-en="Unavailable">Hupatikani</span>
             {% endif %}
         </p>
 
-        <p style="margin-top:18px; color:#777;">
+        <p style="margin-top:18px;color:#777">
             {% if transporter.is_approved %}
-                Tangazo lako limeidhinishwa na linaweza kuonekana sokoni.
+                <span data-sw="Tangazo lako limeidhinishwa na linaweza kuonekana sokoni."
+                      data-en="Your listing has been approved and can now appear in the marketplace.">
+                    Tangazo lako limeidhinishwa na linaweza kuonekana sokoni.
+                </span>
             {% else %}
-                Tafadhali subiri timu ya BeiShamba ikague na kuidhinisha taarifa zako.
+                <span data-sw="Tafadhali subiri timu ya BeiShamba ikague na kuidhinisha taarifa zako."
+                      data-en="Please wait for the BeiShamba team to review and approve your details.">
+                    Tafadhali subiri timu ya BeiShamba ikague na kuidhinisha taarifa zako.
+                </span>
             {% endif %}
         </p>
     </section>
 
 
-    <!-- ADMIN DASHBOARD -->
-    {% elif role == "admin" %}
+{% elif role == "admin" %}
 
     <section class="admin-hero">
-        <h1>Karibu, {{ user.first_name|default:user.username }} 👋</h1>
-        <p>
-            Hii ni kituo cha usimamizi wa BeiShamba.
-            Fuatilia shughuli za soko, watumiaji na matangazo yote.
+        <h1>
+            <span data-sw="Karibu," data-en="Welcome,">Karibu,</span>
+            {{ user.first_name|default:user.username }} 👋
+        </h1>
+
+        <p data-sw="Hii ni kituo cha usimamizi wa BeiShamba. Fuatilia shughuli za soko, watumiaji na matangazo yote."
+           data-en="This is the BeiShamba administration center. Monitor marketplace activity, users and all listings.">
+            Hii ni kituo cha usimamizi wa BeiShamba. Fuatilia shughuli za soko, watumiaji na matangazo yote.
         </p>
+
         <span class="admin-label">🔐 ADMIN CONTROL CENTER</span>
     </section>
 
     <section class="admin-stats">
-
         <div class="admin-stat">
-            <small>👥 Watumiaji Wote</small>
+            <small>👥 <span data-sw="Watumiaji Wote" data-en="All Users">Watumiaji Wote</span></small>
             <strong>{{ total_users }}</strong>
-            <span>Jumla ya akaunti zilizosajiliwa</span>
+            <span data-sw="Jumla ya akaunti zilizosajiliwa" data-en="Total registered accounts">Jumla ya akaunti zilizosajiliwa</span>
         </div>
 
         <div class="admin-stat">
-            <small>🌾 Wakulima</small>
+            <small>🌾 <span data-sw="Wakulima" data-en="Farmers">Wakulima</span></small>
             <strong>{{ total_farmers }}</strong>
-            <span>Akaunti za wakulima</span>
+            <span data-sw="Akaunti za wakulima" data-en="Farmer accounts">Akaunti za wakulima</span>
         </div>
 
         <div class="admin-stat">
-            <small>🛒 Wanunuzi</small>
+            <small>🛒 <span data-sw="Wanunuzi" data-en="Buyers">Wanunuzi</span></small>
             <strong>{{ total_buyers }}</strong>
-            <span>Akaunti za wanunuzi</span>
+            <span data-sw="Akaunti za wanunuzi" data-en="Buyer accounts">Akaunti za wanunuzi</span>
         </div>
 
         <div class="admin-stat">
-            <small>🚚 Wasafirishaji</small>
+            <small>🚚 <span data-sw="Wasafirishaji" data-en="Transporters">Wasafirishaji</span></small>
             <strong>{{ total_transporters }}</strong>
-            <span>Watoa huduma za usafiri</span>
+            <span data-sw="Watoa huduma za usafiri" data-en="Transport service providers">Watoa huduma za usafiri</span>
         </div>
 
         <div class="admin-stat">
-            <small>📦 Matangazo Yote</small>
+            <small>📦 <span data-sw="Matangazo Yote" data-en="All Crop Listings">Matangazo Yote</span></small>
             <strong>{{ total_listings }}</strong>
-            <span>Matangazo ya mazao yaliyowekwa</span>
+            <span data-sw="Matangazo ya mazao yaliyowekwa" data-en="Crop listings submitted">Matangazo ya mazao yaliyowekwa</span>
         </div>
 
         <div class="admin-stat">
-            <small>✅ Yaliyoidhinishwa</small>
+            <small>✅ <span data-sw="Yaliyoidhinishwa" data-en="Approved Listings">Yaliyoidhinishwa</span></small>
             <strong>{{ approved_listings }}</strong>
-            <span>Matangazo yaliyokubaliwa</span>
+            <span data-sw="Matangazo yaliyokubaliwa" data-en="Approved crop listings">Matangazo yaliyokubaliwa</span>
         </div>
 
         <div class="admin-stat">
-            <small>⏳ Yanasubiri Uhakiki</small>
+            <small>⏳ <span data-sw="Yanasubiri Uhakiki" data-en="Pending Review">Yanasubiri Uhakiki</span></small>
             <strong>{{ pending_listings }}</strong>
-            <span>Matangazo yanayosubiri</span>
+            <span data-sw="Matangazo yanayosubiri" data-en="Listings awaiting review">Matangazo yanayosubiri</span>
         </div>
 
         <div class="admin-stat">
-            <small>🚛 Wasafirishaji Pending</small>
+            <small>🚛 <span data-sw="Wasafirishaji Pending" data-en="Pending Transporters">Wasafirishaji Pending</span></small>
             <strong>{{ pending_transporters }}</strong>
-            <span>Wasafirishaji wanaosubiri uhakiki</span>
+            <span data-sw="Wasafirishaji wanaosubiri uhakiki" data-en="Transporters awaiting approval">Wasafirishaji wanaosubiri uhakiki</span>
         </div>
 
         <div class="admin-stat">
-            <small>📊 Bei za Soko</small>
+            <small>📊 <span data-sw="Bei za Soko" data-en="Market Prices">Bei za Soko</span></small>
             <strong>{{ total_market_prices }}</strong>
-            <span>Bei zilizochapishwa</span>
+            <span data-sw="Bei zilizochapishwa" data-en="Published prices">Bei zilizochapishwa</span>
         </div>
-
     </section>
 
-    <!-- ADMIN CONTROL CENTER -->
     <section class="section">
         <div class="section-header">
-            <h2>⚙️ BeiShamba Admin Control Center</h2>
+            <h2>⚙️ <span data-sw="BeiShamba Admin Control Center" data-en="BeiShamba Admin Control Center">BeiShamba Admin Control Center</span></h2>
         </div>
 
         <div class="admin-actions">
-
             <div class="admin-action primary">
                 <h3>🔐 Admin Approvals</h3>
-                <p>
-                    Kagua maombi mapya ya wakulima na wasafirishaji.
-                    Kubali au kataa matangazo kabla hayajaonekana sokoni.
+                <p data-sw="Kagua maombi mapya ya wakulima na wasafirishaji. Kubali au kataa matangazo kabla hayajaonekana sokoni."
+                   data-en="Review new farmer and transporter submissions. Approve or reject listings before they appear in the marketplace.">
+                    Kagua maombi mapya ya wakulima na wasafirishaji. Kubali au kataa matangazo kabla hayajaonekana sokoni.
                 </p>
-                <a href="{% url 'admin_approvals' %}">
-                    Fungua Admin Approvals →
-                </a>
+                <a href="{% url 'admin_approvals' %}" data-sw="Fungua Admin Approvals →" data-en="Open Admin Approvals →">Fungua Admin Approvals →</a>
             </div>
 
             <div class="admin-action">
-                <h3>👥 Watumiaji</h3>
-                <p>
-                    Simamia akaunti za wakulima, wanunuzi,
-                    wasafirishaji na ruhusa zao.
+                <h3>👥 <span data-sw="Watumiaji" data-en="Users">Watumiaji</span></h3>
+                <p data-sw="Simamia akaunti za wakulima, wanunuzi, wasafirishaji na ruhusa zao."
+                   data-en="Manage farmer, buyer and transporter accounts and their permissions.">
+                    Simamia akaunti za wakulima, wanunuzi, wasafirishaji na ruhusa zao.
                 </p>
-                <a href="{% url 'admin:auth_user_changelist' %}">
-                    Simamia Watumiaji →
-                </a>
+                <a href="{% url 'admin:auth_user_changelist' %}" data-sw="Simamia Watumiaji →" data-en="Manage Users →">Simamia Watumiaji →</a>
             </div>
 
             <div class="admin-action">
-                <h3>🌾 Matangazo ya Mazao</h3>
-                <p>
+                <h3>🌾 <span data-sw="Matangazo ya Mazao" data-en="Crop Listings">Matangazo ya Mazao</span></h3>
+                <p data-sw="Angalia na simamia rekodi za matangazo ya mazao."
+                   data-en="View and manage crop listing records.">
                     Angalia na simamia rekodi za matangazo ya mazao.
                 </p>
-                <a href="{% url 'admin:index' %}">
-                    Simamia Matangazo →
-                </a>
+                <a href="{% url 'admin:index' %}" data-sw="Simamia Matangazo →" data-en="Manage Listings →">Simamia Matangazo →</a>
             </div>
 
             <div class="admin-action">
-                <h3>🚚 Wasafirishaji</h3>
-                <p>
+                <h3>🚚 <span data-sw="Wasafirishaji" data-en="Transporters">Wasafirishaji</span></h3>
+                <p data-sw="Simamia taarifa na akaunti za watoa huduma za usafiri."
+                   data-en="Manage transport provider details and accounts.">
                     Simamia taarifa na akaunti za watoa huduma za usafiri.
                 </p>
-                <a href="{% url 'admin:index' %}">
-                    Simamia Usafirishaji →
-                </a>
+                <a href="{% url 'admin:index' %}" data-sw="Simamia Usafirishaji →" data-en="Manage Transporters →">Simamia Usafirishaji →</a>
             </div>
 
             <div class="admin-action">
-                <h3>📊 Bei za Soko</h3>
-                <p>
+                <h3>📊 <span data-sw="Bei za Soko" data-en="Market Prices">Bei za Soko</span></h3>
+                <p data-sw="Simamia taarifa za bei za mazao katika maeneo mbalimbali."
+                   data-en="Manage crop price information across different locations.">
                     Simamia taarifa za bei za mazao katika maeneo mbalimbali.
                 </p>
-                <a href="{% url 'admin:index' %}">
-                    Simamia Bei za Soko →
-                </a>
+                <a href="{% url 'admin:index' %}" data-sw="Simamia Bei za Soko →" data-en="Manage Market Prices →">Simamia Bei za Soko →</a>
             </div>
 
             <div class="admin-action">
                 <h3>🗄️ Django Admin</h3>
-                <p>
-                    Fungua kituo cha ndani cha usimamizi wa database
-                    na mipangilio ya mfumo.
+                <p data-sw="Fungua kituo cha ndani cha usimamizi wa database na mipangilio ya mfumo."
+                   data-en="Open the internal database administration and system settings area.">
+                    Fungua kituo cha ndani cha usimamizi wa database na mipangilio ya mfumo.
                 </p>
-                <a href="{% url 'admin:index' %}">
-                    Fungua Django Admin →
-                </a>
+                <a href="{% url 'admin:index' %}" data-sw="Fungua Django Admin →" data-en="Open Django Admin →">Fungua Django Admin →</a>
             </div>
-
         </div>
 
         <div class="admin-note">
-            <strong>Usalama wa mfumo:</strong>
-            Admin Control Center inapatikana kwa akaunti zenye ruhusa
-            ya superuser pekee. Watumiaji wa kawaida hawawezi kufungua
-            dashboard hii kwa kubadilisha URL pekee.
+            <strong data-sw="Usalama wa mfumo:" data-en="System security:">Usalama wa mfumo:</strong>
+            <span data-sw="Admin Control Center inapatikana kwa akaunti zenye ruhusa ya superuser pekee. Watumiaji wa kawaida hawawezi kufungua dashboard hii kwa kubadilisha URL pekee."
+                  data-en="The Admin Control Center is available only to superuser accounts. Regular users cannot access this dashboard simply by changing the URL.">
+                Admin Control Center inapatikana kwa akaunti zenye ruhusa ya superuser pekee. Watumiaji wa kawaida hawawezi kufungua dashboard hii kwa kubadilisha URL pekee.
+            </span>
         </div>
     </section>
 
-    <!-- RECENT LISTINGS -->
     <section class="section">
         <div class="section-header">
-            <h2>🆕 Matangazo 5 ya Hivi Karibuni</h2>
+            <h2>🆕 <span data-sw="Matangazo 5 ya Hivi Karibuni" data-en="5 Most Recent Listings">Matangazo 5 ya Hivi Karibuni</span></h2>
         </div>
 
         {% if latest_listings %}
@@ -825,17 +844,17 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Zao</th>
-                        <th>Mkulima</th>
-                        <th>Kiasi</th>
-                        <th>Bei</th>
-                        <th>Hali</th>
-                        <th>Tarehe</th>
+                        <th data-sw="Zao" data-en="Crop">Zao</th>
+                        <th data-sw="Mkulima" data-en="Farmer">Mkulima</th>
+                        <th data-sw="Kiasi" data-en="Quantity">Kiasi</th>
+                        <th data-sw="Bei" data-en="Price">Bei</th>
+                        <th data-sw="Hali" data-en="Status">Hali</th>
+                        <th data-sw="Tarehe" data-en="Date">Tarehe</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    {% for listing in latest_listings %}
+                {% for listing in latest_listings %}
                     <tr>
                         <td>{{ listing.crop_name }}</td>
                         <td>{{ listing.farmer.full_name }}</td>
@@ -843,29 +862,49 @@
                         <td>TSh {{ listing.price_amount }} / {{ listing.price_unit }}</td>
                         <td>
                             {% if listing.is_approved %}
-                                <span class="status approved">Imeidhinishwa</span>
+                                <span class="status approved" data-sw="Imeidhinishwa" data-en="Approved">Imeidhinishwa</span>
                             {% else %}
-                                <span class="status pending">Inasubiri</span>
+                                <span class="status pending" data-sw="Inasubiri" data-en="Pending">Inasubiri</span>
                             {% endif %}
                         </td>
                         <td>{{ listing.created_at|date:"d/m/Y" }}</td>
                     </tr>
-                    {% endfor %}
+                {% endfor %}
                 </tbody>
             </table>
         </div>
         {% else %}
-        <div class="empty">Bado hakuna matangazo yaliyowekwa.</div>
+        <div class="empty" data-sw="Bado hakuna matangazo yaliyowekwa."
+             data-en="No listings have been submitted yet.">
+            Bado hakuna matangazo yaliyowekwa.
+        </div>
         {% endif %}
     </section>
 
-    {% endif %}
+{% endif %}
 
 </main>
 
 <footer>
-    © 2026 BeiShamba. Soko la Mazao Tanzania.
+    © 2026 BeiShamba.
+    <span data-sw="Soko la Mazao Tanzania." data-en="Tanzania's Crop Marketplace.">
+        Soko la Mazao Tanzania.
+    </span>
 </footer>
+
+<script>
+(function () {
+    const language = "{{ request.LANGUAGE_CODE|default:'sw' }}";
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-sw][data-en]").forEach(function (element) {
+        element.textContent = language === "en"
+            ? element.dataset.en
+            : element.dataset.sw;
+    });
+})();
+</script>
 
 </body>
 </html>

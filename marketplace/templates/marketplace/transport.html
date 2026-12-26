@@ -1,13 +1,19 @@
-```html
+
 {% load static %}
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="{{ request.LANGUAGE_CODE|default:'sw' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#14532d">
 
-    <title>Usafirishaji | BeiShamba</title>
+    <title>
+        {% if request.LANGUAGE_CODE == "en" %}
+            Transport | BeiShamba
+        {% else %}
+            Usafirishaji | BeiShamba
+        {% endif %}
+    </title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -295,41 +301,91 @@
 
 <body>
 
+{% include "marketplace/language_selector.html" %}
+
 <header class="navbar">
     <a href="{% url 'home' %}" class="logo">
         Bei<span>Shamba</span>
     </a>
 
     <nav class="nav-links">
-        <a href="{% url 'home' %}">Soko</a>
-        <a href="{% url 'transport' %}" class="active">Usafirishaji</a>
+        <a href="{% url 'home' %}">
+            {% if request.LANGUAGE_CODE == "en" %}
+                Marketplace
+            {% else %}
+                Soko
+            {% endif %}
+        </a>
+
+        <a href="{% url 'transport' %}" class="active">
+            {% if request.LANGUAGE_CODE == "en" %}
+                Transport
+            {% else %}
+                Usafirishaji
+            {% endif %}
+        </a>
     </nav>
 </header>
 
 <section class="hero">
     <div class="hero-content">
-        <span class="hero-tag">HUDUMA ZA USAFIRISHAJI TANZANIA</span>
 
-        <h1>Usafirishaji wa Mazao, Rahisi na Salama</h1>
+        <span class="hero-tag">
+            {% if request.LANGUAGE_CODE == "en" %}
+                TRANSPORT SERVICES IN TANZANIA
+            {% else %}
+                HUDUMA ZA USAFIRISHAJI TANZANIA
+            {% endif %}
+        </span>
+
+        <h1>
+            {% if request.LANGUAGE_CODE == "en" %}
+                Easy and Reliable Crop Transportation
+            {% else %}
+                Usafirishaji wa Mazao, Rahisi na Salama
+            {% endif %}
+        </h1>
 
         <p>
-            Tafuta wasafirishaji wa mazao katika maeneo mbalimbali ya Tanzania.
-            Linganisha magari, uwezo wa kubeba na maeneo wanayohudumia,
-            kisha wasiliana nao moja kwa moja kupitia WhatsApp.
+            {% if request.LANGUAGE_CODE == "en" %}
+                Find crop transporters in different regions of Tanzania.
+                Compare vehicles, carrying capacities and service areas,
+                then contact them directly through WhatsApp.
+            {% else %}
+                Tafuta wasafirishaji wa mazao katika maeneo mbalimbali ya Tanzania.
+                Linganisha magari, uwezo wa kubeba na maeneo wanayohudumia,
+                kisha wasiliana nao moja kwa moja kupitia WhatsApp.
+            {% endif %}
         </p>
 
         <a href="#wasafirishaji" class="hero-button">
-            Tafuta Usafiri ↓
+            {% if request.LANGUAGE_CODE == "en" %}
+                Find Transport ↓
+            {% else %}
+                Tafuta Usafiri ↓
+            {% endif %}
         </a>
+
     </div>
 </section>
 
 <main class="container" id="wasafirishaji">
 
     <div class="section-heading">
-        <h2>Wasafirishaji Waliopo</h2>
+        <h2>
+            {% if request.LANGUAGE_CODE == "en" %}
+                Available Transporters
+            {% else %}
+                Wasafirishaji Waliopo
+            {% endif %}
+        </h2>
+
         <p>
-            Chagua msafirishaji anayekufaa na wasiliana naye moja kwa moja.
+            {% if request.LANGUAGE_CODE == "en" %}
+                Choose a transporter who suits your needs and contact them directly.
+            {% else %}
+                Chagua msafirishaji anayekufaa na wasiliana naye moja kwa moja.
+            {% endif %}
         </p>
     </div>
 
@@ -350,7 +406,7 @@
                     {% else %}
                         <img
                             src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800"
-                            alt="Gari la usafirishaji"
+                            alt="{% if request.LANGUAGE_CODE == 'en' %}Transport vehicle{% else %}Gari la usafirishaji{% endif %}"
                             class="vehicle-image"
                         >
                     {% endif %}
@@ -364,18 +420,36 @@
                         <h3>{{ item.full_name }}</h3>
 
                         <p class="phone">
-                            Simu: {{ item.phone }}
+                            {% if request.LANGUAGE_CODE == "en" %}
+                                Phone:
+                            {% else %}
+                                Simu:
+                            {% endif %}
+                            {{ item.phone }}
                         </p>
 
                         <div class="details">
 
                             <div class="detail">
-                                <span>Uwezo wa kubeba</span>
+                                <span>
+                                    {% if request.LANGUAGE_CODE == "en" %}
+                                        Carrying Capacity
+                                    {% else %}
+                                        Uwezo wa kubeba
+                                    {% endif %}
+                                </span>
                                 <strong>{{ item.capacity }}</strong>
                             </div>
 
                             <div class="detail">
-                                <span>Anapoanzia</span>
+                                <span>
+                                    {% if request.LANGUAGE_CODE == "en" %}
+                                        Starting Location
+                                    {% else %}
+                                        Anapoanzia
+                                    {% endif %}
+                                </span>
+
                                 <strong>
                                     {{ item.origin_district }},
                                     {{ item.origin_region }}
@@ -383,7 +457,14 @@
                             </div>
 
                             <div class="detail">
-                                <span>Anahudumia</span>
+                                <span>
+                                    {% if request.LANGUAGE_CODE == "en" %}
+                                        Service Areas
+                                    {% else %}
+                                        Anahudumia
+                                    {% endif %}
+                                </span>
+
                                 <strong>{{ item.destination_regions }}</strong>
                             </div>
 
@@ -391,9 +472,17 @@
 
                         <div class="price">
                             {% if item.cost_type == "Fixed" and item.cost_amount %}
-                                Bei: TSh {{ item.cost_amount|floatformat:0 }}
+                                {% if request.LANGUAGE_CODE == "en" %}
+                                    Price: TSh {{ item.cost_amount|floatformat:0 }}
+                                {% else %}
+                                    Bei: TSh {{ item.cost_amount|floatformat:0 }}
+                                {% endif %}
                             {% else %}
-                                Bei: Kwa maelewano
+                                {% if request.LANGUAGE_CODE == "en" %}
+                                    Price: Negotiable
+                                {% else %}
+                                    Bei: Kwa maelewano
+                                {% endif %}
                             {% endif %}
                         </div>
 
@@ -404,11 +493,19 @@
                                 rel="noopener noreferrer"
                                 class="whatsapp-button"
                             >
-                                Wasiliana WhatsApp
+                                {% if request.LANGUAGE_CODE == "en" %}
+                                    Contact via WhatsApp
+                                {% else %}
+                                    Wasiliana WhatsApp
+                                {% endif %}
                             </a>
                         {% else %}
                             <p class="phone">
-                                Namba ya WhatsApp haijathibitishwa.
+                                {% if request.LANGUAGE_CODE == "en" %}
+                                    WhatsApp number has not been verified.
+                                {% else %}
+                                    Namba ya WhatsApp haijathibitishwa.
+                                {% endif %}
                             </p>
                         {% endif %}
 
@@ -422,11 +519,25 @@
     {% else %}
 
         <div class="empty-state">
-            <h3>Hakuna matangazo kwa sasa</h3>
+
+            <h3>
+                {% if request.LANGUAGE_CODE == "en" %}
+                    No Listings Available Yet
+                {% else %}
+                    Hakuna matangazo kwa sasa
+                {% endif %}
+            </h3>
+
             <p>
-                Kwa sasa hakuna wasafirishaji walioidhinishwa.
-                Tafadhali tembelea tena baadaye.
+                {% if request.LANGUAGE_CODE == "en" %}
+                    There are currently no approved transporters.
+                    Please check again later.
+                {% else %}
+                    Kwa sasa hakuna wasafirishaji walioidhinishwa.
+                    Tafadhali tembelea tena baadaye.
+                {% endif %}
             </p>
+
         </div>
 
     {% endif %}
@@ -434,7 +545,11 @@
 </main>
 
 <footer class="footer">
-    © 2026 BeiShamba — Kuunganisha Wakulima, Wanunuzi na Wasafirishaji Tanzania.
+    {% if request.LANGUAGE_CODE == "en" %}
+        © 2026 BeiShamba — Connecting Farmers, Buyers and Transporters in Tanzania.
+    {% else %}
+        © 2026 BeiShamba — Kuunganisha Wakulima, Wanunuzi na Wasafirishaji Tanzania.
+    {% endif %}
 </footer>
 
 </body>

@@ -1,11 +1,17 @@
 
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="{{ request.LANGUAGE_CODE|default:'sw' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Karibu BeiShamba</title>
+    <title>
+        {% if request.LANGUAGE_CODE == "en" %}
+            Welcome to BeiShamba
+        {% else %}
+            Karibu BeiShamba
+        {% endif %}
+    </title>
 
     <style>
         * {
@@ -100,7 +106,6 @@
             margin: 15px 0;
         }
 
-        /* ROLE OPTIONS */
         .role-options {
             display: grid;
             grid-template-columns: 1fr;
@@ -110,7 +115,6 @@
             margin: 22px auto 0;
         }
 
-        /* ROLE CARD */
         .role-card {
             position: relative;
             display: flex;
@@ -133,7 +137,6 @@
             animation: roleCardEnter .7s ease both;
         }
 
-        /* SMALL ROLE IMAGE */
         .role-image {
             flex: 0 0 88px;
             width: 88px;
@@ -306,106 +309,158 @@
 
 <body>
 
+{% include "marketplace/language_selector.html" %}
+
 <div class="welcome-container">
 
     <div class="logo">🌱 BeiShamba</div>
 
-    <h1>Karibu BeiShamba!</h1>
+    <h1>
+        {% if request.LANGUAGE_CODE == "en" %}
+            Welcome to BeiShamba!
+        {% else %}
+            Karibu BeiShamba!
+        {% endif %}
+    </h1>
 
     <p>
-        Soko la kisasa linalowaunganisha wakulima,
-        wanunuzi na wasafirishaji kwa urahisi.
-        Nunua na uza mazao moja kwa moja.
+        {% if request.LANGUAGE_CODE == "en" %}
+            A modern marketplace connecting farmers, buyers and transporters with ease.
+            Buy and sell agricultural products directly.
+        {% else %}
+            Soko la kisasa linalowaunganisha wakulima,
+            wanunuzi na wasafirishaji kwa urahisi.
+            Nunua na uza mazao moja kwa moja.
+        {% endif %}
     </p>
 
     <!-- CROP GALLERY -->
     <div class="crop-gallery">
-<div class="crop-item">
-    <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=400&q=85"
-         alt="Mahindi">
-    <span>Mahindi</span>
-</div>
+
+        <div class="crop-item">
+            <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=400&q=85"
+                 alt="{% if request.LANGUAGE_CODE == 'en' %}Maize{% else %}Mahindi{% endif %}">
+            <span>
+                {% if request.LANGUAGE_CODE == "en" %}Maize{% else %}Mahindi{% endif %}
+            </span>
+        </div>
 
         <div class="crop-item">
             <img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=400&q=80"
-                 alt="Parachichi">
-            <span>Parachichi</span>
+                 alt="{% if request.LANGUAGE_CODE == 'en' %}Avocados{% else %}Parachichi{% endif %}">
+            <span>
+                {% if request.LANGUAGE_CODE == "en" %}Avocados{% else %}Parachichi{% endif %}
+            </span>
         </div>
 
         <div class="crop-item">
             <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80"
-                 alt="Mchele">
-            <span>Mchele</span>
+                 alt="{% if request.LANGUAGE_CODE == 'en' %}Rice{% else %}Mchele{% endif %}">
+            <span>
+                {% if request.LANGUAGE_CODE == "en" %}Rice{% else %}Mchele{% endif %}
+            </span>
         </div>
 
         <div class="crop-item">
             <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=400&q=80"
-                 alt="Vitunguu">
-            <span>Vitunguu</span>
+                 alt="{% if request.LANGUAGE_CODE == 'en' %}Onions{% else %}Vitunguu{% endif %}">
+            <span>
+                {% if request.LANGUAGE_CODE == "en" %}Onions{% else %}Vitunguu{% endif %}
+            </span>
         </div>
 
     </div>
 
-    <h2 class="role-heading">Chagua aina ya akaunti yako</h2>
+    <h2 class="role-heading">
+        {% if request.LANGUAGE_CODE == "en" %}
+            Choose your account type
+        {% else %}
+            Chagua aina ya akaunti yako
+        {% endif %}
+    </h2>
 
     <!-- ROLE OPTIONS -->
     <div class="role-options">
 
-        <!-- MKULIMA -->
+        <!-- FARMER -->
         <a href="{% url 'register' %}?role=farmer"
            class="role-card"
-           aria-label="Jisajili kama mkulima">
+           aria-label="{% if request.LANGUAGE_CODE == 'en' %}Register as a farmer{% else %}Jisajili kama mkulima{% endif %}">
 
             <div class="role-image">
                 <img
                     src="https://junction.tao.com.ng/_next/image?q=75&url=https%3A%2F%2Fd17lyj1oprv19l.cloudfront.net%2Fjunction%2Fwp-content%2Fuploads%2F2024%2F05%2FTanzania-maize-farmers-1-1.jpg&w=1920"
-                    alt="Mkulima akivuna mahindi shambani"
+                    alt="{% if request.LANGUAGE_CODE == 'en' %}Farmer harvesting maize{% else %}Mkulima akivuna mahindi shambani{% endif %}"
                     loading="lazy">
             </div>
 
             <div class="role-content">
-                <strong>Mkulima</strong>
-                <small>Sajili na uuze mazao yako sokoni.</small>
+                <strong>
+                    {% if request.LANGUAGE_CODE == "en" %}Farmer{% else %}Mkulima{% endif %}
+                </strong>
+                <small>
+                    {% if request.LANGUAGE_CODE == "en" %}
+                        Register and sell your crops in the marketplace.
+                    {% else %}
+                        Sajili na uuze mazao yako sokoni.
+                    {% endif %}
+                </small>
             </div>
 
             <span class="role-arrow">→</span>
         </a>
 
-        <!-- MNUNUZI -->
+        <!-- BUYER -->
         <a href="{% url 'register' %}?role=buyer"
            class="role-card"
-           aria-label="Jisajili kama mnunuzi">
+           aria-label="{% if request.LANGUAGE_CODE == 'en' %}Register as a buyer{% else %}Jisajili kama mnunuzi{% endif %}">
 
             <div class="role-image">
                 <img
                     src="https://assets.weforum.org/article/image/responsive_large_Dnrb3EHzsJSeioR_mM7HpNdweV7uu10NMsTLx5Vsqvs.jpg"
-                    alt="Mnunuzi akichagua mazao sokoni"
+                    alt="{% if request.LANGUAGE_CODE == 'en' %}Buyer selecting crops at a market{% else %}Mnunuzi akichagua mazao sokoni{% endif %}"
                     loading="lazy">
             </div>
 
             <div class="role-content">
-                <strong>Mnunuzi</strong>
-                <small>Tafuta na nunua mazao bora kutoka kwa wakulima.</small>
+                <strong>
+                    {% if request.LANGUAGE_CODE == "en" %}Buyer{% else %}Mnunuzi{% endif %}
+                </strong>
+                <small>
+                    {% if request.LANGUAGE_CODE == "en" %}
+                        Find and buy quality crops directly from farmers.
+                    {% else %}
+                        Tafuta na nunua mazao bora kutoka kwa wakulima.
+                    {% endif %}
+                </small>
             </div>
 
             <span class="role-arrow">→</span>
         </a>
 
-        <!-- MSafirishaji -->
+        <!-- TRANSPORTER -->
         <a href="{% url 'transporter_register' %}"
            class="role-card"
-           aria-label="Jisajili kama msafirishaji">
+           aria-label="{% if request.LANGUAGE_CODE == 'en' %}Register as a transporter{% else %}Jisajili kama msafirishaji{% endif %}">
 
             <div class="role-image">
                 <img
                     src="https://cdn.prod.website-files.com/5e85c2a6fa63bc5e9e8389cb/65c35c7aa65c04919f62bc48_Kamerun-Land-%289%29.jpeg"
-                    alt="Lori linalosafirisha mazao"
+                    alt="{% if request.LANGUAGE_CODE == 'en' %}Truck transporting agricultural products{% else %}Lori linalosafirisha mazao{% endif %}"
                     loading="lazy">
             </div>
 
             <div class="role-content">
-                <strong>Msafirishaji</strong>
-                <small>Sajili gari lako na pata wateja wa usafirishaji.</small>
+                <strong>
+                    {% if request.LANGUAGE_CODE == "en" %}Transporter{% else %}Msafirishaji{% endif %}
+                </strong>
+                <small>
+                    {% if request.LANGUAGE_CODE == "en" %}
+                        Register your vehicle and find transportation customers.
+                    {% else %}
+                        Sajili gari lako na pata wateja wa usafirishaji.
+                    {% endif %}
+                </small>
             </div>
 
             <span class="role-arrow">→</span>
@@ -414,11 +469,19 @@
     </div>
 
     <a href="{% url 'login' %}" class="login-link">
-        Tayari una akaunti? Ingia hapa
+        {% if request.LANGUAGE_CODE == "en" %}
+            Already have an account? Login here
+        {% else %}
+            Tayari una akaunti? Ingia hapa
+        {% endif %}
     </a>
 
     <div class="footer">
-        © 2026 BeiShamba. Haki zote zimehifadhiwa.
+        {% if request.LANGUAGE_CODE == "en" %}
+            © 2026 BeiShamba. All rights reserved.
+        {% else %}
+            © 2026 BeiShamba. Haki zote zimehifadhiwa.
+        {% endif %}
     </div>
 
 </div>

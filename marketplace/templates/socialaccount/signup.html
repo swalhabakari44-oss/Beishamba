@@ -1,0 +1,281 @@
+```html
+{% load i18n %}
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075c32">
+
+    <title>Kamilisha Usajili | BeiShamba</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf5ed, #f8faf8);
+            color: #183b29;
+            padding: 35px 15px;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: auto;
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 12px 40px rgba(0,0,0,.08);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand h1 {
+            color: #075c32;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .brand p {
+            color: #64756a;
+            line-height: 1.6;
+        }
+
+        .google-status {
+            background: #eaf5ed;
+            border: 1px solid #cce5d3;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .error-summary {
+            background: #fff0f0;
+            border: 1px solid #ffcaca;
+            color: #a51d1d;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            line-height: 1.7;
+        }
+
+        .error-summary ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+
+        .error {
+            color: #c62828;
+            font-size: 13px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            margin-bottom: 8px;
+            min-width: 0;
+        }
+
+        .full-width,
+        .section-title {
+            grid-column: 1 / -1;
+        }
+
+        .section-title {
+            color: #075c32;
+            font-size: 17px;
+            font-weight: bold;
+            border-bottom: 1px solid #e5eee7;
+            padding-bottom: 10px;
+            margin: 14px 0 5px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5dfd8;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #087c43;
+            box-shadow: 0 0 0 3px rgba(8,124,67,.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .help-text {
+            color: #718078;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            background: #075c32;
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .submit-btn:hover {
+            background: #064725;
+        }
+
+        .footer {
+            text-align: center;
+            color: #7b8980;
+            font-size: 12px;
+            margin-top: 22px;
+        }
+
+        @media(max-width:600px) {
+            .container {
+                padding: 23px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width,
+            .section-title {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">
+        <h1>🌾 BeiShamba</h1>
+        <p>Karibu! Kamilisha taarifa zako ili kuendelea na usajili.</p>
+    </div>
+
+    <div class="google-status">
+        <strong>Google account imeunganishwa.</strong><br>
+        Tafadhali jaza taarifa zinazohitajika ili kuunda akaunti yako ya BeiShamba.
+    </div>
+
+    <form method="POST" action="">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="error-summary">
+                <strong>Usajili haujakamilika.</strong>
+                <p>Tafadhali kagua makosa yafuatayo:</p>
+
+                <ul>
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li>
+                                {{ field.label }}: {{ error }}
+                            </li>
+                        {% endfor %}
+                    {% endfor %}
+
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        {% if form.non_field_errors %}
+            <div class="error-summary">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="form-grid">
+
+            {% for field in form %}
+
+                {% if field.name == "email" %}
+                    <div class="section-title">Taarifa za akaunti</div>
+                {% endif %}
+
+                {% if field.name == "region" %}
+                    <div class="section-title">Mahali unapoishi</div>
+                {% endif %}
+
+                {% if field.name == "vehicle_type" %}
+                    <div class="section-title">Taarifa za usafirishaji</div>
+                {% endif %}
+
+                <div class="form-group
+                    {% if field.name == 'email' or field.name == 'username' or field.name == 'role' or field.name == 'phone' or field.name == 'village' or field.name == 'destination_regions' or field.name == 'description' %}
+                        full-width
+                    {% endif %}">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                        {% if field.field.required %}*{% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="help-text">
+                            {{ field.help_text }}
+                        </div>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Kamilisha Usajili
+        </button>
+
+    </form>
+
+    <div class="footer">
+        © {% now "Y" %} BeiShamba. H

@@ -1,12 +1,18 @@
 
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="{{ request.LANGUAGE_CODE|default:'sw' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#14532d">
 
-    <title>Jisajili kama Msafirishaji | BeiShamba</title>
+    <title>
+        {% if request.LANGUAGE_CODE == "en" %}
+            Register as a Transporter | BeiShamba
+        {% else %}
+            Jisajili kama Msafirishaji | BeiShamba
+        {% endif %}
+    </title>
 
     <style>
         :root {
@@ -266,16 +272,37 @@
 
 <body>
 
+{% include "marketplace/language_selector.html" %}
+
 <header>
     <div class="logo">Bei<span>Shamba</span></div>
-    <a href="{% url 'transport' %}">← Rudi Usafirishaji</a>
+
+    <a href="{% url 'transport' %}">
+        {% if request.LANGUAGE_CODE == "en" %}
+            ← Back to Transport
+        {% else %}
+            ← Rudi Usafirishaji
+        {% endif %}
+    </a>
 </header>
 
 <section class="hero">
-    <h1>Jiunge na BeiShamba</h1>
+    <h1>
+        {% if request.LANGUAGE_CODE == "en" %}
+            Join BeiShamba
+        {% else %}
+            Jiunge na BeiShamba
+        {% endif %}
+    </h1>
+
     <p>
-        Fungua akaunti yako kama msafirishaji, tangaza huduma zako
-        na wafikie wakulima na wanunuzi kote Tanzania.
+        {% if request.LANGUAGE_CODE == "en" %}
+            Create your transporter account, advertise your services
+            and reach farmers and buyers across Tanzania.
+        {% else %}
+            Fungua akaunti yako kama msafirishaji, tangaza huduma zako
+            na wafikie wakulima na wanunuzi kote Tanzania.
+        {% endif %}
     </p>
 </section>
 
@@ -298,27 +325,70 @@
         <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
 
-            <!-- AKAUNTI -->
+            <!-- ACCOUNT -->
 
             <div class="account-box">
 
-                <h3>1. Tengeneza Akaunti Yako</h3>
+                <h3>
+                    {% if request.LANGUAGE_CODE == "en" %}
+                        1. Create Your Account
+                    {% else %}
+                        1. Tengeneza Akaunti Yako
+                    {% endif %}
+                </h3>
 
                 <p>
-                    Akaunti hii itakuruhusu kuingia kwenye
-                    dashboard yako ya msafirishaji.
+                    {% if request.LANGUAGE_CODE == "en" %}
+                        This account will allow you to access your transporter dashboard.
+                    {% else %}
+                        Akaunti hii itakuruhusu kuingia kwenye dashboard yako ya msafirishaji.
+                    {% endif %}
                 </p>
 
                 <div class="form-grid">
 
+                    <div class="field full">
+                        <label for="email">
+                            {% if request.LANGUAGE_CODE == "en" %}
+                                Email Address *
+                            {% else %}
+                                Barua Pepe (Email) *
+                            {% endif %}
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="{% if request.LANGUAGE_CODE == 'en' %}Example: juma@gmail.com{% else %}Mfano: juma@gmail.com{% endif %}"
+                            autocomplete="email"
+                            maxlength="254"
+                            required
+                        >
+
+                        <span class="help">
+                            {% if request.LANGUAGE_CODE == "en" %}
+                                You will use this email to log in to BeiShamba.
+                            {% else %}
+                                Utaitumia email hii kuingia kwenye BeiShamba.
+                            {% endif %}
+                        </span>
+                    </div>
+
                     <div class="field">
-                        <label for="password1">Password *</label>
+                        <label for="password1">
+                            {% if request.LANGUAGE_CODE == "en" %}
+                                Password *
+                            {% else %}
+                                Password *
+                            {% endif %}
+                        </label>
 
                         <input
                             type="password"
                             id="password1"
                             name="password1"
-                            placeholder="Tengeneza password"
+                            placeholder="{% if request.LANGUAGE_CODE == 'en' %}Create a password{% else %}Tengeneza password{% endif %}"
                             minlength="8"
                             autocomplete="new-password"
                             required
@@ -326,13 +396,19 @@
                     </div>
 
                     <div class="field">
-                        <label for="password2">Rudia Password *</label>
+                        <label for="password2">
+                            {% if request.LANGUAGE_CODE == "en" %}
+                                Confirm Password *
+                            {% else %}
+                                Rudia Password *
+                            {% endif %}
+                        </label>
 
                         <input
                             type="password"
                             id="password2"
                             name="password2"
-                            placeholder="Rudia password"
+                            placeholder="{% if request.LANGUAGE_CODE == 'en' %}Confirm your password{% else %}Rudia password{% endif %}"
                             minlength="8"
                             autocomplete="new-password"
                             required
@@ -342,27 +418,45 @@
                 </div>
             </div>
 
-            <!-- TAARIFA ZA MSafirishaji -->
+            <!-- TRANSPORTER INFORMATION -->
 
-            <h2 class="section-title">2. Taarifa za Msafirishaji</h2>
+            <h2 class="section-title">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    2. Transporter Information
+                {% else %}
+                    2. Taarifa za Msafirishaji
+                {% endif %}
+            </h2>
 
             <div class="form-grid">
 
                 <div class="field">
-                    <label for="full_name">Jina kamili *</label>
+                    <label for="full_name">
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Full Name *
+                        {% else %}
+                            Jina kamili *
+                        {% endif %}
+                    </label>
 
                     <input
                         type="text"
                         id="full_name"
                         name="full_name"
-                        placeholder="Mfano: Juma Ally"
+                        placeholder="{% if request.LANGUAGE_CODE == 'en' %}Example: Juma Ally{% else %}Mfano: Juma Ally{% endif %}"
                         autocomplete="name"
                         required
                     >
                 </div>
 
                 <div class="field">
-                    <label for="phone">Namba ya simu / WhatsApp *</label>
+                    <label for="phone">
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Phone Number / WhatsApp *
+                        {% else %}
+                            Namba ya simu / WhatsApp *
+                        {% endif %}
+                    </label>
 
                     <input
                         type="tel"
@@ -376,40 +470,93 @@
 
             </div>
 
-            <!-- GARI -->
+            <!-- VEHICLE INFORMATION -->
 
-            <h2 class="section-title">3. Taarifa za Gari</h2>
+            <h2 class="section-title">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    3. Vehicle Information
+                {% else %}
+                    3. Taarifa za Gari
+                {% endif %}
+            </h2>
 
             <div class="form-grid">
 
                 <div class="field">
-                    <label for="vehicle_type">Aina ya gari *</label>
+                    <label for="vehicle_type">
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Vehicle Type *
+                        {% else %}
+                            Aina ya gari *
+                        {% endif %}
+                    </label>
 
                     <select name="vehicle_type" id="vehicle_type" required>
-                        <option value="">Chagua aina ya gari</option>
+                        <option value="">
+                            {% if request.LANGUAGE_CODE == "en" %}
+                                Select vehicle type
+                            {% else %}
+                                Chagua aina ya gari
+                            {% endif %}
+                        </option>
+
                         <option value="Pickup">Pickup</option>
                         <option value="Canter">Canter</option>
-                        <option value="Lori">Lori</option>
+
+                        <option value="Lori">
+                            {% if request.LANGUAGE_CODE == "en" %}
+                                Truck
+                            {% else %}
+                                Lori
+                            {% endif %}
+                        </option>
+
                         <option value="Fuso">Fuso</option>
-                        <option value="Trekta">Trekta</option>
-                        <option value="Gari Nyingine">Gari Nyingine</option>
+
+                        <option value="Trekta">
+                            {% if request.LANGUAGE_CODE == "en" %}
+                                Tractor
+                            {% else %}
+                                Trekta
+                            {% endif %}
+                        </option>
+
+                        <option value="Gari Nyingine">
+                            {% if request.LANGUAGE_CODE == "en" %}
+                                Other Vehicle
+                            {% else %}
+                                Gari Nyingine
+                            {% endif %}
+                        </option>
                     </select>
                 </div>
 
                 <div class="field">
-                    <label for="capacity">Uwezo wa kubeba *</label>
+                    <label for="capacity">
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Carrying Capacity *
+                        {% else %}
+                            Uwezo wa kubeba *
+                        {% endif %}
+                    </label>
 
                     <input
                         type="text"
                         id="capacity"
                         name="capacity"
-                        placeholder="Mfano: Tani 5"
+                        placeholder="{% if request.LANGUAGE_CODE == 'en' %}Example: 5 tonnes{% else %}Mfano: Tani 5{% endif %}"
                         required
                     >
                 </div>
 
                 <div class="field full">
-                    <label for="vehicle_image">Picha ya gari</label>
+                    <label for="vehicle_image">
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Vehicle Photo
+                        {% else %}
+                            Picha ya gari
+                        {% endif %}
+                    </label>
 
                     <input
                         type="file"
@@ -419,75 +566,130 @@
                     >
 
                     <span class="help">
-                        Weka picha halisi ya gari lako.
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Upload a real photo of your vehicle.
+                        {% else %}
+                            Weka picha halisi ya gari lako.
+                        {% endif %}
                     </span>
                 </div>
 
             </div>
 
-            <!-- MAENEO -->
+            <!-- SERVICE AREAS -->
 
-            <h2 class="section-title">4. Maeneo ya Huduma</h2>
+            <h2 class="section-title">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    4. Service Areas
+                {% else %}
+                    4. Maeneo ya Huduma
+                {% endif %}
+            </h2>
 
             <div class="form-grid">
 
                 <div class="field">
-                    <label for="origin_region">Mkoa unaoanzia *</label>
+                    <label for="origin_region">
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Starting Region *
+                        {% else %}
+                            Mkoa unaoanzia *
+                        {% endif %}
+                    </label>
 
                     <input
                         type="text"
                         id="origin_region"
                         name="origin_region"
-                        placeholder="Mfano: Tabora"
+                        placeholder="{% if request.LANGUAGE_CODE == 'en' %}Example: Tabora{% else %}Mfano: Tabora{% endif %}"
                         required
                     >
                 </div>
 
                 <div class="field">
-                    <label for="origin_district">Wilaya unayoanzia *</label>
+                    <label for="origin_district">
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Starting District *
+                        {% else %}
+                            Wilaya unayoanzia *
+                        {% endif %}
+                    </label>
 
                     <input
                         type="text"
                         id="origin_district"
                         name="origin_district"
-                        placeholder="Mfano: Kaliua"
+                        placeholder="{% if request.LANGUAGE_CODE == 'en' %}Example: Kaliua{% else %}Mfano: Kaliua{% endif %}"
                         required
                     >
                 </div>
 
                 <div class="field full">
                     <label for="destination_regions">
-                        Mikoa unayoweza kufikisha mizigo *
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Regions You Can Deliver To *
+                        {% else %}
+                            Mikoa unayoweza kufikisha mizigo *
+                        {% endif %}
                     </label>
 
                     <textarea
                         id="destination_regions"
                         name="destination_regions"
-                        placeholder="Mfano: Tabora, Dodoma, Dar es Salaam, Mwanza"
+                        placeholder="{% if request.LANGUAGE_CODE == 'en' %}Example: Tabora, Dodoma, Dar es Salaam, Mwanza{% else %}Mfano: Tabora, Dodoma, Dar es Salaam, Mwanza{% endif %}"
                         required
                     ></textarea>
                 </div>
 
             </div>
 
-            <!-- GHARAMA -->
+            <!-- TRANSPORT COSTS -->
 
-            <h2 class="section-title">5. Gharama za Usafirishaji</h2>
+            <h2 class="section-title">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    5. Transport Costs
+                {% else %}
+                    5. Gharama za Usafirishaji
+                {% endif %}
+            </h2>
 
             <div class="form-grid">
 
                 <div class="field">
-                    <label for="cost_type">Aina ya gharama *</label>
+                    <label for="cost_type">
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Pricing Type *
+                        {% else %}
+                            Aina ya gharama *
+                        {% endif %}
+                    </label>
 
                     <select name="cost_type" id="cost_type" required>
-                        <option value="Negotiable">Kwa maelewano</option>
-                        <option value="Fixed">Bei maalumu</option>
+                        <option value="Negotiable">
+                            {% if request.LANGUAGE_CODE == "en" %}
+                                Negotiable
+                            {% else %}
+                                Kwa maelewano
+                            {% endif %}
+                        </option>
+
+                        <option value="Fixed">
+                            {% if request.LANGUAGE_CODE == "en" %}
+                                Fixed Price
+                            {% else %}
+                                Bei maalumu
+                            {% endif %}
+                        </option>
                     </select>
                 </div>
 
                 <div class="field">
                     <label for="cost_amount">
-                        Bei ya usafirishaji (TZS)
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Transport Price (TZS)
+                        {% else %}
+                            Bei ya usafirishaji (TZS)
+                        {% endif %}
                     </label>
 
                     <input
@@ -496,42 +698,74 @@
                         id="cost_amount"
                         min="1"
                         step="0.01"
-                        placeholder="Mfano: 150000"
+                        placeholder="{% if request.LANGUAGE_CODE == 'en' %}Example: 150000{% else %}Mfano: 150000{% endif %}"
                     >
 
                     <span class="help">
-                        Inahitajika ukiweka bei maalumu.
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Required if you select a fixed price.
+                        {% else %}
+                            Inahitajika ukiweka bei maalumu.
+                        {% endif %}
                     </span>
                 </div>
 
                 <div class="field full">
-                    <label for="description">Maelezo ya ziada</label>
+                    <label for="description">
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            Additional Information
+                        {% else %}
+                            Maelezo ya ziada
+                        {% endif %}
+                    </label>
 
                     <textarea
                         name="description"
                         id="description"
-                        placeholder="Eleza huduma zako na aina ya mizigo unayobeba..."
+                        placeholder="{% if request.LANGUAGE_CODE == 'en' %}Describe your services and the types of cargo you transport...{% else %}Eleza huduma zako na aina ya mizigo unayobeba...{% endif %}"
                     ></textarea>
                 </div>
 
             </div>
 
             <div class="notice">
-                <strong>Muhimu:</strong>
-                Baada ya kujisajili, akaunti yako itafunguliwa.
-                Tangazo la gari lako litasubiri uhakiki wa msimamizi
-                kabla ya kuonekana kwenye BeiShamba.
+                <strong>
+                    {% if request.LANGUAGE_CODE == "en" %}
+                        Important:
+                    {% else %}
+                        Muhimu:
+                    {% endif %}
+                </strong>
+
+                {% if request.LANGUAGE_CODE == "en" %}
+                    After registration, your account will be created.
+                    Your vehicle listing will await administrator approval
+                    before appearing on BeiShamba.
+                {% else %}
+                    Baada ya kujisajili, akaunti yako itafunguliwa.
+                    Tangazo la gari lako litasubiri uhakiki wa msimamizi
+                    kabla ya kuonekana kwenye BeiShamba.
+                {% endif %}
             </div>
 
             <button type="submit" class="submit-btn">
-                Fungua Akaunti na Jisajili →
+                {% if request.LANGUAGE_CODE == "en" %}
+                    Create Account and Register →
+                {% else %}
+                    Fungua Akaunti na Jisajili →
+                {% endif %}
             </button>
 
         </form>
 
         <div class="login-link">
-            Tayari una akaunti?
-            <a href="{% url 'login' %}">Ingia hapa</a>
+            {% if request.LANGUAGE_CODE == "en" %}
+                Already have an account?
+                <a href="{% url 'login' %}">Login here</a>
+            {% else %}
+                Tayari una akaunti?
+                <a href="{% url 'login' %}">Ingia hapa</a>
+            {% endif %}
         </div>
 
     </div>
@@ -539,7 +773,11 @@
 </main>
 
 <footer>
-    © 2026 BeiShamba | Soko la Mazao na Usafirishaji Tanzania
+    {% if request.LANGUAGE_CODE == "en" %}
+        © 2026 BeiShamba | Agricultural Marketplace and Transport in Tanzania
+    {% else %}
+        © 2026 BeiShamba | Soko la Mazao na Usafirishaji Tanzania
+    {% endif %}
 </footer>
 
 <script>

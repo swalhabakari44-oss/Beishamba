@@ -1,10 +1,15 @@
 
+{% load i18n %}
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="{{ request.LANGUAGE_CODE|default:'sw' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ingia | BeiShamba</title>
+    <meta name="theme-color" content="#176b39">
+
+    <title>
+        {% if request.LANGUAGE_CODE == "en" %}Login{% else %}Ingia{% endif %} | BeiShamba
+    </title>
 
     <style>
         * {
@@ -33,8 +38,6 @@
                 url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85")
                 center/cover fixed;
         }
-
-        /* ANIMATED BACKGROUND */
 
         .ambient {
             position: fixed;
@@ -89,8 +92,6 @@
             }
         }
 
-        /* WELCOME PANEL */
-
         .welcome-panel {
             position: relative;
             display: flex;
@@ -113,7 +114,8 @@
             z-index: 2;
         }
 
-        .brand span {
+        .brand span,
+        .mobile-brand span {
             color: var(--gold);
         }
 
@@ -160,8 +162,6 @@
             max-width: 400px;
         }
 
-        /* REAL CROP PHOTOS */
-
         .crop-section {
             position: relative;
             z-index: 2;
@@ -192,20 +192,12 @@
             box-shadow: 0 5px 15px rgba(0,0,0,.15);
         }
 
-        .crop-card:nth-child(2) {
-            animation-delay: .5s;
-        }
-
-        .crop-card:nth-child(3) {
-            animation-delay: 1s;
-        }
-
-        .crop-card:nth-child(4) {
-            animation-delay: 1.5s;
-        }
+        .crop-card:nth-child(2) { animation-delay: .5s; }
+        .crop-card:nth-child(3) { animation-delay: 1s; }
+        .crop-card:nth-child(4) { animation-delay: 1.5s; }
 
         @keyframes cropFloat {
-            0%,100% { transform: translateY(0); }
+            0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-7px); }
         }
 
@@ -247,10 +239,8 @@
             z-index: 2;
         }
 
-        /* LOGIN FORM */
-
         .form-panel {
-            padding: 55px 48px;
+            padding: 42px 48px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -262,15 +252,28 @@
             color: var(--green);
             font-size: 26px;
             font-weight: 800;
-            margin-bottom: 32px;
+            margin-bottom: 25px;
         }
 
-        .mobile-brand span {
-            color: var(--gold);
+        .top-controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 24px;
+        }
+
+        .language-select {
+            padding: 9px 12px;
+            border: 1px solid #e0e7e0;
+            border-radius: 9px;
+            background: #fbfcfa;
+            color: #34443a;
+            font-size: 12px;
+            outline: none;
+            cursor: pointer;
         }
 
         .form-heading {
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .form-heading .small-title {
@@ -300,12 +303,12 @@
             border-left: 4px solid #d92d20;
             padding: 13px;
             border-radius: 8px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             font-size: 13px;
         }
 
         .form-group {
-            margin-bottom: 21px;
+            margin-bottom: 18px;
         }
 
         label {
@@ -355,10 +358,23 @@
             font-weight: 800;
         }
 
+        .forgot-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: -7px;
+            margin-bottom: 18px;
+        }
+
+        .forgot-row a {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
         .submit-btn {
             width: 100%;
             padding: 16px;
-            margin-top: 7px;
             border: none;
             border-radius: 11px;
             background: linear-gradient(120deg,#176b39,#104b2b);
@@ -382,7 +398,7 @@
 
         .footer {
             text-align: center;
-            margin-top: 27px;
+            margin-top: 25px;
             color: #818b83;
             font-size: 12px;
         }
@@ -400,7 +416,7 @@
         .back {
             display: block;
             text-align: center;
-            margin-top: 27px;
+            margin-top: 22px;
             color: #929b94;
             text-decoration: none;
             font-size: 12px;
@@ -412,13 +428,11 @@
         }
 
         .secure-note {
-            margin-top: 24px;
+            margin-top: 20px;
             text-align: center;
             color: #a0aaa2;
             font-size: 11px;
         }
-
-        /* RESPONSIVE */
 
         @media(max-width: 850px) {
             .container {
@@ -432,7 +446,7 @@
             }
 
             .form-panel {
-                padding: 45px 35px;
+                padding: 40px 35px;
             }
 
             .mobile-brand {
@@ -451,7 +465,7 @@
             }
 
             .form-panel {
-                padding: 35px 24px;
+                padding: 30px 24px;
             }
 
             .form-heading h2 {
@@ -470,206 +484,323 @@
 
 <body>
 
-    <div class="ambient one"></div>
-    <div class="ambient two"></div>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
 
-    <main class="container">
+<main class="container">
 
-        <!-- WELCOME PANEL -->
+    <section class="welcome-panel">
 
-        <section class="welcome-panel">
+        <div>
+            <div class="brand">Bei<span>Shamba</span></div>
+            <div class="brand-line"></div>
+        </div>
 
-            <div>
-                <div class="brand">
-                    Bei<span>Shamba</span>
-                </div>
-                <div class="brand-line"></div>
+        <div class="welcome-content">
+
+            <div class="tag">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    TANZANIA AGRICULTURAL MARKETPLACE
+                {% else %}
+                    SOKO LA KILIMO TANZANIA
+                {% endif %}
             </div>
 
-            <div class="welcome-content">
-
-                <div class="tag">SOKO LA KILIMO TANZANIA</div>
-
-                <h1>
+            <h1>
+                {% if request.LANGUAGE_CODE == "en" %}
+                    Your produce.<br>
+                    Your market.<br>
+                    <span>Your opportunity.</span>
+                {% else %}
                     Mazao yako.<br>
                     Soko lako.<br>
                     <span>Fursa yako.</span>
-                </h1>
+                {% endif %}
+            </h1>
 
-                <p>
-                    Tunaunganisha wakulima, wanunuzi na wasafirishaji
-                    katika soko moja la kidijitali. Karibu BeiShamba,
-                    ambapo kilimo kinakutana na fursa.
-                </p>
+            <p>
+                {% if request.LANGUAGE_CODE == "en" %}
+                    We connect farmers, buyers and transporters in one digital marketplace. Welcome to BeiShamba, where agriculture meets opportunity.
+                {% else %}
+                    Tunaunganisha wakulima, wanunuzi na wasafirishaji katika soko moja la kidijitali. Karibu BeiShamba, ambapo kilimo kinakutana na fursa.
+                {% endif %}
+            </p>
 
-                <div class="crop-section">
+            <div class="crop-section">
 
-                    <div class="crop-heading">
+                <div class="crop-heading">
+                    {% if request.LANGUAGE_CODE == "en" %}
+                        AVAILABLE PRODUCTS
+                    {% else %}
                         BIDHAA ZINAZOPATIKANA
-                    </div>
-
-                    <div class="crop-gallery">
-
-                        <div class="crop-card">
-                            <img
-                                src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=400&q=85"
-                                alt="Mahindi"
-                                loading="lazy">
-                            <span>Mahindi</span>
-                        </div>
-
-                        <div class="crop-card">
-                            <img
-                                src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=400&q=85"
-                                alt="Parachichi"
-                                loading="lazy">
-                            <span>Parachichi</span>
-                        </div>
-
-                        <div class="crop-card">
-                            <img
-                                src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=85"
-                                alt="Mchele"
-                                loading="lazy">
-                            <span>Mchele</span>
-                        </div>
-
-                        <div class="crop-card">
-                            <img
-                                src="https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=400&q=85"
-                                alt="Vitunguu"
-                                loading="lazy">
-                            <span>Vitunguu</span>
-                        </div>
-
-                    </div>
+                    {% endif %}
                 </div>
 
-            </div>
+                <div class="crop-gallery">
 
-            <div class="welcome-bottom">
-                © 2026 BeiShamba. Tunalikuza soko la kilimo.
-            </div>
+                    <div class="crop-card">
+                        <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=400&q=85"
+                             alt="{% if request.LANGUAGE_CODE == 'en' %}Maize{% else %}Mahindi{% endif %}"
+                             loading="lazy">
+                        <span>
+                            {% if request.LANGUAGE_CODE == "en" %}Maize{% else %}Mahindi{% endif %}
+                        </span>
+                    </div>
 
-        </section>
+                    <div class="crop-card">
+                        <img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=400&q=85"
+                             alt="{% if request.LANGUAGE_CODE == 'en' %}Avocados{% else %}Parachichi{% endif %}"
+                             loading="lazy">
+                        <span>
+                            {% if request.LANGUAGE_CODE == "en" %}Avocados{% else %}Parachichi{% endif %}
+                        </span>
+                    </div>
 
-        <!-- LOGIN PANEL -->
+                    <div class="crop-card">
+                        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=85"
+                             alt="{% if request.LANGUAGE_CODE == 'en' %}Rice{% else %}Mchele{% endif %}"
+                             loading="lazy">
+                        <span>
+                            {% if request.LANGUAGE_CODE == "en" %}Rice{% else %}Mchele{% endif %}
+                        </span>
+                    </div>
 
-        <section class="form-panel">
+                    <div class="crop-card">
+                        <img src="https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=400&q=85"
+                             alt="{% if request.LANGUAGE_CODE == 'en' %}Onions{% else %}Vitunguu{% endif %}"
+                             loading="lazy">
+                        <span>
+                            {% if request.LANGUAGE_CODE == "en" %}Onions{% else %}Vitunguu{% endif %}
+                        </span>
+                    </div>
 
-            <div class="mobile-brand">
-                Bei<span>Shamba</span>
-            </div>
-
-            <div class="form-heading">
-
-                <div class="small-title">Karibu tena</div>
-
-                <h2>Ingia kwenye akaunti</h2>
-
-                <p>
-                    Weka taarifa zako ili kuendelea na BeiShamba.
-                </p>
-
-            </div>
-
-            {% if error_message %}
-                <div class="error">
-                    {{ error_message }}
                 </div>
+            </div>
+        </div>
+
+        <div class="welcome-bottom">
+            © 2026 BeiShamba.
+
+            {% if request.LANGUAGE_CODE == "en" %}
+                Growing the agricultural marketplace.
+            {% else %}
+                Tunalikuza soko la kilimo.
             {% endif %}
+        </div>
 
-            <form method="POST">
+    </section>
+
+    <section class="form-panel">
+
+        <div class="mobile-brand">Bei<span>Shamba</span></div>
+
+        <div class="top-controls">
+
+            <form method="post" action="{% url 'set_language' %}">
                 {% csrf_token %}
 
-                <div class="form-group">
+                <input type="hidden" name="next" value="{{ request.path }}">
 
-                    <label for="phone">
-                        Namba ya Simu
-                    </label>
+                <select
+                    class="language-select"
+                    name="language"
+                    aria-label="{% if request.LANGUAGE_CODE == 'en' %}Select language{% else %}Chagua lugha{% endif %}"
+                    onchange="this.form.submit()">
 
-                    <div class="input-wrap">
+                    <option value="sw" {% if request.LANGUAGE_CODE == 'sw' %}selected{% endif %}>
+                        🇹🇿 Kiswahili
+                    </option>
 
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            placeholder="Mfano: 07XXXXXXXX"
-                            autocomplete="tel"
-                            required
-                        >
+                    <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>
+                        🇬🇧 English
+                    </option>
 
-                    </div>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="password">
-                        Password
-                    </label>
-
-                    <div class="input-wrap">
-
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Ingiza password yako"
-                            autocomplete="current-password"
-                            required
-                        >
-
-                        <button
-                            type="button"
-                            class="password-toggle"
-                            id="togglePassword">
-                            ONESHA
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <button type="submit" class="submit-btn">
-                    INGIA KWENYE AKAUNTI →
-                </button>
-
+                </select>
             </form>
 
-            <div class="footer">
-                Huna akaunti bado?
-                <a href="{% url 'register' %}">
-                    Jisajili hapa
+        </div>
+
+        <div class="form-heading">
+
+            <div class="small-title">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    Welcome Back
+                {% else %}
+                    Karibu tena
+                {% endif %}
+            </div>
+
+            <h2>
+                {% if request.LANGUAGE_CODE == "en" %}
+                    Login to Your Account
+                {% else %}
+                    Ingia kwenye akaunti
+                {% endif %}
+            </h2>
+
+            <p>
+                {% if request.LANGUAGE_CODE == "en" %}
+                    Enter your details to continue with BeiShamba.
+                {% else %}
+                    Weka taarifa zako ili kuendelea na BeiShamba.
+                {% endif %}
+            </p>
+
+        </div>
+
+        {% if error_message %}
+            <div class="error" role="alert">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label for="phone">
+                    {% if request.LANGUAGE_CODE == "en" %}
+                        Email or Phone Number
+                    {% else %}
+                        Email au namba ya simu
+                    {% endif %}
+                </label>
+
+                <div class="input-wrap">
+                    <input
+                        type="text"
+                        id="phone"
+                        name="phone"
+                        value="{{ request.POST.phone|default:'' }}"
+                        placeholder="{% if request.LANGUAGE_CODE == 'en' %}Email or 07XXXXXXXX{% else %}Email au 07XXXXXXXX{% endif %}"
+                        autocomplete="username"
+                        required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">
+                    {% if request.LANGUAGE_CODE == "en" %}
+                        Password
+                    {% else %}
+                        Password
+                    {% endif %}
+                </label>
+
+                <div class="input-wrap">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="{% if request.LANGUAGE_CODE == 'en' %}Enter your password{% else %}Ingiza password yako{% endif %}"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="togglePassword"
+                        data-show="{% if request.LANGUAGE_CODE == 'en' %}SHOW{% else %}ONESHA{% endif %}"
+                        data-hide="{% if request.LANGUAGE_CODE == 'en' %}HIDE{% else %}FICHA{% endif %}">
+                        {% if request.LANGUAGE_CODE == "en" %}
+                            SHOW
+                        {% else %}
+                            ONESHA
+                        {% endif %}
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="forgot-row">
+                <a href="{% url 'account_reset_password' %}">
+                    {% if request.LANGUAGE_CODE == "en" %}
+                        Forgot Password?
+                    {% else %}
+                        Umesahau password?
+                    {% endif %}
                 </a>
             </div>
 
-            <a href="{% url 'home' %}" class="back">
+            <button type="submit" class="submit-btn">
+
+                {% if request.LANGUAGE_CODE == "en" %}
+                    LOGIN TO YOUR ACCOUNT →
+                {% else %}
+                    INGIA KWENYE AKAUNTI →
+                {% endif %}
+
+            </button>
+
+        </form>
+
+        <div class="footer">
+
+            {% if request.LANGUAGE_CODE == "en" %}
+                Don't have an account yet?
+                <a href="{% url 'register' %}">Register here</a>
+            {% else %}
+                Huna akaunti bado?
+                <a href="{% url 'register' %}">Jisajili hapa</a>
+            {% endif %}
+
+        </div>
+
+        <a href="{% url 'home' %}" class="back">
+
+            {% if request.LANGUAGE_CODE == "en" %}
+                ← Back to Homepage
+            {% else %}
                 ← Rudi kwenye ukurasa wa mwanzo
-            </a>
+            {% endif %}
 
-            <div class="secure-note">
+        </a>
+
+        <div class="secure-note">
+
+            🔒
+
+            {% if request.LANGUAGE_CODE == "en" %}
+                Your information is protected by BeiShamba.
+            {% else %}
                 Taarifa zako zinalindwa na BeiShamba.
-            </div>
+            {% endif %}
 
-        </section>
+        </div>
 
-    </main>
+    </section>
 
-    <script>
-        const passwordInput = document.getElementById("password");
-        const toggleButton = document.getElementById("togglePassword");
+</main>
 
-        toggleButton.addEventListener("click", function () {
+<script>
+    const passwordInput = document.getElementById("password");
+    const toggleButton = document.getElementById("togglePassword");
 
-            const isHidden = passwordInput.type === "password";
+    toggleButton.addEventListener("click", function () {
 
-            passwordInput.type = isHidden ? "text" : "password";
+        const isHidden = passwordInput.type === "password";
 
-            toggleButton.textContent = isHidden ? "FICHA" : "ONESHA";
+        passwordInput.type = isHidden ? "text" : "password";
 
-        });
-    </script>
+        toggleButton.textContent = isHidden
+            ? toggleButton.dataset.hide
+            : toggleButton.dataset.show;
+
+    });
+</script>
 
 </body>
 </html>

@@ -1,12 +1,18 @@
 
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="{{ request.LANGUAGE_CODE|default:'sw' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#075c32">
 
-    <title>{% if role == "buyer" %}Usajili wa Mnunuzi{% else %}Usajili wa Mkulima{% endif %} | BeiShamba</title>
+    <title>
+        {% if request.LANGUAGE_CODE == "en" %}
+            {% if role == "buyer" %}Buyer Registration{% else %}Farmer Registration{% endif %}
+        {% else %}
+            {% if role == "buyer" %}Usajili wa Mnunuzi{% else %}Usajili wa Mkulima{% endif %}
+        {% endif %} | BeiShamba
+    </title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -107,6 +113,13 @@
             box-shadow: 0 0 0 3px rgba(21,148,71,.1);
         }
 
+        .field-hint {
+            display: block;
+            color: #78847b;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
         .submit-btn {
             width: 100%;
             padding: 15px;
@@ -163,20 +176,44 @@
 
 <body>
 
+{% include "marketplace/language_selector.html" %}
+
 <div class="container">
 
     <div class="logo">Bei<span>Shamba</span></div>
 
-    <p class="subtitle">SOKO LA KILIMO LA KISASA</p>
+    <p class="subtitle">
+        {% if request.LANGUAGE_CODE == "en" %}
+            MODERN AGRICULTURAL MARKETPLACE
+        {% else %}
+            SOKO LA KILIMO LA KISASA
+        {% endif %}
+    </p>
 
     <div class="role-banner">
+
         {% if role == "buyer" %}
-            <h2>Usajili wa Mnunuzi</h2>
-            <p>Fungua akaunti na anza kutafuta mazao bora kutoka kwa wakulima.</p>
+
+            {% if request.LANGUAGE_CODE == "en" %}
+                <h2>Buyer Registration</h2>
+                <p>Create an account and start finding quality produce directly from farmers.</p>
+            {% else %}
+                <h2>Usajili wa Mnunuzi</h2>
+                <p>Fungua akaunti na anza kutafuta mazao bora kutoka kwa wakulima.</p>
+            {% endif %}
+
         {% else %}
-            <h2>Usajili wa Mkulima</h2>
-            <p>Fungua akaunti na anza kuuza mazao yako kupitia BeiShamba.</p>
+
+            {% if request.LANGUAGE_CODE == "en" %}
+                <h2>Farmer Registration</h2>
+                <p>Create an account and start selling your produce through BeiShamba.</p>
+            {% else %}
+                <h2>Usajili wa Mkulima</h2>
+                <p>Fungua akaunti na anza kuuza mazao yako kupitia BeiShamba.</p>
+            {% endif %}
+
         {% endif %}
+
     </div>
 
     {% if error_message %}
@@ -189,66 +226,212 @@
         <input type="hidden" name="role" value="{{ role }}">
 
         <div class="form-group">
-            <label for="full_name">Jina Kamili</label>
-            <input type="text" id="full_name" name="full_name"
-                   placeholder="Mfano: Juma John"
-                   autocomplete="name" required>
+
+            <label for="full_name">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    Full Name
+                {% else %}
+                    Jina Kamili
+                {% endif %}
+            </label>
+
+            <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                placeholder="{% if request.LANGUAGE_CODE == 'en' %}Example: Juma John{% else %}Mfano: Juma John{% endif %}"
+                autocomplete="name"
+                required
+            >
+
         </div>
 
         <div class="form-group">
-            <label for="phone">Namba ya Simu</label>
-            <input type="tel" id="phone" name="phone"
-                   placeholder="Mfano: 07XXXXXXXX"
-                   autocomplete="tel" required>
+
+            <label for="email">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    Email Address
+                {% else %}
+                    Barua Pepe (Email)
+                {% endif %}
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="{% if request.LANGUAGE_CODE == 'en' %}Example: juma@gmail.com{% else %}Mfano: juma@gmail.com{% endif %}"
+                autocomplete="email"
+                maxlength="254"
+                required
+            >
+
+            <small class="field-hint">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    You will use this email to log in to BeiShamba.
+                {% else %}
+                    Utaitumia email hii kuingia kwenye BeiShamba.
+                {% endif %}
+            </small>
+
         </div>
 
         <div class="form-group">
-            <label for="region">Mkoa</label>
-            <input type="text" id="region" name="region"
-                   placeholder="Mfano: Tabora" required>
+
+            <label for="phone">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    Phone Number
+                {% else %}
+                    Namba ya Simu
+                {% endif %}
+            </label>
+
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="{% if request.LANGUAGE_CODE == 'en' %}Example: 07XXXXXXXX{% else %}Mfano: 07XXXXXXXX{% endif %}"
+                autocomplete="tel"
+                required
+            >
+
         </div>
 
         <div class="form-group">
-            <label for="district">Wilaya</label>
-            <input type="text" id="district" name="district"
-                   placeholder="Mfano: Kaliua" required>
+
+            <label for="region">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    Region
+                {% else %}
+                    Mkoa
+                {% endif %}
+            </label>
+
+            <input
+                type="text"
+                id="region"
+                name="region"
+                placeholder="{% if request.LANGUAGE_CODE == 'en' %}Example: Tabora{% else %}Mfano: Tabora{% endif %}"
+                required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="district">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    District
+                {% else %}
+                    Wilaya
+                {% endif %}
+            </label>
+
+            <input
+                type="text"
+                id="district"
+                name="district"
+                placeholder="{% if request.LANGUAGE_CODE == 'en' %}Example: Kaliua{% else %}Mfano: Kaliua{% endif %}"
+                required
+            >
+
         </div>
 
         {% if role == "farmer" %}
+
         <div class="form-group">
-            <label for="village">Kijiji / Eneo (Si lazima)</label>
-            <input type="text" id="village" name="village"
-                   placeholder="Jina la kijiji au eneo">
+
+            <label for="village">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    Village / Location (Optional)
+                {% else %}
+                    Kijiji / Eneo (Si lazima)
+                {% endif %}
+            </label>
+
+            <input
+                type="text"
+                id="village"
+                name="village"
+                placeholder="{% if request.LANGUAGE_CODE == 'en' %}Enter your village or location{% else %}Jina la kijiji au eneo{% endif %}"
+            >
+
         </div>
+
         {% endif %}
 
         <div class="form-group">
-            <label for="password1">Password</label>
-            <input type="password" id="password1" name="password1"
-                   placeholder="Tengeneza password"
-                   minlength="8" autocomplete="new-password" required>
+
+            <label for="password1">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    Password
+                {% else %}
+                    Password
+                {% endif %}
+            </label>
+
+            <input
+                type="password"
+                id="password1"
+                name="password1"
+                placeholder="{% if request.LANGUAGE_CODE == 'en' %}Create a password{% else %}Tengeneza password{% endif %}"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
         </div>
 
         <div class="form-group">
-            <label for="password2">Rudia Password</label>
-            <input type="password" id="password2" name="password2"
-                   placeholder="Rudia password yako"
-                   minlength="8" autocomplete="new-password" required>
+
+            <label for="password2">
+                {% if request.LANGUAGE_CODE == "en" %}
+                    Confirm Password
+                {% else %}
+                    Rudia Password
+                {% endif %}
+            </label>
+
+            <input
+                type="password"
+                id="password2"
+                name="password2"
+                placeholder="{% if request.LANGUAGE_CODE == 'en' %}Enter your password again{% else %}Rudia password yako{% endif %}"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
         </div>
 
         <button type="submit" class="submit-btn">
-            Fungua Akaunti →
+            {% if request.LANGUAGE_CODE == "en" %}
+                Create Account →
+            {% else %}
+                Fungua Akaunti →
+            {% endif %}
         </button>
 
     </form>
 
     <div class="footer">
-        Tayari una akaunti?
-        <a href="{% url 'login' %}">Ingia hapa</a>
+
+        {% if request.LANGUAGE_CODE == "en" %}
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        {% else %}
+            Tayari una akaunti?
+            <a href="{% url 'login' %}">Ingia hapa</a>
+        {% endif %}
+
     </div>
 
     <a href="{% url 'home' %}" class="back">
-        ← Rudi kwenye ukurasa wa mwanzo
+        {% if request.LANGUAGE_CODE == "en" %}
+            ← Back to Homepage
+        {% else %}
+            ← Rudi kwenye ukurasa wa mwanzo
+        {% endif %}
     </a>
 
 </div>

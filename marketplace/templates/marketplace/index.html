@@ -1,12 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="{{ request.LANGUAGE_CODE|default:'sw' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#14532d">
-
-    <title>BeiShamba | Soko la Mazao Tanzania</title>
+    <title>BeiShamba | Agricultural Marketplace Tanzania</title>
 
     <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,795 +14,648 @@
 
     <style>
         :root {
-            --primary: #14532d;
-            --primary-light: #218044;
-            --accent: #F5B82E;
-            --bg: #F5F7F4;
-            --card: #FFFFFF;
-            --text: #1F2937;
-            --muted: #6B7280;
-            --border: #E5E7EB;
-            --wa: #16A34A;
-            --radius: 16px;
+            --primary:#14532d;
+            --primary-light:#218044;
+            --accent:#F5B82E;
+            --bg:#F5F7F4;
+            --card:#fff;
+            --text:#1F2937;
+            --muted:#6B7280;
+            --border:#E5E7EB;
+            --wa:#16A34A;
+            --radius:16px;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        html { scroll-behavior:smooth; }
 
         body {
-            font-family: "DM Sans", Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
+            font-family:"DM Sans",Arial,sans-serif;
+            background:var(--bg);
+            color:var(--text);
+            line-height:1.6;
         }
 
-        img { display: block; max-width: 100%; }
+        img { display:block; max-width:100%; }
 
         .container {
-            width: min(1160px, calc(100% - 36px));
-            margin: auto;
+            width:min(1160px,calc(100% - 36px));
+            margin:auto;
         }
 
         header {
-            background: rgba(255,255,255,.97);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(12px);
+            background:rgba(255,255,255,.97);
+            border-bottom:1px solid var(--border);
+            position:sticky;
+            top:0;
+            z-index:100;
+            backdrop-filter:blur(12px);
         }
 
         .nav {
-            min-height: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
+            min-height:76px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:20px;
         }
 
         .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--primary);
-            font-size: 1.55rem;
-            font-weight: 800;
-            letter-spacing: -.7px;
+            display:flex;
+            align-items:center;
+            gap:10px;
+            text-decoration:none;
+            color:var(--primary);
+            font-size:1.55rem;
+            font-weight:800;
+            letter-spacing:-.7px;
         }
 
         .logo-mark {
-            width: 39px;
-            height: 39px;
-            border-radius: 12px;
-            background: var(--primary);
-            display: grid;
-            place-items: center;
-            color: white;
-            font-size: 1.25rem;
+            width:39px;
+            height:39px;
+            border-radius:12px;
+            background:var(--primary);
+            display:grid;
+            place-items:center;
+            color:white;
+            font-size:1.25rem;
         }
 
         .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 22px;
+            display:flex;
+            align-items:center;
+            gap:22px;
         }
 
-        .nav-links a,
-        .nav-logout button {
-            color: #374151;
-            text-decoration: none;
-            font-size: .91rem;
-            font-weight: 700;
-            transition: color .2s;
+        .nav-links a,.nav-logout button {
+            color:#374151;
+            text-decoration:none;
+            font-size:.91rem;
+            font-weight:700;
+            transition:color .2s;
         }
 
-        .nav-links a:hover,
-        .nav-logout button:hover { color: var(--primary-light); }
+        .nav-links a:hover,.nav-logout button:hover {
+            color:var(--primary-light);
+        }
 
-        .nav-logout { display: inline-flex; }
+        .nav-logout { display:inline-flex; }
 
         .nav-logout button {
-            border: 0;
-            background: transparent;
-            cursor: pointer;
-            font-family: inherit;
+            border:0;
+            background:transparent;
+            cursor:pointer;
+            font-family:inherit;
         }
 
         .btn {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 20px;
-            border-radius: 10px;
-            border: 0;
-            text-decoration: none;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: .94rem;
-            font-weight: 800;
-            transition: .2s ease;
+            display:inline-flex;
+            justify-content:center;
+            align-items:center;
+            gap:8px;
+            padding:12px 20px;
+            border-radius:10px;
+            border:0;
+            text-decoration:none;
+            cursor:pointer;
+            font-family:inherit;
+            font-size:.94rem;
+            font-weight:800;
+            transition:.2s ease;
         }
 
-        .btn:hover { transform: translateY(-2px); }
-        .btn-green { background: var(--primary); color: white; }
-        .btn-green:hover { background: #0f4223; }
-        .btn-primary { background: var(--accent); color: #17200f; }
+        .btn:hover { transform:translateY(-2px); }
+        .btn-green { background:var(--primary); color:white; }
+        .btn-green:hover { background:#0f4223; }
+        .btn-primary { background:var(--accent); color:#17200f; }
 
         .btn-outline {
-            color: white;
-            border: 1px solid rgba(255,255,255,.8);
-            background: rgba(255,255,255,.08);
+            color:white;
+            border:1px solid rgba(255,255,255,.8);
+            background:rgba(255,255,255,.08);
         }
 
-        .btn-wa { background: var(--wa); color: white; width: 100%; }
+        .btn-wa { background:var(--wa); color:white; width:100%; }
 
-        section { padding: 68px 0; }
+        section { padding:68px 0; }
 
         .section-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: end;
-            gap: 15px;
-            margin-bottom: 25px;
+            display:flex;
+            justify-content:space-between;
+            align-items:end;
+            gap:15px;
+            margin-bottom:25px;
         }
 
         .section-title {
-            color: var(--primary);
-            font-size: clamp(1.5rem, 3vw, 2rem);
-            font-weight: 800;
-            letter-spacing: -.7px;
+            color:var(--primary);
+            font-size:clamp(1.5rem,3vw,2rem);
+            font-weight:800;
+            letter-spacing:-.7px;
         }
 
         .section-sub {
-            color: var(--muted);
-            margin-top: 6px;
-            font-size: .95rem;
+            color:var(--muted);
+            margin-top:6px;
+            font-size:.95rem;
         }
 
         .section-label {
-            color: #B7791F;
-            text-transform: uppercase;
-            font-size: .75rem;
-            font-weight: 800;
-            letter-spacing: 1.4px;
-            margin-bottom: 7px;
+            color:#B7791F;
+            text-transform:uppercase;
+            font-size:.75rem;
+            font-weight:800;
+            letter-spacing:1.4px;
+            margin-bottom:7px;
         }
-
-        /* HERO */
 
         .hero {
-            position: relative;
-            min-height: 510px;
-            display: flex;
-            align-items: center;
-            color: white;
-            overflow: hidden;
+            position:relative;
+            min-height:510px;
+            display:flex;
+            align-items:center;
+            color:white;
+            overflow:hidden;
             background:
-                linear-gradient(90deg, rgba(8,43,23,.91) 0%, rgba(11,57,29,.78) 48%, rgba(8,43,23,.30) 100%),
+                linear-gradient(90deg,rgba(8,43,23,.91),rgba(11,57,29,.78) 48%,rgba(8,43,23,.30)),
                 url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90")
-                center 52% / cover no-repeat;
+                center 52%/cover no-repeat;
         }
 
-        .hero-content {
-            max-width: 760px;
-            padding: 76px 0 84px;
-        }
+        .hero-content { max-width:760px; padding:76px 0 84px; }
 
         .hero-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255,255,255,.14);
-            border: 1px solid rgba(255,255,255,.25);
-            padding: 8px 14px;
-            border-radius: 999px;
-            font-size: .82rem;
-            font-weight: 700;
-            margin-bottom: 22px;
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            background:rgba(255,255,255,.14);
+            border:1px solid rgba(255,255,255,.25);
+            padding:8px 14px;
+            border-radius:999px;
+            font-size:.82rem;
+            font-weight:700;
+            margin-bottom:22px;
         }
 
         .hero h1 {
-            font-size: clamp(2.3rem, 5vw, 4.1rem);
-            line-height: 1.12;
-            letter-spacing: -1.8px;
-            font-weight: 800;
-            max-width: 750px;
-            margin-bottom: 20px;
+            font-size:clamp(2.3rem,5vw,4.1rem);
+            line-height:1.12;
+            letter-spacing:-1.8px;
+            font-weight:800;
+            max-width:750px;
+            margin-bottom:20px;
         }
 
-        .hero h1 span { color: #F8C64B; }
+        .hero h1 span { color:#F8C64B; }
 
         .hero p {
-            max-width: 620px;
-            color: rgba(255,255,255,.91);
-            font-size: 1.08rem;
-            margin-bottom: 30px;
+            max-width:620px;
+            color:rgba(255,255,255,.91);
+            font-size:1.08rem;
+            margin-bottom:30px;
         }
 
-        .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+        .hero-actions { display:flex; gap:13px; flex-wrap:wrap; }
 
         .hero-trust {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-            margin-top: 34px;
-            color: rgba(255,255,255,.92);
-            font-size: .87rem;
-            font-weight: 600;
+            display:flex;
+            flex-wrap:wrap;
+            gap:22px;
+            margin-top:34px;
+            color:rgba(255,255,255,.92);
+            font-size:.87rem;
+            font-weight:600;
         }
 
         .hero-trust span::before {
-            content: "✓";
-            color: #F8C64B;
-            margin-right: 7px;
-            font-weight: 900;
+            content:"✓";
+            color:#F8C64B;
+            margin-right:7px;
+            font-weight:900;
         }
 
-        /* MARKET PRICES */
-
-        #bei-soko { background: #FFFFFF; }
+        #bei-soko { background:white; }
 
         .price-search {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 12px;
-            margin-bottom: 22px;
+            display:grid;
+            grid-template-columns:1fr auto;
+            gap:12px;
+            margin-bottom:22px;
         }
 
         .price-search input {
-            width: 100%;
-            padding: 14px 16px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            font: inherit;
-            outline: none;
-            background: #F9FAFB;
+            width:100%;
+            padding:14px 16px;
+            border:1px solid var(--border);
+            border-radius:10px;
+            font:inherit;
+            outline:none;
+            background:#F9FAFB;
         }
 
         .price-search input:focus {
-            border-color: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(33,128,68,.10);
+            border-color:var(--primary-light);
+            box-shadow:0 0 0 3px rgba(33,128,68,.10);
         }
 
         .price-info {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            color: #166534;
-            background: #EDF7EF;
-            border: 1px solid #D5EBDD;
-            border-radius: 10px;
-            padding: 12px 15px;
-            font-size: .85rem;
-            margin-bottom: 22px;
+            display:flex;
+            align-items:center;
+            gap:9px;
+            color:#166534;
+            background:#EDF7EF;
+            border:1px solid #D5EBDD;
+            border-radius:10px;
+            padding:12px 15px;
+            font-size:.85rem;
+            margin-bottom:22px;
         }
 
         .price-table-wrap {
-            overflow-x: auto;
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            box-shadow: 0 5px 18px rgba(0,0,0,.035);
+            overflow-x:auto;
+            background:white;
+            border:1px solid var(--border);
+            border-radius:14px;
+            box-shadow:0 5px 18px rgba(0,0,0,.035);
         }
 
         .price-table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 760px;
+            width:100%;
+            border-collapse:collapse;
+            min-width:760px;
         }
 
         .price-table th {
-            background: #14532d;
-            color: white;
-            text-align: left;
-            padding: 16px 15px;
-            font-size: .83rem;
-            white-space: nowrap;
+            background:#14532d;
+            color:white;
+            text-align:left;
+            padding:16px 15px;
+            font-size:.83rem;
+            white-space:nowrap;
         }
 
         .price-table td {
-            padding: 16px 15px;
-            border-bottom: 1px solid #EDF0ED;
-            font-size: .88rem;
+            padding:16px 15px;
+            border-bottom:1px solid #EDF0ED;
+            font-size:.88rem;
         }
 
-        .price-table tr:last-child td { border-bottom: 0; }
-        .price-table tbody tr:hover { background: #F7FAF7; }
+        .price-table tr:last-child td { border-bottom:0; }
+        .price-table tbody tr:hover { background:#F7FAF7; }
 
-        .price-crop {
-            color: var(--primary);
-            font-weight: 800;
-        }
-
-        .price-value {
-            font-weight: 800;
-            color: #14532d;
-            white-space: nowrap;
-        }
-
-        .price-date {
-            color: var(--muted);
-            font-size: .82rem;
-            white-space: nowrap;
-        }
-
-        .price-source {
-            display: inline-block;
-            padding: 5px 9px;
-            background: #F1F5F1;
-            color: #46634C;
-            border-radius: 20px;
-            font-size: .73rem;
-            font-weight: 700;
-        }
+        .price-crop { color:var(--primary); font-weight:800; }
+        .price-value { font-weight:800; color:#14532d; white-space:nowrap; }
+        .price-date { color:var(--muted); font-size:.82rem; white-space:nowrap; }
 
         .price-empty {
-            text-align: center;
-            padding: 38px 20px;
-            color: var(--muted);
-            background: white;
-            border: 1px dashed #C9D5CA;
-            border-radius: 14px;
+            text-align:center;
+            padding:38px 20px;
+            color:var(--muted);
+            background:white;
+            border:1px dashed #C9D5CA;
+            border-radius:14px;
         }
 
         .price-empty strong {
-            display: block;
-            color: var(--primary);
-            font-size: 1.1rem;
-            margin-bottom: 6px;
+            display:block;
+            color:var(--primary);
+            font-size:1.1rem;
+            margin-bottom:6px;
         }
 
-        .price-footnote {
-            color: var(--muted);
-            font-size: .8rem;
-            margin-top: 14px;
-        }
+        .price-footnote { color:var(--muted); font-size:.8rem; margin-top:14px; }
 
-        /* TRANSPORT */
-
-        #usafirishaji { background: #F5F7F4; }
+        #usafirishaji { background:#F5F7F4; }
 
         .transport-banner {
-            display: grid;
-            grid-template-columns: 1.1fr .9fr;
-            gap: 35px;
-            align-items: center;
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 35px;
-            overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0,0,0,.045);
+            display:grid;
+            grid-template-columns:1.1fr .9fr;
+            gap:35px;
+            align-items:center;
+            background:white;
+            border:1px solid var(--border);
+            border-radius:20px;
+            padding:35px;
+            overflow:hidden;
+            box-shadow:0 8px 25px rgba(0,0,0,.045);
         }
 
         .transport-content h2 {
-            color: var(--primary);
-            font-size: clamp(1.8rem, 4vw, 2.7rem);
-            line-height: 1.2;
-            margin-bottom: 16px;
+            color:var(--primary);
+            font-size:clamp(1.8rem,4vw,2.7rem);
+            line-height:1.2;
+            margin-bottom:16px;
         }
 
         .transport-content p {
-            color: var(--muted);
-            margin-bottom: 20px;
-            font-size: .97rem;
+            color:var(--muted);
+            margin-bottom:20px;
+            font-size:.97rem;
         }
 
         .transport-features {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 25px;
+            display:flex;
+            flex-wrap:wrap;
+            gap:12px;
+            margin-bottom:25px;
         }
 
         .transport-features span {
-            background: #EDF5EE;
-            color: var(--primary);
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: .83rem;
-            font-weight: 700;
+            background:#EDF5EE;
+            color:var(--primary);
+            padding:8px 12px;
+            border-radius:8px;
+            font-size:.83rem;
+            font-weight:700;
         }
 
-        .transport-image {
-            height: 320px;
-            overflow: hidden;
-            border-radius: 14px;
-        }
+        .transport-image { height:320px; overflow:hidden; border-radius:14px; }
 
         .transport-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform .5s;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            transition:transform .5s;
         }
 
-        .transport-image:hover img { transform: scale(1.05); }
+        .transport-image:hover img { transform:scale(1.05); }
 
-        /* LISTINGS */
+        #mazao { background:#EDF2EC; }
 
-        #mazao { background: #EDF2EC; }
-
-        .pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-            margin-bottom: 25px;
-        }
+        .pills { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:25px; }
 
         .pill {
-            border: 1px solid #D5DDD4;
-            background: white;
-            color: #374151;
-            border-radius: 999px;
-            padding: 9px 18px;
-            cursor: pointer;
-            font: inherit;
-            font-size: .88rem;
-            font-weight: 700;
-            transition: .2s;
+            border:1px solid #D5DDD4;
+            background:white;
+            color:#374151;
+            border-radius:999px;
+            padding:9px 18px;
+            cursor:pointer;
+            font:inherit;
+            font-size:.88rem;
+            font-weight:700;
+            transition:.2s;
         }
 
-        .pill:hover { border-color: var(--primary); }
+        .pill:hover { border-color:var(--primary); }
 
         .pill.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
+            background:var(--primary);
+            color:white;
+            border-color:var(--primary);
         }
 
         .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-            gap: 23px;
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+            gap:23px;
         }
 
         .card {
-            background: white;
-            border: 1px solid #E4E9E3;
-            border-radius: 17px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-            box-shadow: 0 5px 18px rgba(0,0,0,.045);
-            transition: transform .25s, box-shadow .25s;
+            background:white;
+            border:1px solid #E4E9E3;
+            border-radius:17px;
+            overflow:hidden;
+            display:flex;
+            flex-direction:column;
+            min-width:0;
+            box-shadow:0 5px 18px rgba(0,0,0,.045);
+            transition:transform .25s,box-shadow .25s;
         }
 
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 14px 30px rgba(0,0,0,.09);
+            transform:translateY(-5px);
+            box-shadow:0 14px 30px rgba(0,0,0,.09);
         }
 
         .card-banner {
-            height: 205px;
-            position: relative;
-            overflow: hidden;
-            background: #E5E7EB;
+            height:205px;
+            position:relative;
+            overflow:hidden;
+            background:#E5E7EB;
         }
 
         .card-banner img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform .5s;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            transition:transform .5s;
         }
 
-        .card:hover .card-banner img { transform: scale(1.06); }
+        .card:hover .card-banner img { transform:scale(1.06); }
 
         .badge-verified {
-            position: absolute;
-            top: 13px;
-            right: 13px;
-            background: rgba(220,252,231,.96);
-            color: #166534;
-            padding: 6px 11px;
-            border-radius: 999px;
-            font-size: .74rem;
-            font-weight: 800;
-            box-shadow: 0 2px 8px rgba(0,0,0,.1);
+            position:absolute;
+            top:13px;
+            right:13px;
+            background:rgba(220,252,231,.96);
+            color:#166534;
+            padding:6px 11px;
+            border-radius:999px;
+            font-size:.74rem;
+            font-weight:800;
         }
 
         .card-body {
-            padding: 19px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
+            padding:19px;
+            display:flex;
+            flex-direction:column;
+            flex:1;
         }
 
-        .card-title {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: #1F2937;
-            margin-bottom: 7px;
-        }
-
-        .card-meta {
-            color: var(--muted);
-            font-size: .85rem;
-            margin-bottom: 13px;
-        }
-
-        .card-price {
-            color: var(--primary);
-            font-size: 1.3rem;
-            font-weight: 800;
-            margin-bottom: 12px;
-        }
-
-        .card-description {
-            color: var(--muted);
-            font-size: .88rem;
-            margin-bottom: 15px;
-        }
-
-        .card-footer { margin-top: auto; }
-
-        /* SELLER FORM */
+        .card-title { font-size:1.2rem; font-weight:800; color:#1F2937; margin-bottom:7px; }
+        .card-meta { color:var(--muted); font-size:.85rem; margin-bottom:13px; }
+        .card-price { color:var(--primary); font-size:1.3rem; font-weight:800; margin-bottom:12px; }
+        .card-description { color:var(--muted); font-size:.88rem; margin-bottom:15px; }
+        .card-footer { margin-top:auto; }
 
         .form-layout {
-            display: grid;
-            grid-template-columns: .8fr 1.2fr;
-            gap: 35px;
-            align-items: start;
+            display:grid;
+            grid-template-columns:.8fr 1.2fr;
+            gap:35px;
+            align-items:start;
         }
 
         .seller-intro {
-            background: linear-gradient(145deg, #14532d, #247B43);
-            color: white;
-            padding: 30px;
-            border-radius: var(--radius);
-            position: relative;
-            overflow: hidden;
+            background:linear-gradient(145deg,#14532d,#247B43);
+            color:white;
+            padding:30px;
+            border-radius:var(--radius);
+            overflow:hidden;
         }
 
-        .seller-intro h3 {
-            font-size: 1.55rem;
-            line-height: 1.25;
-            margin-bottom: 13px;
-        }
-
-        .seller-intro p {
-            color: rgba(255,255,255,.85);
-            font-size: .93rem;
-        }
+        .seller-intro h3 { font-size:1.55rem; line-height:1.25; margin-bottom:13px; }
+        .seller-intro p { color:rgba(255,255,255,.85); font-size:.93rem; }
 
         .seller-intro img {
-            width: 100%;
-            height: 185px;
-            object-fit: cover;
-            border-radius: 12px;
-            margin-top: 22px;
+            width:100%;
+            height:185px;
+            object-fit:cover;
+            border-radius:12px;
+            margin-top:22px;
         }
 
-        .form-box, .auth-box {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 26px;
-            box-shadow: 0 5px 20px rgba(0,0,0,.04);
+        .form-box,.auth-box {
+            background:white;
+            border:1px solid var(--border);
+            border-radius:var(--radius);
+            padding:26px;
+            box-shadow:0 5px 20px rgba(0,0,0,.04);
         }
 
         .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0,1fr));
-            gap: 14px;
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:14px;
         }
 
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-            margin-bottom: 15px;
+        .field { display:flex; flex-direction:column; gap:7px; margin-bottom:15px; }
+        .field label { font-size:.87rem; font-weight:700; }
+
+        .field input,.field select,.field textarea {
+            width:100%;
+            padding:12px 13px;
+            border:1px solid var(--border);
+            border-radius:9px;
+            font:inherit;
+            font-size:.92rem;
+            outline:none;
         }
 
-        .field label { font-size: .87rem; font-weight: 700; }
-
-        .field input, .field select, .field textarea {
-            width: 100%;
-            padding: 12px 13px;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            font: inherit;
-            font-size: .92rem;
-            outline: none;
+        .field input:focus,.field select:focus,.field textarea:focus {
+            border-color:var(--primary-light);
+            box-shadow:0 0 0 3px rgba(33,128,68,.10);
         }
 
-        .field input:focus, .field select:focus, .field textarea:focus {
-            border-color: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(33,128,68,.10);
-        }
-
-        .field input[readonly] {
-            background: #F3F4F6;
-            color: #6B7280;
-        }
-
-        .field input[type="file"] {
-            background: #F9FAFB;
-            cursor: pointer;
-        }
+        .field input[readonly] { background:#F3F4F6; color:#6B7280; }
+        .field input[type="file"] { background:#F9FAFB; cursor:pointer; }
 
         .image-preview {
-            display: none;
-            width: 100%;
-            max-height: 250px;
-            object-fit: cover;
-            border-radius: 12px;
-            margin-top: 10px;
-            border: 1px solid var(--border);
+            display:none;
+            width:100%;
+            max-height:250px;
+            object-fit:cover;
+            border-radius:12px;
+            margin-top:10px;
+            border:1px solid var(--border);
         }
 
-        .form-success, .form-error {
-            margin-top: 16px;
-            padding: 14px;
-            border-radius: 9px;
-            font-weight: 700;
+        .form-success,.form-error {
+            margin-top:16px;
+            padding:14px;
+            border-radius:9px;
+            font-weight:700;
         }
 
-        .form-success { background: #DCFCE7; color: #166534; }
-        .form-error { background: #FEE2E2; color: #991B1B; }
-
-        .auth-box p { color: var(--muted); margin: 12px 0 20px; }
-        .auth-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
-        /* SAFETY */
+        .form-success { background:#DCFCE7; color:#166534; }
+        .form-error { background:#FEE2E2; color:#991B1B; }
+        .auth-box p { color:var(--muted); margin:12px 0 20px; }
+        .auth-actions { display:flex; gap:12px; flex-wrap:wrap; }
 
         .safety {
-            background: #FFF7E2;
-            border: 1px solid #F3D995;
-            border-left: 5px solid var(--accent);
-            padding: 19px 21px;
-            border-radius: 12px;
-            color: #704B0B;
-            font-size: .92rem;
+            background:#FFF7E2;
+            border:1px solid #F3D995;
+            border-left:5px solid var(--accent);
+            padding:19px 21px;
+            border-radius:12px;
+            color:#704B0B;
+            font-size:.92rem;
         }
 
-        /* FOOTER */
-
         footer {
-            background: #102D1C;
-            color: #DCE9DF;
-            padding: 36px 0;
-            margin-top: 10px;
-            font-size: .9rem;
+            background:#102D1C;
+            color:#DCE9DF;
+            padding:36px 0;
+            margin-top:10px;
+            font-size:.9rem;
         }
 
         .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:15px;
         }
 
-        .footer-brand {
-            color: white;
-            font-size: 1.2rem;
-            font-weight: 800;
-        }
-
-        footer a { color: #F8C64B; text-decoration: none; }
-
-        /* WHATSAPP */
+        .footer-brand { color:white; font-size:1.2rem; font-weight:800; }
+        footer a { color:#F8C64B; text-decoration:none; }
 
         .wa-dock {
-            position: fixed;
-            right: 18px;
-            bottom: 18px;
-            z-index: 90;
-            width: 235px;
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 13px;
-            box-shadow: 0 10px 35px rgba(0,0,0,.15);
+            position:fixed;
+            right:18px;
+            bottom:18px;
+            z-index:90;
+            width:235px;
+            background:white;
+            border:1px solid var(--border);
+            border-radius:14px;
+            padding:13px;
+            box-shadow:0 10px 35px rgba(0,0,0,.15);
         }
 
-        .wa-dock-title {
-            color: var(--primary);
-            font-size: .82rem;
-            font-weight: 800;
-            margin-bottom: 9px;
-        }
-
-        .wa-options {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-            margin-bottom: 8px;
-        }
+        .wa-dock-title { color:var(--primary); font-size:.82rem; font-weight:800; margin-bottom:9px; }
+        .wa-options { display:flex; flex-direction:column; gap:7px; margin-bottom:8px; }
 
         .wa-pick {
-            text-align: left;
-            padding: 8px 10px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            background: #F9FAFB;
-            font: inherit;
-            font-size: .79rem;
-            font-weight: 700;
-            cursor: pointer;
+            text-align:left;
+            padding:8px 10px;
+            border:1px solid var(--border);
+            border-radius:8px;
+            background:#F9FAFB;
+            font:inherit;
+            font-size:.79rem;
+            font-weight:700;
+            cursor:pointer;
         }
 
-        .wa-pick.active {
-            background: #DCFCE7;
-            border-color: var(--wa);
-            color: #166534;
+        .wa-pick.active { background:#DCFCE7; border-color:var(--wa); color:#166534; }
+        .wa-active-label { color:var(--muted); font-size:.74rem; }
+
+        @media(max-width:850px) {
+            .nav { flex-wrap:wrap; padding:12px 0; }
+            .nav-links { order:3; width:100%; justify-content:center; flex-wrap:wrap; gap:14px; }
+            .form-layout { grid-template-columns:1fr; }
+            .transport-banner { grid-template-columns:1fr; padding:25px; }
+            .transport-image { height:260px; }
         }
 
-        .wa-active-label {
-            color: var(--muted);
-            font-size: .74rem;
-        }
-
-        @media(max-width: 850px) {
-            .nav { flex-wrap: wrap; padding: 12px 0; }
-
-            .nav-links {
-                order: 3;
-                width: 100%;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 14px;
-            }
-
-            .form-layout { grid-template-columns: 1fr; }
-
-            .transport-banner {
-                grid-template-columns: 1fr;
-                padding: 25px;
-            }
-
-            .transport-image { height: 260px; }
-        }
-
-        @media(max-width: 600px) {
-            .container { width: min(100% - 26px, 1160px); }
-            .nav { justify-content: space-between; }
-            .logo { font-size: 1.35rem; }
-            .nav > .btn { padding: 9px 12px; font-size: .8rem; }
-            .nav-links { gap: 12px; }
-            .nav-links a, .nav-logout button { font-size: .79rem; }
-
-            .hero { min-height: 520px; background-position: 58% center; }
-            .hero-content { padding: 65px 0; }
-            .hero h1 { font-size: 2.45rem; letter-spacing: -1.2px; }
-            .hero p { font-size: .96rem; }
-            .hero-actions .btn { width: 100%; }
-            .hero-trust { gap: 10px 18px; font-size: .78rem; }
-
-            section { padding: 48px 0; }
-            .section-heading { align-items: start; flex-direction: column; }
-            .grid { grid-template-columns: 1fr; }
-            .card-banner { height: 220px; }
-            .form-grid { grid-template-columns: 1fr; }
-            .form-box { padding: 18px; }
-
-            .transport-banner { padding: 20px; }
-            .transport-image { height: 220px; }
-            .transport-content h2 { font-size: 1.9rem; }
-
-            .price-search { grid-template-columns: 1fr; }
-            .wa-dock {
-                width: auto;
-                left: 12px;
-                right: 12px;
-                bottom: 12px;
-            }
-
-            footer { padding-bottom: 180px; }
+        @media(max-width:600px) {
+            .container { width:min(100% - 26px,1160px); }
+            .nav { justify-content:space-between; }
+            .logo { font-size:1.35rem; }
+            .nav>.btn { padding:9px 12px; font-size:.8rem; }
+            .nav-links { gap:12px; }
+            .nav-links a,.nav-logout button { font-size:.79rem; }
+            .hero { min-height:520px; background-position:58% center; }
+            .hero-content { padding:65px 0; }
+            .hero h1 { font-size:2.45rem; letter-spacing:-1.2px; }
+            .hero p { font-size:.96rem; }
+            .hero-actions .btn { width:100%; }
+            .hero-trust { gap:10px 18px; font-size:.78rem; }
+            section { padding:48px 0; }
+            .section-heading { align-items:start; flex-direction:column; }
+            .grid { grid-template-columns:1fr; }
+            .card-banner { height:220px; }
+            .form-grid { grid-template-columns:1fr; }
+            .form-box { padding:18px; }
+            .transport-banner { padding:20px; }
+            .transport-image { height:220px; }
+            .transport-content h2 { font-size:1.9rem; }
+            .price-search { grid-template-columns:1fr; }
+            .wa-dock { width:auto; left:12px; right:12px; bottom:12px; }
+            footer { padding-bottom:180px; }
         }
     </style>
 </head>
 
 <body>
 
+{% include "marketplace/language_selector.html" %}
+
 <header>
     <div class="container nav">
-
         <a href="{% url 'home' %}" class="logo">
             <span class="logo-mark">B</span>
             BeiShamba
@@ -818,7 +670,6 @@
 
             {% if user.is_authenticated %}
                 <a href="{% url 'dashboard' %}">Akaunti Yangu</a>
-
                 <form method="POST" action="{% url 'logout' %}" class="nav-logout">
                     {% csrf_token %}
                     <button type="submit">Toka</button>
@@ -832,11 +683,8 @@
         <a class="btn btn-green" id="headerWaBtn" target="_blank" rel="noopener">
             Wasiliana Nasi
         </a>
-
     </div>
 </header>
-
-<!-- WHATSAPP SWITCHER -->
 
 <aside class="wa-dock" aria-label="Chagua namba ya WhatsApp">
     <div class="wa-dock-title">Wasiliana na BeiShamba</div>
@@ -882,22 +730,13 @@
             </p>
 
             <div class="hero-actions">
-                <a href="#mazao" class="btn btn-primary">
-                    Angalia Mazao Yanayouzwa
-                </a>
-
-                <a href="#bei-soko" class="btn btn-outline">
-                    Angalia Bei za Soko
-                </a>
+                <a href="#mazao" class="btn btn-primary">Angalia Mazao Yanayouzwa</a>
+                <a href="#bei-soko" class="btn btn-outline">Angalia Bei za Soko</a>
 
                 {% if user.is_authenticated %}
-                    <a href="{% url 'dashboard' %}" class="btn btn-outline">
-                        Akaunti Yangu
-                    </a>
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline">Akaunti Yangu</a>
                 {% else %}
-                    <a href="{% url 'register' %}" class="btn btn-outline">
-                        Jisajili Uza Mazao
-                    </a>
+                    <a href="{% url 'register' %}" class="btn btn-outline">Jisajili Uza Mazao</a>
                 {% endif %}
             </div>
 
@@ -911,7 +750,7 @@
     </div>
 </section>
 
-<!-- MARKET PRICES: DATA FROM DJANGO DATABASE -->
+<!-- MARKET PRICES -->
 
 <section id="bei-soko">
     <div class="container">
@@ -935,11 +774,9 @@
         </div>
 
         <div class="price-search">
-            <input
-                type="search"
-                id="priceSearch"
-                placeholder="Tafuta zao, mkoa, wilaya au soko..."
-                aria-label="Tafuta bei za soko">
+            <input type="search" id="priceSearch"
+                   placeholder="Tafuta zao, mkoa, wilaya au soko..."
+                   aria-label="Tafuta bei za soko">
 
             <button type="button" class="btn btn-green" id="clearPriceSearch">
                 Ondoa utafutaji
@@ -964,16 +801,10 @@
                     </thead>
 
                     <tbody id="marketPriceRows">
-
                         {% for price in market_prices %}
                         <tr class="market-price-row">
-
-                            <td class="price-crop">
-                                {{ price.crop_name }}
-                            </td>
-
+                            <td class="price-crop">{{ price.crop_name }}</td>
                             <td>{{ price.region }}</td>
-
                             <td>
                                 {% if price.district %}
                                     {{ price.district }}
@@ -981,31 +812,18 @@
                                     —
                                 {% endif %}
                             </td>
-
                             <td>{{ price.market_name }}</td>
-
-                            <td class="price-value">
-                                TZS {{ price.price_min|floatformat:0 }}
-                            </td>
-
-                            <td class="price-value">
-                                TZS {{ price.price_max|floatformat:0 }}
-                            </td>
-
+                            <td class="price-value">TZS {{ price.price_min|floatformat:0 }}</td>
+                            <td class="price-value">TZS {{ price.price_max|floatformat:0 }}</td>
                             <td>{{ price.price_unit }}</td>
-
-                            <td class="price-date">
-                                {{ price.recorded_on|date:"d/m/Y" }}
-                            </td>
-
+                            <td class="price-date">{{ price.recorded_on|date:"d/m/Y" }}</td>
                         </tr>
                         {% endfor %}
-
                     </tbody>
                 </table>
             </div>
 
-            <div class="price-empty" id="noPriceSearchResults" style="display:none; margin-top:15px;">
+            <div class="price-empty" id="noPriceSearchResults" style="display:none;margin-top:15px;">
                 <strong>Hakuna matokeo yaliyopatikana</strong>
                 Jaribu kutafuta kwa jina lingine la zao au eneo.
             </div>
@@ -1025,27 +843,19 @@
             </div>
 
         {% endif %}
-
     </div>
 </section>
 
-<!-- TRANSPORT SECTION -->
+<!-- TRANSPORT -->
 
 <section id="usafirishaji">
     <div class="container">
-
         <div class="transport-banner">
 
             <div class="transport-content">
+                <div class="section-label">HUDUMA ZA USAFIRISHAJI</div>
 
-                <div class="section-label">
-                    HUDUMA ZA USAFIRISHAJI
-                </div>
-
-                <h2>
-                    Usafirishe Mazao Yako
-                    Kwa Urahisi Tanzania
-                </h2>
+                <h2>Usafirishe Mazao Yako Kwa Urahisi Tanzania</h2>
 
                 <p>
                     Unahitaji gari kusafirisha mazao yako?
@@ -1065,18 +875,14 @@
                 <a href="{% url 'transport' %}" class="btn btn-green">
                     Angalia Magari Yanayopatikana →
                 </a>
-
             </div>
 
             <div class="transport-image">
-                <img
-                    src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1000&q=85"
-                    alt="Gari la usafirishaji wa mizigo"
-                    loading="lazy">
+                <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1000&q=85"
+                     alt="Gari la usafirishaji wa mizigo" loading="lazy">
             </div>
 
         </div>
-
     </div>
 </section>
 
@@ -1112,8 +918,7 @@
 
                     {% if item.image %}
                         <img src="{{ item.image.url }}"
-                             alt="Picha halisi ya {{ item.crop_name }}"
-                             loading="lazy">
+                             alt="Picha halisi ya {{ item.crop_name }}" loading="lazy">
 
                     {% elif item.crop_name == 'Mahindi' %}
                         <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=900&q=85"
@@ -1144,7 +949,6 @@
                 </div>
 
                 <div class="card-body">
-
                     <div class="card-title">{{ item.crop_name }}</div>
 
                     <div class="card-meta">
@@ -1175,7 +979,6 @@
                             Uliza / Agiza Kupitia WhatsApp
                         </a>
                     </div>
-
                 </div>
             </div>
 
@@ -1290,25 +1093,16 @@
                         <div class="field">
                             <label for="sellerImage">Picha Halisi ya Zao Lako</label>
 
-                            <input
-                                type="file"
-                                id="sellerImage"
-                                name="sellerImage"
-                                accept="image/jpeg,image/png,image/webp"
-                                required
-                            >
+                            <input type="file" id="sellerImage" name="sellerImage"
+                                   accept="image/jpeg,image/png,image/webp" required>
 
                             <small style="color:#6B7280;">
                                 Chagua picha halisi ya zao lako kutoka kwenye simu au computer.
                                 Inaruhusiwa JPG, PNG au WEBP.
                             </small>
 
-                            <img
-                                id="imagePreview"
-                                class="image-preview"
-                                src=""
-                                alt="Preview ya picha ya zao"
-                            >
+                            <img id="imagePreview" class="image-preview"
+                                 src="" alt="Preview ya picha ya zao">
                         </div>
 
                         <button type="submit" class="btn btn-green">
@@ -1339,9 +1133,7 @@
                 </p>
 
                 <div class="auth-actions">
-                    <a href="{% url 'register' %}" class="btn btn-green">
-                        Jisajili Sasa
-                    </a>
+                    <a href="{% url 'register' %}" class="btn btn-green">Jisajili Sasa</a>
 
                     <a href="{% url 'login' %}" class="btn"
                        style="background:#E5E7EB;color:#111827;">
@@ -1355,7 +1147,7 @@
     </div>
 </section>
 
-<!-- SAFETY NOTICE -->
+<!-- SAFETY -->
 
 <section style="padding-top:0;">
     <div class="container">
@@ -1372,7 +1164,6 @@
 
 <footer>
     <div class="container footer-inner">
-
         <div>
             <div class="footer-brand">BeiShamba</div>
             <div>Soko la Mazao na Usafirishaji Tanzania</div>
@@ -1386,11 +1177,172 @@
             <br>
             © 2026 BeiShamba. Haki zote zimehifadhiwa.
         </div>
-
     </div>
 </footer>
 
 <script>
+    const CURRENT_LANGUAGE =
+        document.documentElement.lang.toLowerCase().startsWith("en")
+            ? "en"
+            : "sw";
+
+    const translations = {
+        "Nyumbani":"Home",
+        "Bei za Soko":"Market Prices",
+        "Usafirishaji":"Transport",
+        "Mazao Yanayouzwa":"Crops for Sale",
+        "Uza Zao":"Sell Crops",
+        "Akaunti Yangu":"My Account",
+        "Toka":"Logout",
+        "Ingia":"Login",
+        "Jisajili":"Register",
+        "Wasiliana Nasi":"Contact Us",
+        "Wasiliana na BeiShamba":"Contact BeiShamba",
+        "Mkuu · +255 699 886 678":"Manager · +255 699 886 678",
+        "Mauzo · +255 699 886 678":"Sales · +255 699 886 678",
+        "Inatumika: Mkuu (+255 699 886 678)":"Active: Manager (+255 699 886 678)",
+        "Inatumika: Mauzo (+255 699 886 678)":"Active: Sales (+255 699 886 678)",
+
+        "BEISHAMBA · SOKO LA KILIMO TANZANIA":"BEISHAMBA · TANZANIA AGRICULTURAL MARKET",
+        "Soko la Mazao na":"Agricultural Marketplace and",
+        "Biashara ya Uhakika":"Trusted Trade",
+        "Ungana moja kwa moja na wakulima na wauzaji wa mazao. Tafuta bidhaa, pata mazao yanayopatikana na fanya biashara ya kilimo nchini Tanzania.":"Connect directly with farmers and crop sellers. Find products, discover available produce and trade agricultural products across Tanzania.",
+        "Angalia Mazao Yanayouzwa":"Browse Crops for Sale",
+        "Angalia Bei za Soko":"View Market Prices",
+        "Jisajili Uza Mazao":"Register to Sell Crops",
+        "Wakulima na wanunuzi":"Farmers and buyers",
+        "Matangazo ya mazao":"Crop listings",
+        "Biashara ya moja kwa moja":"Direct trade",
+
+        "TAARIFA ZA MASOKO TANZANIA":"TANZANIA MARKET INFORMATION",
+        "Bei za Mazao Sokoni":"Market Crop Prices",
+        "Linganisha bei za mazao kutoka masoko na maeneo mbalimbali nchini.":"Compare crop prices from different markets and locations across the country.",
+        "Bei hizi hutolewa kupitia taarifa zilizowekwa na kuthibitishwa kuchapishwa na usimamizi wa BeiShamba.":"These prices are based on information submitted and approved for publication by BeiShamba administrators.",
+        "Tafuta zao, mkoa, wilaya au soko...":"Search crop, region, district or market...",
+        "Tafuta bei za soko":"Search market prices",
+        "Ondoa utafutaji":"Clear Search",
+        "Zao":"Crop",
+        "Mkoa":"Region",
+        "Wilaya":"District",
+        "Soko":"Market",
+        "Bei ya Chini":"Minimum Price",
+        "Bei ya Juu":"Maximum Price",
+        "Kitengo":"Unit",
+        "Tarehe":"Date",
+        "Hakuna matokeo yaliyopatikana":"No results found",
+        "Jaribu kutafuta kwa jina lingine la zao au eneo.":"Try searching for another crop or location.",
+        "Bado hakuna bei zilizochapishwa":"No prices have been published yet",
+        "Taarifa za bei zitaonekana hapa baada ya kuwekwa na kuchapishwa kupitia mfumo wa usimamizi wa BeiShamba.":"Price information will appear here after being entered and published through the BeiShamba administration system.",
+
+        "HUDUMA ZA USAFIRISHAJI":"TRANSPORT SERVICES",
+        "Usafirishe Mazao Yako Kwa Urahisi Tanzania":"Transport Your Crops Easily Across Tanzania",
+        "Unahitaji gari kusafirisha mazao yako? BeiShamba inakuunganisha na wasafirishaji wenye magari mbalimbali kutoka maeneo tofauti nchini Tanzania.":"Need a vehicle to transport your crops? BeiShamba connects you with transporters offering different types of vehicles across Tanzania.",
+        "Usafirishaji wa mazao":"Crop transportation",
+        "Angalia Magari Yanayopatikana →":"View Available Vehicles →",
+
+        "SOKO LA BEISHAMBA":"BEISHAMBA MARKET",
+        "Mazao Yanayouzwa Sasa":"Crops Currently for Sale",
+        "Pata mazao kutoka kwa wakulima na wauzaji mbalimbali.":"Find crops from different farmers and sellers.",
+        "Mazao Yote":"All Crops",
+        "Nafaka":"Grains",
+        "Mbogamboga":"Vegetables",
+        "Matunda":"Fruits",
+        "✓ Tangazo Sokoni":"✓ Listed for Sale",
+        "Muuzaji:":"Seller:",
+        "Uliza / Agiza Kupitia WhatsApp":"Enquire / Order via WhatsApp",
+        "Bado hakuna matangazo mapya":"No new listings yet",
+        "Weka zao lako sokoni na uwe miongoni mwa wauzaji wa kwanza wa BeiShamba.":"List your crops and become one of the first BeiShamba sellers.",
+        "Weka Tangazo":"Create Listing",
+
+        "JIUNGE NA SOKO":"JOIN THE MARKETPLACE",
+        "Uza Zao Lako":"Sell Your Crops",
+        "Wafikie wanunuzi kwa kuweka tangazo la zao lako.":"Reach buyers by listing your crops.",
+        "Fungua soko la mazao yako.":"Open a market for your crops.",
+        "Weka taarifa sahihi za zao lako, kiasi na bei. Tangazo lako litapitiwa kabla ya kuonekana sokoni.":"Enter accurate information about your crop, quantity and price. Your listing will be reviewed before appearing in the marketplace.",
+        "Jina Kamili":"Full Name",
+        "Namba ya Simu":"Phone Number",
+        "Aina ya Zao":"Crop Type",
+        "Chagua zao":"Select a crop",
+        "Mkoa / Wilaya":"Region / District",
+        "Kiasi Kilichopo":"Available Quantity",
+        "Bei Unayotaka (TZS)":"Asking Price (TZS)",
+        "Maelezo Mafupi":"Short Description",
+        "Picha Halisi ya Zao Lako":"Actual Photo of Your Crop",
+        "Chagua picha halisi ya zao lako kutoka kwenye simu au computer. Inaruhusiwa JPG, PNG au WEBP.":"Choose an actual photo of your crop from your phone or computer. JPG, PNG or WEBP formats are accepted.",
+        "Preview ya picha ya zao":"Crop image preview",
+        "Tuma Tangazo Langu":"Submit My Listing",
+        "Unataka kuuza mazao yako?":"Want to sell your crops?",
+        "Ili kuweka tangazo lako sokoni, unatakiwa kuwa na akaunti ya BeiShamba. Jisajili au ingia kwenye akaunti yako ili uanze kuuza mazao.":"To list your crops, you need a BeiShamba account. Register or log in to start selling.",
+        "Jisajili Sasa":"Register Now",
+        "Tayari Nina Akaunti":"I Already Have an Account",
+
+        "Tahadhari ya Usalama:":"Safety Notice:",
+        "Hakikisha unakagua mzigo na kumthibitisha muuzaji kabla ya kufanya malipo ya mwisho. Usitume pesa bila uthibitisho wa mzigo wako.":"Always inspect the goods and verify the seller before making the final payment. Do not send money without confirming your goods.",
+        "Soko la Mazao na Usafirishaji Tanzania":"Agricultural Marketplace and Transport in Tanzania",
+        "Wasiliana:":"Contact:",
+        "© 2026 BeiShamba. Haki zote zimehifadhiwa.":"© 2026 BeiShamba. All rights reserved."
+    };
+
+    function normalizeText(value) {
+        return value.replace(/\s+/g, " ").trim();
+    }
+
+    function translatePage() {
+        if (CURRENT_LANGUAGE !== "en") return;
+
+        const walker = document.createTreeWalker(
+            document.body,
+            NodeFilter.SHOW_TEXT
+        );
+
+        const nodes = [];
+
+        while (walker.nextNode()) {
+            nodes.push(walker.currentNode);
+        }
+
+        nodes.forEach(node => {
+            const original = normalizeText(node.nodeValue);
+
+            if (translations[original]) {
+                const leading = node.nodeValue.match(/^\s*/)[0];
+                const trailing = node.nodeValue.match(/\s*$/)[0];
+
+                node.nodeValue =
+                    leading + translations[original] + trailing;
+            }
+        });
+
+        document.querySelectorAll("[placeholder]").forEach(element => {
+            const value = element.getAttribute("placeholder");
+            if (translations[value]) {
+                element.setAttribute("placeholder", translations[value]);
+            }
+        });
+
+        document.querySelectorAll("[aria-label]").forEach(element => {
+            const value = element.getAttribute("aria-label");
+            if (translations[value]) {
+                element.setAttribute("aria-label", translations[value]);
+            }
+        });
+
+        document.querySelectorAll("[alt]").forEach(element => {
+            const value = element.getAttribute("alt");
+            if (translations[value]) {
+                element.setAttribute("alt", translations[value]);
+            }
+        });
+
+        const cropSelect = document.getElementById("sellerCrop");
+
+        if (cropSelect) {
+            cropSelect.options[0].text = "Select a crop";
+        }
+    }
+
+    /* WHATSAPP */
+
     let WHATSAPP_NUMBER = "255699886678";
 
     function formatPhone(phone) {
@@ -1406,8 +1358,9 @@
 
     function updateListingWhatsAppLinks() {
         document.querySelectorAll(".listing-wa-link").forEach(link => {
-            const message =
-                `Habari BeiShamba, naomba kuagiza/kuulizia ${link.dataset.name} kutoka ${link.dataset.region}. Bei: ${link.dataset.price} TZS kwa ${link.dataset.unit}.`;
+            const message = CURRENT_LANGUAGE === "en"
+                ? `Hello BeiShamba, I would like to order or enquire about ${link.dataset.name} from ${link.dataset.region}. Price: ${link.dataset.price} TZS per ${link.dataset.unit}.`
+                : `Habari BeiShamba, naomba kuagiza/kuulizia ${link.dataset.name} kutoka ${link.dataset.region}. Bei: ${link.dataset.price} TZS kwa ${link.dataset.unit}.`;
 
             link.href = buildWaLink(message);
             link.target = "_blank";
@@ -1416,18 +1369,27 @@
     }
 
     function syncWhatsAppLinks() {
+        const headerMessage = CURRENT_LANGUAGE === "en"
+            ? "Hello BeiShamba, I would like information about your crops and services."
+            : "Habari BeiShamba, ningependa kupata maelezo kuhusu mazao na huduma zenu.";
+
         document.getElementById("headerWaBtn").href =
-            buildWaLink("Habari BeiShamba, ningependa kupata maelezo kuhusu mazao na huduma zenu.");
+            buildWaLink(headerMessage);
 
         const footerLink = document.getElementById("footerWaLink");
 
-        footerLink.href = buildWaLink("Habari BeiShamba!");
+        footerLink.href = buildWaLink(
+            CURRENT_LANGUAGE === "en"
+                ? "Hello BeiShamba!"
+                : "Habari BeiShamba!"
+        );
+
         footerLink.textContent = formatPhone(WHATSAPP_NUMBER);
 
         updateListingWhatsAppLinks();
     }
 
-    /* FILTER YA MATANGAZO YA MAZAO */
+    /* LISTING FILTER */
 
     function renderListings(category = "Yote") {
         document.querySelectorAll("#listingsGrid .card").forEach(card => {
@@ -1449,7 +1411,7 @@
         });
     });
 
-    /* UTAFUTAJI WA BEI ZA SOKO */
+    /* MARKET PRICE SEARCH */
 
     const priceSearch = document.getElementById("priceSearch");
     const clearPriceSearch = document.getElementById("clearPriceSearch");
@@ -1463,8 +1425,7 @@
         let visibleCount = 0;
 
         priceRows.forEach(row => {
-            const rowText = row.textContent.toLowerCase();
-            const matches = rowText.includes(searchText);
+            const matches = row.textContent.toLowerCase().includes(searchText);
 
             row.style.display = matches ? "" : "none";
 
@@ -1491,7 +1452,7 @@
         });
     }
 
-    /* PREVIEW YA PICHA KABLA YA KUTUMA TANGAZO */
+    /* IMAGE PREVIEW */
 
     const sellerImageInput = document.getElementById("sellerImage");
     const imagePreview = document.getElementById("imagePreview");
@@ -1513,7 +1474,12 @@
             ];
 
             if (!allowedTypes.includes(file.type)) {
-                alert("Tafadhali chagua picha ya JPG, PNG au WEBP.");
+                alert(
+                    CURRENT_LANGUAGE === "en"
+                        ? "Please select a JPG, PNG or WEBP image."
+                        : "Tafadhali chagua picha ya JPG, PNG au WEBP."
+                );
+
                 this.value = "";
                 imagePreview.src = "";
                 imagePreview.style.display = "none";
@@ -1523,7 +1489,12 @@
             const maxSize = 5 * 1024 * 1024;
 
             if (file.size > maxSize) {
-                alert("Picha ni kubwa sana. Tafadhali chagua picha isiyozidi 5MB.");
+                alert(
+                    CURRENT_LANGUAGE === "en"
+                        ? "The image is too large. Please select an image under 5MB."
+                        : "Picha ni kubwa sana. Tafadhali chagua picha isiyozidi 5MB."
+                );
+
                 this.value = "";
                 imagePreview.src = "";
                 imagePreview.style.display = "none";
@@ -1555,12 +1526,17 @@
             WHATSAPP_NUMBER = button.dataset.phone;
 
             document.getElementById("activeWaLabel").textContent =
-                `Inatumika: ${button.dataset.label}`;
+                CURRENT_LANGUAGE === "en"
+                    ? `Active: ${button.dataset.label.replace("Mkuu", "Manager").replace("Mauzo", "Sales")}`
+                    : `Inatumika: ${button.dataset.label}`;
 
             syncWhatsAppLinks();
         });
     });
 
+    /* INITIALIZE */
+
+    translatePage();
     renderListings();
     syncWhatsAppLinks();
 </script>

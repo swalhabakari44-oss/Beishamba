@@ -1,0 +1,41 @@
+
+<style>
+    .global-language-selector {
+        position: fixed;
+        top: 15px;
+        right: 18px;
+        z-index: 99999;
+        background: #ffffff;
+        padding: 7px 10px;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+        border: 1px solid #e5e7eb;
+    }
+
+    .global-language-selector select {
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #176b39;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 4px;
+    }
+</style>
+
+<div class="global-language-selector">
+    <form method="post" action="{% url 'set_language' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+        <select name="language" onchange="this.form.submit()">
+            <option value="sw" {% if request.LANGUAGE_CODE == "sw" %}selected{% endif %}>
+                🇹🇿 Kiswahili
+            </option>
+            <option value="en" {% if request.LANGUAGE_CODE == "en" %}selected{% endif %}>
+                🇬🇧 English
+            </option>
+        </select>
+    </form>
+</div>

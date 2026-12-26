@@ -11,7 +11,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
+# ==================================================
 # SECURITY
+# ==================================================
+
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 DEBUG = os.getenv("DEBUG", "True").lower() == "true"
@@ -43,7 +46,10 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 
+# ==================================================
 # APPLICATIONS
+# ==================================================
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -52,18 +58,33 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
+    # Google authentication
+    "allauth",
+    "allauth.account",
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.google",
+
+    # BeiShamba
     "marketplace",
 ]
 
 
+# ==================================================
 # MIDDLEWARE
+# ==================================================
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
+
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
+
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "allauth.account.middleware.AccountMiddleware",
+
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -72,7 +93,10 @@ MIDDLEWARE = [
 ROOT_URLCONF = "config.urls"
 
 
+# ==================================================
 # TEMPLATES
+# ==================================================
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -92,7 +116,10 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 
+# ==================================================
 # DATABASE CONFIGURATION
+# ==================================================
+
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if DATABASE_URL:
@@ -121,38 +148,129 @@ elif DEBUG:
 
 else:
     raise RuntimeError(
-        "DATABASE_URL is missing. Configure PostgreSQL on Render."
+        "DATABASE_URL is missing. Configure PostgreSQL."
     )
 
 
+# ==================================================
 # PASSWORD VALIDATION
+# ==================================================
+
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "UserAttributeSimilarityValidator"
+        )
     },
     {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "MinimumLengthValidator"
+        )
     },
     {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "CommonPasswordValidator"
+        )
     },
     {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "NumericPasswordValidator"
+        )
     },
 ]
 
 
+# ==================================================
+# AUTHENTICATION
+# ==================================================
+
+
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",
+    "allauth.account.auth_backends.AuthenticationBackend",
+]
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "/dashboard/"
+LOGOUT_REDIRECT_URL = "/"
+
+
+# ==================================================
+# GOOGLE AUTHENTICATION
+# ==================================================
+
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "").strip()
+
+SOCIALACCOUNT_AUTO_SIGNUP = False
+
+SOCIALACCOUNT_FORMS = {
+    "signup": "marketplace.forms.BeiShambaSocialSignupForm",
+}
+
+SOCIALACCOUNT_QUERY_EMAIL = True
+SOCIALACCOUNT_STORE_TOKENS = False
+
+# Do not automatically connect an existing account
+# just because its email matches a Google email.
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = False
+
+if GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET:
+    SOCIALACCOUNT_PROVIDERS = {
+        "google": {
+            "APP": {
+                "client_id": GOOGLE_CLIENT_ID,
+                "secret": GOOGLE_CLIENT_SECRET,
+                "key": "",
+            },
+            "SCOPE": [
+                "profile",
+                "email",
+            ],
+            "OAUTH_PKCE_ENABLED": True,
+            "AUTH_PARAMS": {
+                "prompt": "select_account",
+            },
+        }
+    }
+else:
+    SOCIALACCOUNT_PROVIDERS = {}
+
+
+# ==================================================
 # LANGUAGE AND TIME
+# ==================================================
+
 LANGUAGE_CODE = "sw"
+
+LANGUAGES = [
+    ("sw", "Kiswahili"),
+    ("en", "English"),
+]
+
+LOCALE_PATHS = [
+    BASE_DIR / "locale",
+]
+
+LANGUAGE_COOKIE_NAME = "beishamba_language"
+LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
+LANGUAGE_COOKIE_HTTPONLY = False
+LANGUAGE_COOKIE_SAMESITE = "Lax"
+LANGUAGE_COOKIE_SECURE = not DEBUG
 
 TIME_ZONE = "Africa/Dar_es_Salaam"
 
 USE_I18N = True
-
 USE_TZ = True
 
 
+# ==================================================
 # STATIC FILES
+# ==================================================
+
 STATIC_URL = "/static/"
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
@@ -162,20 +280,32 @@ STORAGES = {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        "BACKEND": (
+            "whitenoise.storage."
+            "CompressedManifestStaticFilesStorage"
+        ),
     },
 }
 
 
+# ==================================================
 # MEDIA FILES
+# ==================================================
+
 MEDIA_URL = "/media/"
 
 MEDIA_ROOT = BASE_DIR / "media"
 
 
+# ==================================================
 # PRODUCTION SECURITY
+# ==================================================
+
 if not DEBUG:
-    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https"
+    )
 
     SECURE_SSL_REDIRECT = True
 
@@ -188,5 +318,8 @@ if not DEBUG:
     X_FRAME_OPTIONS = "DENY"
 
 
+# ==================================================
 # DEFAULT PRIMARY KEY
+# ==================================================
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
